@@ -116,7 +116,7 @@ export const coursesData: CourseItem[] = [
     id: 'long-tieng-quang-cao',
     code: 'CRS.03',
     title: 'Kỹ Năng - Lồng Tiếng Quảng Cáo / Giọng Nói Hay',
-    subtitle: 'Sức mạnh giọng nói — "Kiếm tiền bằng thanh âm"',
+    subtitle: 'Làm chủ hơi thở, phát âm tròn vành rõ chữ và truyền tải cảm xúc chân thành qua từng lời nói',
     formatOffline: 'Offline 1-1 (Free bán kính 5km / Tại Studio / Quán Cafe)',
     formatOnline: 'Online 1:1',
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
@@ -211,7 +211,7 @@ export const coursesData: CourseItem[] = [
     id: 'xay-dung-website-bang-ai',
     code: 'CRS.05',
     title: 'Xây Dựng Website Cá Nhân Bằng AI',
-    subtitle: 'Tự tay thiết kế website chuyên nghiệp mà không cần viết code!',
+    subtitle: 'Chủ động xây dựng website cá nhân chỉn chu, bài bản với sự hỗ trợ từ AI mà không cần lập trình',
     formatOffline: 'Offline 1-1 tại Studio Giảng Viên',
     formatOnline: 'Online 1:1 qua Google Meet/Zoom',
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
@@ -407,7 +407,7 @@ export const coursesData: CourseItem[] = [
           'Kỹ thuật vận hành máy quay: Quy tắc 1/3, các cỡ cảnh (Toàn - Trung - Cận - Đặc tả) và chuyển động máy quay mượt mà (Pan, Tilt, Gimbal)',
           'Kỹ năng đạo diễn & chỉ đạo diễn xuất: Giúp người nói/talent giải tỏa căng thẳng, lấy lại thần thái tự tin, chỉnh sửa khẩu hình và ngắt nghỉ tự nhiên',
           'Kỹ thuật quay nhiều góc máy (Multi-cam setup): Đồng bộ mã thời gian (Timecode / Audio Sync) giữa hình ảnh và âm thanh riêng biệt',
-          'Quy trình quản lý file dữ liệu tại hiện trường (DIT): Đặt tên file theo cảnh/take, backup dữ liệu 2 bản an toàn tuyệt đối'
+          'Quy trình quản lý file dữ liệu tại hiện trường (DIT): Đặt tên file theo cảnh/take, sao lưu dữ liệu cẩn trọng 2 bản dự phòng'
         ]
       },
       {
@@ -415,7 +415,7 @@ export const coursesData: CourseItem[] = [
         duration: '1-2 buổi',
         points: [
           'Quy trình dựng phim tuần tự: Tổ chức cấu trúc thư mục dự án → Dựng thô (Rough cut) → Tinh chỉnh nhịp điệu (Fine cut)',
-          'Xử lý âm thanh chuyên nghiệp: Lọc tạp âm hiện trường, cân bằng âm lượng (EQ, Compressor), phối nhạc nền (BGM) và SFX đắt giá',
+          'Xử lý âm thanh chuyên nghiệp: Lọc tạp âm hiện trường, cân bằng âm lượng (EQ, Compressor), phối nhạc nền (BGM) và hiệu ứng âm thanh (SFX) tinh tế, đúng nhịp',
           'Chỉnh màu (Color Correction & Grading): Khử ám màu, đồng bộ màu da tự nhiên và tạo phong cách màu thương hiệu',
           'Đồ họa chuyển động (Motion Graphics): Chèn Text title, Caption/Phụ đề tự động bắt mắt, icon minh họa giữ chân người xem'
         ]
@@ -501,7 +501,7 @@ export const coursesData: CourseItem[] = [
           'Lập Bảng kê thiết bị & vật tư (BOM) theo 3 phân khúc ngân sách: Tiết kiệm (15 - 30 triệu), Nâng cao (50 - 100 triệu), Chuyên nghiệp (150 triệu+)',
           'Quy trình thi công lắp đặt thực tế: Thứ tự lắp đèn trần → Bố trí bối cảnh → Đi dây điện → Đặt máy quay → Cân chỉnh màu sắc & âm thanh',
           'Lập biên bản kiểm tra & bàn giao kỹ thuật (Checklist bàn giao studio 1 nút bấm)',
-          'Tư duy làm nghề chuyên gia: Cách tư vấn báo giá dịch vụ build studio cho cá nhân & doanh nghiệp, chính sách bảo hành và hỗ trợ kỹ thuật sau bàn giao',
+          'Tư duy làm nghề: Cách lắng nghe nhu cầu, tư vấn và xây dựng giải pháp dịch vụ build studio cho cá nhân & doanh nghiệp, chính sách bảo hành và hỗ trợ kỹ thuật sau bàn giao',
           'Tổng kết & Thực hành tốt nghiệp: Học viên tự tay lên phương án thiết kế trọn gói 1 phòng studio hoàn chỉnh từ bản vẽ đến danh mục thiết bị thực tế'
         ]
       }

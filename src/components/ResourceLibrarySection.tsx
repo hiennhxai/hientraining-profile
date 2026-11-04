@@ -150,8 +150,8 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
 
             <p className="text-slate-600 text-sm mt-1">
               {isVi 
-                ? 'Hệ thống Ebook, Kịch bản Livestream chốt đơn, Bảng tính Ánh sáng Studio & Preset OBS miễn phí dành cho học viên và thương hiệu.'
-                : 'Free Ebooks, Livestream Scripts, Studio Lighting Calculators & OBS Presets for trainees & brands.'}
+                ? 'Tổng hợp Ebook hướng dẫn, Mẫu kịch bản Livestream, Bảng tính Ánh sáng Studio & Preset OBS chia sẻ cùng học viên và cộng đồng.'
+                : 'Comprehensive Ebooks, Livestream Templates, Studio Lighting Calculators & OBS Presets shared with students and community.'}
             </p>
           </div>
 

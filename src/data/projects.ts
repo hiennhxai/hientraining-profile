@@ -7,7 +7,7 @@ export const tiktokChannels: SocialMediaChannel[] = [
     handle: '@ngoctrinh89',
     followers: '6.8M+ Followers',
         channelUrl: 'https://www.tiktok.com/@ngoctrinh89',
-    description: 'Tư vấn kịch bản livestream, cấu hình góc quay 4K và điều phối kỹ thuật cho các phiên Mega Stream chốt đơn.',
+    description: 'Tư vấn kịch bản livestream, cấu hình góc quay và điều phối kỹ thuật cho các buổi phát trực tiếp bán hàng quy mô lớn.',
     links: [
       { label: 'Clip Livestream 1 — TikTok @ngoctrinh89', url: 'https://www.tiktok.com/@ngoctrinh89/video/7406598157548784914' },
       { label: 'Clip Livestream 2 — TikTok @ngoctrinh89', url: 'https://www.tiktok.com/@ngoctrinh89/video/7405579598836141319' },
@@ -79,13 +79,13 @@ export const projectCategoriesData: ProjectCategory[] = [
   {
     id: 'tiktok-channels',
     title: '📱 KÊNH TIKTOK ĐỘI NGŨ & HỌC VIÊN',
-    description: 'Các dự án tư vấn, đào tạo kỹ năng livestream & vận hành kênh cho KOL/KOC hàng đầu.',
+    description: 'Các dự án tư vấn, hướng dẫn kỹ năng livestream & hỗ trợ vận hành kênh cho các nhà sáng tạo nội dung và học viên.',
     items: [
       {
         id: 'ngoc-trinh-tk',
         title: 'TikTok @ngoctrinh89 — Ngọc Trinh Official',
         role: '@ngoctrinh89',
-        description: 'Tư vấn kịch bản, ánh sáng studio & điều phối livestream chốt đơn kỷ lục trên TikTok Shop.',
+        description: 'Tư vấn kịch bản, ánh sáng studio & hỗ trợ kỹ thuật điều phối phiên live chỉn chu trên TikTok Shop.',
         url: 'https://www.tiktok.com/@ngoctrinh89',
         stats: '6.8M+ Followers',
         tags: ['TikTok Shop', 'Fashion', 'Mega Stream'],
@@ -122,7 +122,7 @@ export const projectCategoriesData: ProjectCategory[] = [
   {
     id: 'livestream-sales',
     title: '⚡ LIVESTREAM BÁN HÀNG BRAND LỚN',
-    description: 'Trực tiếp chỉ đạo sản xuất & dẫn dắt livestream bán hàng cho các tập đoàn thương hiệu danh tiếng.',
+    description: 'Tham gia điều phối sản xuất và đồng hành cùng các thương hiệu trong các buổi livestream bán hàng trực tiếp.',
     items: [
       {
         id: 'oc-thanh-van',
@@ -155,7 +155,7 @@ export const projectCategoriesData: ProjectCategory[] = [
         id: 'galaxy-note20',
         title: 'Trải Nghiệm Galaxy Note 20 — HnamMobile Tech',
         role: 'Samsung HnamMobile',
-        description: 'Livestream đánh giá siêu phẩm Samsung Galaxy Note 20 & bốc thăm trúng thưởng.',
+        description: 'Livestream giới thiệu, trải nghiệm dòng sản phẩm Samsung Galaxy Note 20 và mini game tương tác.',
         url: 'https://www.facebook.com/Hnammobile.vn/videos/305691387213624',
         stats: 'HnamMobile',
         tags: ['Technology', 'Launch Event', 'Live Unbox'],
@@ -182,7 +182,7 @@ export const projectCategoriesData: ProjectCategory[] = [
   {
     id: 'virtual-events',
     title: '🎬 VISUAL EVENTS & SỰ KIỆN DOANH NGHIỆP',
-    description: 'Chuyên gia sản xuất các sự kiện trực tuyến, lễ tôn vinh & hội thảo quy mô hàng nghìn người.',
+    description: 'Kinh nghiệm thực hiện và điều phối kỹ thuật cho các sự kiện trực tuyến, lễ tri ân và hội thảo doanh nghiệp.',
     items: [
       {
         id: 'vuot-len-kd',
@@ -201,7 +201,7 @@ export const projectCategoriesData: ProjectCategory[] = [
         id: 'anphabe-summit',
         title: 'Anphabe Virtual HR Summit',
         role: 'Anphabe Vietnam',
-        description: 'Diễn đàn nhân sự lớn nhất Việt Nam với sự tham gia của hàng trăm CEO & HR Directors.',
+        description: 'Diễn đàn nhân sự thường niên với sự tham gia của nhiều chuyên gia và lãnh đạo doanh nghiệp.',
         url: 'https://www.facebook.com/anphabe/videos/404621008032735/',
         stats: 'Anphabe Official',
         tags: ['HR Summit', 'Virtual Stream', 'Enterprise'],
@@ -257,7 +257,7 @@ export const projectCategoriesData: ProjectCategory[] = [
       },
       {
         id: 'du-yen',
-        title: 'Du Yên Vegetarian — Tinh Hoa Ẩm Thực Chay',
+        title: 'Du Yên Vegetarian — Trải Nghiệm Ẩm Thực Chay Thanh Tịnh',
         role: 'Du Yên Restaurant',
         description: 'Video giới thiệu kiến trúc không gian tĩnh tại & nghệ thuật ẩm thực chay cao cấp.',
         stats: 'Restaurant Media',

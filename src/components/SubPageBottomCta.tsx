@@ -37,10 +37,10 @@ export function SubPageBottomCta({ lang, onNavigatePage, isEditActive = false, o
           <EditableWrapper
             isEditActive={isEditActive}
             label="Sửa Thẻ Tag CTA"
-            onEdit={() => triggerEdit('ctaHeader', 'Thẻ Tag Khối CTA', gen.ctaHeader || 'BẮT ĐẦU HÀNH TRÌNH BỨT PHÁ CÙNG XUÂN HIẾN')}
+            onEdit={() => triggerEdit('ctaHeader', 'Thẻ Tag Khối CTA', gen.ctaHeader || 'ĐỒNG HÀNH VÀ CHIA SẺ CÙNG XUÂN HIẾN')}
           >
             <span className="text-xs font-mono font-bold text-orange-600 tracking-wider uppercase block">
-              {gen.ctaHeader || (isVi ? 'BẮT ĐẦU HÀNH TRÌNH BỨT PHÁ CÙNG XUÂN HIẾN' : 'START YOUR BREAKTHROUGH JOURNEY WITH XUAN HIEN')}
+              {gen.ctaHeader || (isVi ? 'ĐỒNG HÀNH VÀ CHIA SẺ CÙNG XUÂN HIẾN' : 'LEARN AND GROW WITH XUAN HIEN')}
             </span>
           </EditableWrapper>
 

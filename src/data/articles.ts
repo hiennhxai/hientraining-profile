@@ -22,25 +22,25 @@ export const articles: Record<string, Article> = {
         { "t": "p", "c": "Khi phiên live bắt đầu, bạn chỉ có đúng 3 giây vàng ngọc để giữ chân khán giả trước khi ngón tay cái của họ lướt qua màn hình một cách vô tình. Trong 3 giây sinh tử đó, câu hỏi đặt ra không phải là 'Bạn đang bán sản phẩm gì?', mà là: <strong>'Trong mắt họ, bạn là ai?'</strong>. Nếu bạn xuất hiện với một vẻ mặt mệt mỏi, kịch bản gào thét báo giá như một chiếc máy bán hàng tự động vô hồn, 99% khách hàng sẽ rời đi ngay lập tức. Khách hàng ngày nay bị 'bội thực' quảng cáo, họ mua hàng bằng cảm xúc, bằng sự đồng điệu và bằng niềm tin, chứ không chỉ vì sản phẩm rẻ hơn vài nghìn đồng." },
         { "t": "h", "sn": "01", "c": "Bản chất của Livestream: Không phải là Bán, mà là 'Trình diễn và Giải quyết vấn đề'" },
         { "t": "p", "c": "Hãy quên ngay tư duy mang cái sạp ngoài chợ lên không gian mạng. Livestream trong năm 2026 là một bộ môn nghệ thuật tổng hợp (Shoppertainment). Bạn vừa là diễn viên, vừa là bác sĩ tâm lý, vừa là chuyên gia tư vấn. Nếu bạn không định vị đúng bản thân ngay từ những phút đầu tiên, bạn sẽ vĩnh viễn rơi vào cuộc chiến 'Đạp giá' – nơi ai bán rẻ hơn thì người đó thắng, và biên độ lợi nhuận của bạn sẽ bị bóp nghẹt đến mức không thể thở nổi." },
-        { "t": "p", "c": "Dưới đây là 3 hình mẫu (Archetypes) định vị kinh điển nhất mà một người livestream chuyên nghiệp phải lựa chọn và nhập vai để thống trị tâm trí khách hàng." },
-        { "t": "h", "sn": "02", "c": "Hình mẫu 1: Chuyên gia giải quyết nỗi đau (The Problem Solver) - Sát thủ chốt đơn" },
-        { "t": "p", "c": "Đây là vị thế cao nhất, mang lại tỷ lệ chuyển đổi (CVR) khủng khiếp nhất và xây dựng tệp khách hàng trung thành vững chắc nhất." },
+        { "t": "p", "c": "Dưới đây là 3 hình mẫu (Archetypes) định vị kinh điển nhất mà một người livestream chuyên nghiệp nên thấu hiểu để giúp người xem ghi nhớ và tin tưởng bạn." },
+        { "t": "h", "sn": "02", "c": "Hình mẫu 1: Người giải quyết vấn đề (The Problem Solver) - Xây dựng niềm tin bền vững" },
+        { "t": "p", "c": "Đây là hướng tiếp cận mang lại tỷ lệ chuyển đổi cao và xây dựng sự gắn bó chân thành, lâu dài từ người mua." },
         { "t": "p", "c": "<strong>Sai lầm thường gặp:</strong> Bạn giơ tuýp kem trị mụn lên và nói: 'Tuýp kem này có chứa 2% BHA, chiết xuất rau má, giá hôm nay giảm từ 300k xuống 150k, mua nhanh kẻo hết!'. Đây là cách bán hàng của người nghiệp dư. Người nghe không quan tâm BHA là gì nếu bạn chưa chọc đúng vào 'nỗi đau' của họ." },
-        { "t": "p", "c": "<strong>Cách chuyên gia làm:</strong> Bạn bắt đầu bằng một câu chuyện chạm đáy nỗi đau: 'Có phải các bạn đang cực kỳ tự ti mỗi khi tháo khẩu trang vì những nốt mụn viêm sưng đỏ? Các bạn đã tốn hàng triệu đồng đi spa nhưng cứ ngưng là mụn lên lại đúng không?'. Sau khi khách hàng gật đầu (và comment), bạn mới đóng vai một 'Bác sĩ' phân tích nguyên nhân cốt lõi (do tuyến bã nhờn, do bít tắc lỗ chân lông). Cuối cùng, sản phẩm của bạn xuất hiện như một <strong>Liều thuốc duy nhất cứu rỗi</strong> cuộc đời họ." },
+        { "t": "p", "c": "<strong>Cách chuyên gia làm:</strong> Bạn bắt đầu bằng một câu chuyện chạm đáy nỗi đau: 'Có phải các bạn đang cực kỳ tự ti mỗi khi tháo khẩu trang vì những nốt mụn viêm sưng đỏ? Các bạn đã tốn hàng triệu đồng đi spa nhưng cứ ngưng là mụn lên lại đúng không?'. Sau khi khách hàng gật đầu (và comment), bạn mới đóng vai một 'Bác sĩ' phân tích nguyên nhân cốt lõi (do tuyến bã nhờn, do bít tắc lỗ chân lông). Cuối cùng, sản phẩm của bạn xuất hiện như một <strong>giải pháp phù hợp và kịp thời</strong> giúp cải thiện vấn đề của họ." },
         { "t": "list", "items": [
           "Step 1: Phóng to nỗi đau của khách hàng (Làm cho họ cảm thấy không thể chịu đựng thêm tình trạng hiện tại).",
           "Step 2: Phân tích nguyên nhân bằng thuật ngữ chuyên ngành dễ hiểu (Xây dựng uy tín chuyên gia).",
           "Step 3: Đưa ra giải pháp (Sản phẩm của bạn) và chứng minh bằng Review/Testimonial thực tế.",
           "Step 4: Chốt đơn bằng Call-To-Action mạnh mẽ đi kèm số lượng khan hiếm."
         ]},
-        { "t": "h", "sn": "03", "c": "Hình mẫu 2: Người kể chuyện truyền cảm hứng (The Storyteller) - Bậc thầy giữ chân" },
+        { "t": "h", "sn": "03", "c": "Hình mẫu 2: Người kể chuyện truyền cảm hứng (The Storyteller) - Kết nối bằng sự đồng cảm" },
         { "t": "p", "c": "Con người có một cơ chế phòng vệ tự nhiên chống lại quảng cáo, nhưng lại hoàn toàn vô thức mở lòng trước một câu chuyện hay. Khi bạn kể chuyện, não bộ khách hàng tiết ra Oxytocin (hormone của sự đồng cảm), khiến họ tin tưởng bạn vô điều kiện." },
         { "t": "p", "c": "<strong>Case Study Thực Tế:</strong> Thay vì bán một chiếc áo thun phông trơn bằng cách nói 'áo này vải cotton mát lắm', hãy kể câu chuyện: 'Chiếc áo này ra đời từ chính sự bực tức của mình khi mua phải 10 cái áo trên mạng và giặt 1 lần là xù lông. Mình đã tự đi đến 5 xưởng dệt ở Quảng Châu, sờ từng cuộn vải, thử nghiệm giặt 50 lần để đảm bảo chiếc áo các bạn đang thấy không bao giờ chảy xệ'. Khách hàng không mua chiếc áo, họ mua sự tâm huyết và hành trình gian nan của bạn." },
         { "t": "h", "sn": "04", "c": "Hình mẫu 3: Người giải trí năng lượng cao (The Entertainer) - Thỏi nam châm hút Traffic" },
         { "t": "p", "c": "Hãy nhớ rằng: Nền tảng mạng xã hội (TikTok, Facebook, Shopee Video) sinh ra là để <strong>giải trí</strong>. Khách hàng mở app sau một ngày làm việc mệt mỏi, họ muốn được cười, được xem những thứ thú vị. Nếu bạn làm họ vui, họ sẽ trả tiền cho bạn." },
         { "t": "p", "c": "Không phải ai cũng có năng khiếu diễn hài, nhưng năng lượng thì hoàn toàn có thể rèn luyện. Tốc độ nói nhanh, giọng vang, nụ cười luôn rạng rỡ, kết hợp với các Minigame, Flash Sale chớp nhoáng, hiệu ứng âm thanh (Soundboard) sẽ tạo ra một luồng sinh khí cuốn khách hàng vào vòng xoáy FOMO (Sợ bỏ lỡ)." },
         { "t": "h", "sn": "05", "c": "Chiến thuật ứng dụng tổng hợp (The Hybrid Approach)" },
-        { "t": "p", "c": "Một phiên live triệu đô không bao giờ sử dụng đơn điệu một hình mẫu. Bạn phải linh hoạt như một con tắc kè hoa:" },
+        { "t": "p", "c": "Một phiên live chỉn chu và hiệu quả thường kết hợp linh hoạt nhiều cách tiếp cận:" },
         { "t": "list", "items": [
           "15 Phút đầu tiên (Warm-up): Nhập vai <strong>The Entertainer</strong> để kéo Traffic. Tổ chức Minigame, tặng quà, năng lượng bùng nổ để giữ chân lượng mắt xem đạt đỉnh.",
           "30 Phút tiếp theo (Deep Dive): Chuyển sang <strong>The Expert</strong>. Lôi những sản phẩm chủ lực (Hero Products) ra phân tích sâu, giải quyết nỗi đau, giáo dục thị trường.",
@@ -109,7 +109,7 @@ export const articles: Record<string, Article> = {
       "#Studio"
     ],
     "vi": {
-      "title": "HỌC Setup ÁNH SÁNG LIVESTREAM dễ ợt với CHỈ 30 PHÚT!!!",
+      "title": "Hướng dẫn thiết lập ánh sáng Livestream cơ bản và hiệu quả trong 30 phút",
       "dek": "Hướng dẫn công thức 3 điểm sáng (Key, Fill, Backlight) chuẩn Studio chuyên nghiệp chỉ trong 30 phút thao tác.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
@@ -126,7 +126,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "Đây là nguyên tắc bất di bất dịch trong điện ảnh và nhiếp ảnh thương mại. <strong>Đừng bao giờ bật đèn huỳnh quang trên trần nhà và nghĩ thế là đủ!</strong> Ánh sáng trần nhà sẽ tạo ra những vùng bóng đổ (shadows) rất xấu dưới hốc mắt và mũi, khiến bạn trông già đi chục tuổi. Bạn cần thiết lập 3 nguồn sáng chiến lược sau:"
+    "c": "Đây là nguyên tắc nền tảng trong điện ảnh và nhiếp ảnh thương mại. <strong>Đừng bao giờ bật đèn huỳnh quang trên trần nhà và nghĩ thế là đủ!</strong> Ánh sáng trần nhà sẽ tạo ra những vùng bóng đổ (shadows) rất xấu dưới hốc mắt và mũi, khiến bạn trông già đi chục tuổi. Bạn cần thiết lập 3 nguồn sáng chiến lược sau:"
   },
   {
     "t": "list",
@@ -147,7 +147,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "<strong>Bước 2: Bổ sung Fill Light (10 phút)</strong>. Nếu không có ngân sách mua đèn Fill Light, hãy sử dụng một tấm hắt sáng (Reflector) màu trắng hoặc bạc, đặt phía bên tối của khuôn mặt để hắt lại ánh sáng từ Key Light. Nó rẻ bèo nhưng hiệu quả bất ngờ."
+    "c": "<strong>Bước 2: Bổ sung Fill Light (10 phút)</strong>. Nếu không có ngân sách mua đèn Fill Light, hãy sử dụng một tấm hắt sáng (Reflector) màu trắng hoặc bạc, đặt phía bên tối của khuôn mặt để hắt lại ánh sáng từ Key Light. Chi phí rất tiết kiệm nhưng mang lại hiệu quả rõ rệt."
   },
   {
     "t": "p",
@@ -160,11 +160,11 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "Khách hàng A bán mỹ phẩm cao cấp nhưng tỷ lệ chốt đơn rất lẹt đẹt vì da cô ấy trên live lúc nào cũng bị xỉn màu và bóng dầu (do ánh sáng gắt). Tôi yêu cầu cô ấy tắt đèn trần, mua 1 đèn Godox SL60W kèm Softbox lồng đèn 65cm đặt góc 45 độ, và 1 đèn hắt sáng nhỏ phía sau. <strong>Kết quả:</strong> Da cô ấy mướt như dùng filter làm đẹp, sản phẩm lên màu chuẩn xác, và doanh thu tăng gấp 4 lần trong tuần tiếp theo vì khách hàng tin tưởng vào hình ảnh chuyên nghiệp đó."
+    "c": "Khách hàng A bán mỹ phẩm cao cấp nhưng tỷ lệ chốt đơn rất lẹt đẹt vì da cô ấy trên live lúc nào cũng bị xỉn màu và bóng dầu (do ánh sáng gắt). Tôi yêu cầu cô ấy tắt đèn trần, mua 1 đèn Godox SL60W kèm Softbox lồng đèn 65cm đặt góc 45 độ, và 1 đèn hắt sáng nhỏ phía sau. <strong>Kết quả:</strong> Da cô ấy mướt như dùng filter làm đẹp, sản phẩm lên màu chuẩn xác, và hình ảnh trở nên chỉn chu, rõ nét hơn, nhận được sự tin tưởng và phản hồi tích cực từ người xem."
   },
   {
     "t": "quote",
-    "c": "Đừng mua camera xịn nếu bạn chưa biết cách setup ánh sáng. Ánh sáng chính là lớp trang điểm quyền lực nhất của mọi khung hình."
+    "c": "Đừng mua camera xịn nếu bạn chưa biết cách setup ánh sáng. Ánh sáng chính là yếu tố quan trọng giúp nâng tầm chất lượng của mọi khung hình."
   }
 ]
     },
@@ -224,7 +224,7 @@ export const articles: Record<string, Article> = {
       "#ThietBi"
     ],
     "vi": {
-      "title": "Micro livestream 3 triệu xịn nhất trong tầm giá sử dụng với điện thoại!!!",
+      "title": "Gợi ý micro livestream chất lượng tốt trong phân khúc 3 triệu đồng cho điện thoại",
       "dek": "Top micro thu âm dưới 3 triệu đồng hỗ trợ cắm trực tiếp Type-C/Lightning cho điện thoại lọc ồn cực nét.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
@@ -232,7 +232,7 @@ export const articles: Record<string, Article> = {
       "body": [
   {
     "t": "p",
-    "c": "Khán giả có thể bao dung với một khung hình hơi mờ, nhưng họ <strong>tuyệt đối không bao giờ tha thứ</strong> cho một luồng âm thanh bị rè, nhiễu, hoặc ngắt quãng. Âm thanh kém chất lượng là nguyên nhân số 1 khiến khách hàng Swipe-away (lướt qua) ngay trong 5 giây đầu tiên. Nếu bạn muốn trở thành chuyên gia, bạn phải nói với chất giọng của một chuyên gia."
+    "c": "Khán giả có thể bao dung với một khung hình hơi mờ, nhưng họ <strong>sẽ rất khó chịu và dễ rời đi</strong> nếu luồng âm thanh bị rè, nhiễu hoặc ngắt quãng. Âm thanh kém chất lượng là nguyên nhân số 1 khiến khách hàng Swipe-away (lướt qua) ngay trong 5 giây đầu tiên. Nếu bạn muốn trở thành chuyên gia, bạn phải nói với chất giọng của một chuyên gia."
   },
   {
     "t": "h",
@@ -253,7 +253,7 @@ export const articles: Record<string, Article> = {
     "items": [
       "<strong>Công nghệ chống ồn chủ động (ANC - Active Noise Cancelling):</strong> Đây là tiêu chí bắt buộc. Micro phải có thuật toán tự động triệt tiêu dải âm thanh môi trường thấp và làm nổi bật dải âm trung (giọng người).",
       "<strong>Độ trễ thấp (Low Latency):</strong> Đã bao giờ bạn xem live mà hình đi trước, tiếng lóp ngóp theo sau chưa? Trải nghiệm đó vô cùng nghiệp dư. Micro xịn phải dùng sóng 2.4GHz để truyền âm thanh tức thời không độ trễ.",
-      "<strong>Thời lượng pin trâu bò:</strong> Một phiên live cường độ cao thường kéo dài 4-6 tiếng. Micro của bạn phải trụ được ít nhất 7 tiếng và hộp sạc đi kèm phải sạc đầy lại nhanh chóng."
+      "<strong>Thời lượng pin bền bỉ:</strong> Một phiên live cường độ cao thường kéo dài 4-6 tiếng. Micro của bạn phải trụ được ít nhất 7 tiếng và hộp sạc đi kèm phải sạc đầy lại nhanh chóng."
     ]
   },
   {
@@ -263,7 +263,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "<strong>1. Micro cài áo không dây (Wireless Lavalier):</strong> (Ví dụ: DJI Mic, Rode Wireless GO đời cũ, Saramonic Blink500, Boya, GoChek). Đây là 'chân ái' cho các KOC/KOL bán hàng, người hay di chuyển liên tục, thay quần áo, hoặc đứng xa máy quay. Sự tiện lợi là tuyệt đối."
+    "c": "<strong>1. Micro cài áo không dây (Wireless Lavalier):</strong> (Ví dụ: DJI Mic, Rode Wireless GO đời cũ, Saramonic Blink500, Boya, GoChek). Đây là lựa chọn phù hợp cho người bán hàng, người hay di chuyển liên tục, thay trang phục, hoặc đứng xa máy quay, mang lại sự tiện lợi và linh hoạt tối đa."
   },
   {
     "t": "p",
@@ -284,7 +284,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "quote",
-    "c": "Giọng nói truyền cảm, không tạp âm là thứ vũ khí bạo chúa len lỏi vào tiềm thức người nghe và thôi miên họ nhấn nút chốt đơn."
+    "c": "Giọng nói rõ ràng, ấm áp và truyền cảm là cầu nối quan trọng giúp chạm tới cảm xúc và xây dựng niềm tin nơi người nghe."
   }
 ]
     },
@@ -464,16 +464,16 @@ export const articles: Record<string, Article> = {
       "body": [
   {
     "t": "p",
-    "c": "Bạn có bao giờ tự hỏi tại sao các phiên livestream kỷ lục hàng triệu đô của các Mega-KOL lại có cảm giác cực kỳ lôi cuốn, giống như đang xem một show truyền hình thực tế chuyên nghiệp? Bí mật không nằm ở sản phẩm, mà nằm ở <strong>Nghệ thuật chuyển cảnh Multi-Cam (Nhiều góc máy)</strong>. Nếu bạn chỉ live một góc máy duy nhất suốt 4 tiếng đồng hồ, khán giả sẽ bị mỏi mắt và chán nản."
+    "c": "Bạn có bao giờ tự hỏi tại sao các phiên livestream quy mô lớn của các nhà sáng tạo nội dung chuyên nghiệp lại có cảm giác lôi cuốn, giống như đang xem một show truyền hình thực tế chỉn chu? Điểm khác biệt quan trọng nằm ở <strong>Nghệ thuật chuyển cảnh Multi-Cam (Nhiều góc máy)</strong>. Nếu bạn chỉ live một góc máy duy nhất suốt 4 tiếng đồng hồ, khán giả sẽ dễ bị mỏi mắt và giảm hứng thú."
   },
   {
     "t": "h",
     "sn": "01",
-    "c": "Sức mạnh thao túng tâm lý của Multi-Cam"
+    "c": "Tác động thị giác của việc chuyển cảnh Multi-Cam"
   },
   {
     "t": "p",
-    "c": "Việc chuyển đổi liên tục giữa các góc máy tạo ra <strong>nhịp điệu hình ảnh (Visual Pacing)</strong>. Nó liên tục 'reset' lại sự chú ý của não bộ, khiến người xem không thể rời mắt. Cấu trúc Multi-Cam tiêu chuẩn cho một phiên chốt sale bùng nổ bao gồm:"
+    "c": "Việc chuyển đổi liên tục giữa các góc máy tạo ra <strong>nhịp điệu hình ảnh (Visual Pacing)</strong>. Nó liên tục làm mới sự chú ý của người xem, giúp giữ chân khán giả tốt hơn. Cấu trúc Multi-Cam tiêu chuẩn cho một phiên live bài bản bao gồm:"
   },
   {
     "t": "list",
@@ -498,7 +498,7 @@ export const articles: Record<string, Article> = {
       "<strong>Máy tính (PC/Laptop):</strong> Cấu hình khá trở lên (Card đồ họa rời như RTX 3060/4060) để gánh phần mềm xử lý.",
       "<strong>OBS Studio:</strong> Phần mềm luồng phát mã nguồn mở, hoàn toàn miễn phí nhưng mạnh mẽ như một đài truyền hình thu nhỏ.",
       "<strong>Capture Card (Thiết bị bắt hình):</strong> Bạn cần 2-3 chiếc Capture Card (như Elgato Cam Link 4K) để biến 2-3 chiếc máy ảnh thành 2-3 chiếc webcam đưa tín hiệu vào máy tính.",
-      "<strong>Bàn phím Stream Deck:</strong> (Elgato Stream Deck). Đây là vũ khí tối thượng. Bạn lập trình các nút bấm vật lý để chuyển đổi góc quay, bật nhạc hiệu, bật vỗ tay chỉ bằng một ngón tay, không cần đụng đến chuột."
+      "<strong>Bàn phím Stream Deck:</strong> (Elgato Stream Deck). Đây là công cụ hỗ trợ thao tác nhanh rất đắc lực. Bạn lập trình các nút bấm vật lý để chuyển đổi góc quay, bật nhạc hiệu, bật vỗ tay chỉ bằng một ngón tay, không cần đụng đến chuột."
     ]
   },
   {
@@ -572,15 +572,15 @@ export const articles: Record<string, Article> = {
       "#ChotDon"
     ],
     "vi": {
-      "title": "Cấu trúc kịch bản livestream chốt đơn TikTok Shop đột phá doanh số",
-      "dek": "Công thức kịch bản 60 phút bao gồm: Mở màn kéo tương tác -> Tung Deal sốc -> Giới thiệu tính năng -> Push chốt đơn.",
+      "title": "Cấu trúc kịch bản livestream TikTok Shop bài bản và tối ưu hiệu quả",
+      "dek": "Công thức kịch bản 60 phút bao gồm: Mở màn tạo tương tác -> Giới thiệu ưu đãi -> Phân tích tính năng -> Hướng dẫn đặt hàng.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
       "coverImage": "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?q=80&w=800&auto=format&fit=crop",
       "body": [
   {
     "t": "p",
-    "c": "Bạn đã bao giờ live suốt 4 tiếng, cổ họng đau rát, mồ hôi nhễ nhại nhưng chỉ lẹt đẹt vài đơn hàng? Nếu bạn đang live theo bản năng - lên nghĩ gì nói nấy - thì bạn đang ném tiền của mình qua cửa sổ. Mọi phiên live bùng nổ nghìn đơn đều được vận hành dựa trên một <strong>Kịch bản chốt đơn được thiết kế với độ sát thương cao</strong>."
+    "c": "Bạn đã bao giờ live suốt 4 tiếng, cổ họng đau rát, mồ hôi nhễ nhại nhưng chỉ lẹt đẹt vài đơn hàng? Nếu bạn đang live theo bản năng - lên nghĩ gì nói nấy - thì bạn đang ném tiền của mình qua cửa sổ. Mọi phiên live đạt hiệu quả tốt đều được vận hành dựa trên một <strong>Kịch bản được chuẩn bị kỹ lưỡng và có cấu trúc rõ ràng</strong>."
   },
   {
     "t": "h",
@@ -593,7 +593,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "<strong>1. Attention (Thu hút sự chú ý - Hook):</strong> 3 giây đầu tiên. Đừng chào hỏi 'Em chào chị Nguyễn A'. Lỗi thời rồi. Hãy dùng Hook (Lưỡi câu) cực mạnh. Ví dụ: Đập một trái dừa (tạo âm thanh lớn), giơ bảng Flash Sale 1K, hoặc nói một câu sốc óc: 'Ai da ngăm đen dùng đủ loại không trắng thì ở lại ngay luồng live này!'."
+    "c": "<strong>1. Attention (Thu hút sự chú ý - Hook):</strong> 3 giây đầu tiên. Đừng chào hỏi 'Em chào chị Nguyễn A'. Lỗi thời rồi. Hãy dùng Hook (Lưỡi câu) tự nhiên. Ví dụ: Tạo âm thanh trực quan, giơ bảng ưu đãi, hoặc đặt một câu hỏi gợi mở đánh trúng vấn đề người xem quan tâm: 'Ai da ngăm đen dùng nhiều loại không cải thiện thì hãy cùng xem trải nghiệm trong buổi live này nhé!'."
   },
   {
     "t": "p",
@@ -605,7 +605,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "<strong>4. Action (Kêu gọi hành động - Thao túng khan hiếm):</strong> <strong>Đây là đòn quyết định.</strong> Đừng nói nhẹ nhàng: 'Mọi người mua ủng hộ em'. Hãy ép họ phải quyết định ngay lập tức bằng sự khan hiếm (Scarcity). 'Em chỉ xin phép công ty đúng 10 mã giảm giá 50% này. Hết 10 mã giá sẽ quay về 500k. Góc trái màn hình, nhấp vào giỏ hàng ngay. Còn đúng 3 mã cuối cùng!'."
+    "c": "<strong>4. Action (Kêu gọi hành động - Nhấn mạnh tính kịp thời):</strong> Hãy tạo động lực để người xem đưa ra quyết định mua hàng thuận lợi nhất với chương trình ưu đãi có số lượng giới hạn: 'Hôm nay mình dành tặng 10 suất ưu đãi 50% cho các bạn theo dõi live. Bạn nhấp vào giỏ hàng góc trái màn hình để nhận ưu đãi ngay nhé!'."
   },
   {
     "t": "h",
@@ -933,11 +933,11 @@ export const articles: Record<string, Article> = {
   {
     "t": "h",
     "sn": "01",
-    "c": "3 Sát thủ vô hình giết chết luồng âm thanh"
+    "c": "3 nguyên nhân phổ biến làm suy giảm chất lượng âm thanh"
   },
   {
     "t": "p",
-    "c": "<strong>1. Hiệu ứng Hang Động (Room Reverb):</strong> Lỗi kinh điển của những người mới dọn vào phòng trống để live. Âm thanh đập vào tường trơn và dội lại liên tục tạo ra tiếng vang ồm ồm (echo). Khán giả có cảm giác bạn đang ngồi trong nhà vệ sinh để bán hàng."
+    "c": "<strong>1. Hiệu ứng Hang Động (Room Reverb):</strong> Lỗi phổ biến khi live trong phòng trống. Âm thanh đập vào tường trơn và dội lại liên tục tạo ra tiếng vang ồm ồm (echo), khiến giọng nói bị loãng và thiếu tính chuyên nghiệp."
   },
   {
     "t": "p",
@@ -1157,7 +1157,7 @@ export const articles: Record<string, Article> = {
       "#LiveTips"
     ],
     "vi": {
-      "title": "Bí quyết giữ chân hàng ngàn người xem trong 5 phút đầu tiên",
+      "title": "Kinh nghiệm giữ chân người xem hiệu quả trong những phút đầu phiên live",
       "dek": "Chiến thuật mở màn phòng live ấn tượng, loại bỏ thói quen lướt qua của khán giả chỉ trong 5 giây đầu.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
@@ -1165,16 +1165,16 @@ export const articles: Record<string, Article> = {
       "body": [
   {
     "t": "p",
-    "c": "Luật chơi của Livestream vô cùng nghiệt ngã: Thuật toán quyết định có phân phối luồng live của bạn cho hàng chục ngàn người khác hay không <strong>hoàn toàn dựa vào dữ liệu của 5 phút đầu tiên</strong>. Nếu khán giả lướt vào và rời đi trong vòng 30 giây (High Bounce Rate), TikTok/Facebook sẽ đánh giá live của bạn là rác (Low Quality Content) và lập tức 'đóng băng' traffic. 5 phút đầu tiên không phải để bán hàng, mà là cuộc chiến sinh tồn để thao túng thuật toán."
+    "c": "Thuật toán quyết định có phân phối tiếp luồng live của bạn hay không dựa rất nhiều vào dữ liệu của những phút đầu tiên. Nếu khán giả lướt vào và rời đi quá nhanh, nền tảng sẽ giảm đề xuất phiên live. Vì vậy, 5 phút đầu tiên đóng vai trò bản lề giúp tạo ấn tượng ban đầu và giữ chân người xem ở lại."
   },
   {
     "t": "h",
     "sn": "01",
-    "c": "Vũ khí số 1: 'Cái Móc' Khởi Đầu (The Opening Hook)"
+    "c": "Yếu tố quan trọng: Mở đầu thu hút (The Opening Hook)"
   },
   {
     "t": "p",
-    "c": "Đừng bao giờ bắt đầu bằng: 'Em chào mọi người, mọi người vào đông đông đi rồi em bắt đầu nhé'. Khán giả sẽ không đợi. Bạn phải <strong>bật chế độ năng lượng 200% ngay từ giây số 0</strong>."
+    "c": "Đừng bao giờ bắt đầu bằng: 'Em chào mọi người, mọi người vào đông đông đi rồi em bắt đầu nhé'. Khán giả sẽ không đợi. Bạn nên <strong>giữ phong thái tươi vui, tràn đầy năng lượng tích cực ngay từ giây đầu tiên</strong>."
   },
   {
     "t": "list",
@@ -1187,7 +1187,7 @@ export const articles: Record<string, Article> = {
   {
     "t": "h",
     "sn": "02",
-    "c": "Quy tắc 30 Giây: Tương tác bắt buộc (Forced Engagement)"
+    "c": "Quy tắc 30 Giây: Khơi gợi tương tác tự nhiên"
   },
   {
     "t": "p",
@@ -1204,7 +1204,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "Đây là kỹ thuật viết kịch bản của các bộ phim bom tấn Hollywood. Bạn hé lộ một bí mật vô cùng hấp dẫn nhưng cố tình <strong>chưa giải quyết ngay</strong>, buộc khán giả phải ở lại xem tiếp."
+    "c": "Đây là kỹ thuật kể chuyện thường thấy trong nghệ thuật biên kịch điện ảnh. Bạn hé lộ một nội dung hấp dẫn nhưng khéo léo <strong>chưa giải quyết ngay</strong>, tạo sự tò mò để người xem đồng hành tiếp cùng bạn."
   },
   {
     "t": "p",
@@ -1337,7 +1337,7 @@ export const articles: Record<string, Article> = {
   {
     "t": "h",
     "sn": "04",
-    "c": "Tính năng Filter (Bộ lọc) - Vũ khí bí mật"
+    "c": "Tính năng Filter (Bộ lọc) - Tinh chỉnh hình ảnh chuyên sâu"
   },
   {
     "t": "p",
@@ -1345,7 +1345,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "quote",
-    "c": "Đừng sợ OBS. Nó là công cụ miễn phí duy nhất có thể đưa đẳng cấp livestream của bạn từ 'người bán hàng rong' lên 'đài truyền hình quốc gia'."
+    "c": "Đừng ngại tìm hiểu OBS. Đây là phần mềm mã nguồn mở mạnh mẽ giúp hình ảnh livestream của bạn trở nên bài bản và chỉn chu như một buổi phát sóng chuyên nghiệp."
   }
 ]
     },
@@ -1627,14 +1627,14 @@ export const articles: Record<string, Article> = {
     ],
     "vi": {
       "title": "Đánh giá chi tiết các dòng soundcard livestream tốt nhất hiện nay",
-      "dek": "So sánh thực tế các dòng Soundcard thần thánh: Focusrite Scarlett, Yamaha AG03, Icon Upod Pro, Maonocaster.",
+      "dek": "So sánh thực tế các dòng Soundcard phổ biến và đáng tin cậy: Focusrite Scarlett, Yamaha AG03, Icon Upod Pro, Maonocaster.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
       "coverImage": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
       "body": [
   {
     "t": "p",
-    "c": "Nếu Micro là 'cuống họng' thu nhận âm thanh, thì Soundcard (Audio Interface) chính là 'não bộ' xử lý âm thanh đó. Cắm trực tiếp một chiếc micro xịn vào lỗ 3.5mm của máy tính giống như việc đổ xăng E5 vào siêu xe Ferrari. Một chiếc Soundcard tốt sẽ cung cấp nguồn điện sạch (Phantom 48V) cho mic, khuếch đại tín hiệu (Pre-amp) không bị rè, và cung cấp các hiệu ứng (Effects) giúp giọng nói của bạn trở nên quyền lực, vang dội như một diễn viên lồng tiếng."
+    "c": "Nếu Micro là nơi thu nhận âm thanh, thì Soundcard (Audio Interface) chính là trung tâm xử lý âm thanh đó. Một chiếc Soundcard tốt sẽ cung cấp nguồn điện ổn định (Phantom 48V) cho mic, khuếch đại tín hiệu (Pre-amp) sạch sẽ không bị rè, giúp giọng nói của bạn trở nên ấm áp, tròn vành rõ chữ và truyền cảm hơn."
   },
   {
     "t": "h",
@@ -1965,7 +1965,7 @@ export const articles: Record<string, Article> = {
       "#QuangCao"
     ],
     "vi": {
-      "title": "Bí kíp chạy quảng cáo Livestream TikTok (Live Ads) siêu lợi nhuận",
+      "title": "Kinh nghiệm tối ưu chiến dịch quảng cáo Livestream TikTok (Live Ads) hiệu quả",
       "dek": "Cách thiết lập chiến dịch TikTok Live Ads đẩy mắt xem đúng đối tượng khách hàng có khả năng chốt đơn cao.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
@@ -1973,7 +1973,7 @@ export const articles: Record<string, Article> = {
       "body": [
   {
     "t": "p",
-    "c": "Nếu bạn nghĩ rằng chỉ cần lên live và đợi thuật toán tự nhiên (Organic Traffic) mang khách đến, bạn sẽ nhanh chóng bị nghiền nát bởi các đối thủ. Chạy quảng cáo Livestream (Live Ads / TikTok Ads) là một đòn bẩy tài chính (Leverage) bắt buộc phải sử dụng để khuếch đại doanh thu từ mức 10 triệu lên 100 triệu."
+    "c": "Bên cạnh lượng tiếp cận tự nhiên (Organic Traffic), việc sử dụng quảng cáo Livestream (Live Ads / TikTok Ads) một cách hợp lý sẽ là công cụ hỗ trợ hữu ích giúp gia tăng độ phủ và tối ưu hiệu quả tiếp cận khách hàng tiềm năng."
   },
   {
     "t": "h",
@@ -2002,7 +2002,7 @@ export const articles: Record<string, Article> = {
     "items": [
       "<strong>Bước 1: Chuẩn bị tung Deal mồi.</strong> Bạn (Host) thông báo: <em>'Đúng 5 phút nữa em tung 50 mã sạc dự phòng giá 9K, anh chị chuẩn bị nhé!'</em>.",
       "<strong>Bước 2: Bấm nút kích Ads.</strong> Trợ lý kỹ thuật ngay lập tức nhồi ngân sách lớn (Vít Ads) để bơm một lượng Traffic cực mạnh vào phòng live đúng thời điểm này.",
-      "<strong>Bước 3: Gặt hái (Harvesting).</strong> Số mắt xem tăng đột biến. Khán giả mới vào thấy không khí hừng hực tranh cướp Deal 9K, họ sẽ bị cuốn vào vòng xoáy FOMO. Ngay sau khi xả xong Deal mồi, bạn lập tức đưa ra Sản phẩm Chủ Lực (Lợi nhuận cao). Đây là lúc những khách hàng mới bị thôi miên và xuống tiền chốt đơn."
+      "<strong>Bước 3: Gặt hái (Harvesting).</strong> Số mắt xem tăng. Khán giả mới vào thấy không khí sôi nổi của Deal ưu đãi sẽ hào hứng hơn. Ngay sau khi giới thiệu xong Deal quà tặng, bạn bắt đầu chia sẻ về Sản phẩm Chủ Lực để khách hàng hiểu rõ giá trị và đưa ra quyết định mua hàng thuận lợi hơn."
     ]
   },
   {
@@ -2012,7 +2012,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "Tuyệt đỉnh của chạy Ads là không cần tìm khách mới. Hãy tạo tệp Tùy chỉnh (Custom Audience) gồm những người: <strong>Đã xem video TikTok của bạn trên 75%</strong> hoặc <strong>Đã từng thêm hàng vào giỏ nhưng chưa thanh toán</strong>. Chạy quảng cáo Livestream nhắm thẳng vào tệp này. Tỷ lệ chuyển đổi (CVR) của tệp Retargeting thường cao gấp 3 lần tệp khách lạnh (Cold Traffic)."
+    "c": "Một cách tiếp cận rất hiệu quả khi chạy Ads là tập trung vào tệp khách hàng quen thuộc. Hãy tạo tệp Tùy chỉnh (Custom Audience) gồm những người: <strong>Đã xem video TikTok của bạn trên 75%</strong> hoặc <strong>Đã từng thêm hàng vào giỏ nhưng chưa thanh toán</strong>. Chạy quảng cáo Livestream nhắm thẳng vào tệp này sẽ mang lại tỷ lệ chuyển đổi (CVR) cao hơn đáng kể so với tệp khách mới hoàn toàn."
   },
   {
     "t": "quote",
@@ -2076,7 +2076,7 @@ export const articles: Record<string, Article> = {
       "#TikTokShop"
     ],
     "vi": {
-      "title": "Danh sách các vi phạm cấm kỵ dễ bị khóa mõm trên TikTok Shop",
+      "title": "Những lỗi vi phạm chính sách cần lưu ý để tránh bị hạn chế tài khoản trên TikTok Shop",
       "dek": "Tổng hợp các từ khóa cấm, hành vi vi phạm chính sách dẫn đến bị tắt tiếng, bóp tương tác hoặc cấm kênh.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
@@ -2084,7 +2084,7 @@ export const articles: Record<string, Article> = {
       "body": [
   {
     "t": "p",
-    "c": "TikTok Shop không phải là cái chợ truyền thống. Nó là một nền tảng có các thuật toán kiểm duyệt nội dung (Moderation AI) khắt khe bậc nhất thế giới. Chỉ một giây sẩy miệng hoặc một hành động vô tình, luồng live của bạn có thể bị 'Bóp tương tác', 'Cắt live' hoặc tồi tệ hơn là <strong>Khóa vĩnh viễn giỏ hàng (Ban Shop)</strong>."
+    "c": "TikTok Shop không phải là cái chợ truyền thống. Nó là một nền tảng có các thuật toán kiểm duyệt nội dung (Moderation AI) rất chặt chẽ và tự động hóa cao. Chỉ một sơ suất về ngôn từ hoặc một hành vi không phù hợp, luồng live của bạn có thể bị giảm tương tác, ngắt live hoặc tồi tệ hơn là <strong>bị hạn chế tính năng giỏ hàng</strong>."
   },
   {
     "t": "h",
@@ -2339,18 +2339,18 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "<strong>Dùng máy ảnh Mirrorless:</strong> Đây là đẳng cấp (Tier) của các Studio triệu đô. Máy ảnh có cảm biến lớn (APS-C hoặc Full-Frame) thu nhận ánh sáng gấp 10 lần điện thoại. Kết hợp với ống kính xịn, nó bóc tách hoàn toàn bạn khỏi background, da dẻ mịn màng, hình ảnh trong vắt như một bộ phim điện ảnh (Cinematic look)."
+    "c": "<strong>Dùng máy ảnh Mirrorless:</strong> Đây là lựa chọn chuẩn mực cho các Studio chuyên nghiệp. Máy ảnh có cảm biến lớn (APS-C hoặc Full-Frame) thu nhận ánh sáng tốt hơn nhiều so với điện thoại. Kết hợp với ống kính phù hợp, nó bóc tách chủ thể rõ ràng khỏi background, màu da tự nhiên và hình ảnh trong trẻo, giàu chiều sâu."
   },
   {
     "t": "h",
     "sn": "02",
-    "c": "Tiêu chí chí mạng khi chọn mua Máy ảnh Livestream"
+    "c": "Tiêu chí quan trọng khi chọn mua Máy ảnh Livestream"
   },
   {
     "t": "list",
     "items": [
       "<strong>1. Khả năng tản nhiệt (Clean HDMI & No Overheating):</strong> Máy ảnh chụp ảnh sinh ra để chụp từng tấm. Bắt nó quay liên tục 5 tiếng, nó sẽ báo lỗi quá nhiệt và tự tắt (Ví dụ dòng Sony A6300 cũ). Hãy chọn các máy có thiết kế tản nhiệt tốt, chuyên dùng để quay phim.",
-      "<strong>2. Tự động lấy nét theo mắt (Eye-AF):</strong> Khi bạn giơ sản phẩm lên rồi hạ xuống, máy phải lập tức bắt nét lại vào mắt bạn trong 0.1 giây (Không được có hiện tượng lấy nét thụt thò - Hunting). Về khoản này, thuật toán AF của <strong>Sony</strong> đang là vị vua tuyệt đối.",
+      "<strong>2. Tự động lấy nét theo mắt (Eye-AF):</strong> Khi bạn giơ sản phẩm lên rồi hạ xuống, máy phải nhanh chóng bắt nét lại vào mắt bạn một cách êm ái. Về điểm này, tính năng AF của <strong>Sony</strong> được đánh giá rất cao về độ tin cậy.",
       "<strong>3. Nguồn điện giả (Dummy Battery):</strong> Đừng dùng pin zin, nó sẽ hết sau 1 tiếng. Bạn phải mua một cục Pin Giả (Dummy Battery) cắm thẳng vào ổ điện 220V để máy chạy 24/7 không lo sập nguồn."
     ]
   },
@@ -2361,7 +2361,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "<strong>1. Phân khúc Cơ bản (15 - 20 Triệu): Sony ZV-E10 + Ống kính Sigma 16mm f/1.4</strong>. Đây là 'Quốc thoại' của giới livestream. ZV-E10 có nút bấm 'Showcase' thần thánh, tự động lấy nét vào sản phẩm ngay khi bạn giơ lên trước ống kính. Sigma 16mm tạo góc rộng, bắt sáng cực tốt, background xóa phông mượt mà."
+    "c": "<strong>1. Phân khúc Cơ bản (15 - 20 Triệu): Sony ZV-E10 + Ống kính Sigma 16mm f/1.4</strong>. Đây là bộ đôi rất phổ biến trong giới livestream. ZV-E10 có tính năng 'Product Showcase' tiện lợi, tự động chuyển nét mượt mà sang sản phẩm ngay khi giơ lên trước ống kính. Sigma 16mm tạo góc quay rộng, bắt sáng tốt và xóa phông dịu mắt."
   },
   {
     "t": "p",
@@ -2441,7 +2441,7 @@ export const articles: Record<string, Article> = {
       "body": [
   {
     "t": "p",
-    "c": "Nhiều người nghĩ rằng chỉ cần mua cái điện thoại xịn, mua cái vòng đèn LED 300k ngoài chợ rồi ngồi đại ở góc phòng ngủ là có thể kiếm tiền tỷ từ Livestream. Đây là ảo tưởng ngọt ngào nhưng chết người. Trong kỷ nguyên thương mại điện tử 2026, khi khán giả đã bị 'bội thực' bởi hàng triệu luồng live mỗi ngày, một Studio được setup bài bản không còn là 'đồ trang sức', mà là <strong>Vũ khí cạnh tranh sinh tử (Competitive Advantage)</strong>."
+    "c": "Nhiều người nghĩ rằng chỉ cần một chiếc điện thoại và chiếc đèn nhỏ đặt ở góc phòng là đủ để tạo ra những phiên live thành công. Tuy nhiên, khi nhu cầu thưởng thức của khán giả ngày càng cao, một không gian Studio được chuẩn bị và setup bài bản sẽ là <strong>yếu tố quan trọng tạo nên sự tin tưởng và thiện cảm lâu dài (Competitive Advantage)</strong>."
   },
   {
     "t": "h",
@@ -2574,7 +2574,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "<strong>30 Phút Đầu: Quà Tặng Đỉnh Cao (The Crazy Giveaway).</strong> Đừng tặng những thứ rẻ tiền (như móc khóa 5k). Hãy tặng một món quà cực kỳ giá trị (Ví dụ: 3 chiếc Máy rửa mặt trị giá 1 triệu/chiếc). <em>'Trong buổi ra mắt hôm nay, em không bán hàng, em lên đây để làm quen! Đúng 15 phút nữa em sẽ quay số tặng MIỄN PHÍ chiếc máy này. Anh chị ở lại thả tim và chia sẻ giúp em nhé!'</em>. Điều này tạo ra một lượng Engagement khổng lồ để thuật toán đẩy luồng live lên xu hướng."
+    "c": "<strong>30 Phút Đầu: Quà Tặng Khởi Động (The Giveaway).</strong> Hãy chuẩn bị một món quà ý nghĩa và thiết thực để tri ân những khán giả đầu tiên vào phòng live. <em>'Trong buổi ra mắt hôm nay, mình rất vui được gặp gỡ và làm quen cùng mọi người! Lát nữa mình sẽ quay số gửi tặng món quà nhỏ này. Mọi người cùng thả tim và tương tác với mình nhé!'</em>. Điều này tạo ra sự kết nối ấm áp và giúp phiên live nhận được nhiều tương tác tích cực."
   },
   {
     "t": "p",
@@ -2672,7 +2672,7 @@ export const articles: Record<string, Article> = {
   },
   {
     "t": "p",
-    "c": "Đây là 'công thức ma thuật' được sử dụng trong 90% các bộ phim bom tấn Hollywood (như Transformers, Avengers) và hiện đang thống trị các phòng live chuyên nghiệp nhất."
+    "c": "Đây là nguyên lý phối màu ánh sáng kinh điển thường được áp dụng trong điện ảnh và các studio ghi hình chuyên nghiệp."
   },
   {
     "t": "list",
@@ -2770,7 +2770,7 @@ export const articles: Record<string, Article> = {
       "#KhaiKhau"
     ],
     "vi": {
-      "title": "Luyện giọng nói trầm ấm và quyền lực để thu hút người nghe",
+      "title": "Luyện giọng nói trầm ấm và truyền cảm để tạo thiện cảm với người nghe",
       "dek": "Bài tập luyện hơi thở bụng, phát âm tròn vành rõ chữ và điều khiển tông giọng trầm ấm cuốn hút.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
@@ -2778,7 +2778,7 @@ export const articles: Record<string, Article> = {
       "body": [
   {
     "t": "p",
-    "c": "Tại sao có những người chỉ nói vài câu, đám đông đã im lặng lắng nghe? Lại có những người gào thét khản cổ nhưng chẳng ai quan tâm? Sự khác biệt không nằm ở thiết bị micro, mà nằm ở <strong>Nội lực và Tần số của giọng nói (Vocal Authority)</strong>. Trong một luồng live, giọng nói của bạn là thứ vũ khí tàng hình trực tiếp đâm thẳng vào tiềm thức khách hàng, quyết định xem họ coi bạn là một kẻ bán dạo hay một vị 'vua' trong lĩnh vực của mình."
+    "c": "Tại sao có những người chỉ nói vài câu từ tốn, cả khán phòng đã chăm chú lắng nghe? Lại có những người cố nói rất to nhưng người nghe lại dễ mất tập trung? Sự khác biệt không nằm ở thiết bị micro, mà nằm ở <strong>Nội lực và Tần số của giọng nói (Vocal Presence)</strong>. Trong một buổi chia sẻ hay livestream, giọng nói chính là cầu nối cảm xúc quan trọng, thể hiện sự chỉn chu, chân thành và tôn trọng đối với người nghe."
   },
   {
     "t": "h",
@@ -2793,13 +2793,13 @@ export const articles: Record<string, Article> = {
     "t": "list",
     "items": [
       "<strong>Giọng mũi (Nasal Voice):</strong> Xảy ra khi bạn hồi hộp, cố nói to, hơi thở nông (chỉ lấy hơi đến ngực). Âm thanh bị ép qua mũi, the thé, chói tai. Nghe trong 5 phút đầu có vẻ năng lượng, nhưng nghe 30 phút, người xem sẽ bị nhức đầu và thoát kênh.",
-      "<strong>Giọng ngực (Chest Voice):</strong> Là giọng phát ra khi bạn lấy hơi sâu xuống bụng (Thở bụng - Diaphragmatic breathing) và cộng hưởng âm thanh ở lồng ngực. Âm thanh nghe trầm, ấm, dày dặn và có độ rền (Resonance). <strong>Nghiên cứu khoa học chứng minh: Con người (cả nam và nữ) có xu hướng tin tưởng và phục tùng những người có âm vực trầm hơn.</strong>"
+      "<strong>Giọng ngực (Chest Voice):</strong> Là giọng phát ra khi bạn lấy hơi sâu xuống bụng (Thở bụng - Diaphragmatic breathing) và cộng hưởng âm thanh ở lồng ngực. Âm thanh nghe trầm, ấm, dày dặn và có độ rền (Resonance). <strong>Nhiều nghiên cứu chỉ ra rằng: Âm sắc trầm ấm, tự nhiên thường mang lại cảm giác an tâm, tin cậy và dễ chịu cho người nghe.</strong>"
     ]
   },
   {
     "t": "h",
     "sn": "02",
-    "c": "Kỹ thuật 'Ngắt Nghỉ' Thao Túng Tâm Lý (The Power Pause)"
+    "c": "Kỹ thuật 'Ngắt Nghỉ' Tinh Tế (The Power Pause)"
   },
   {
     "t": "p",
@@ -2993,20 +2993,20 @@ export const articles: Record<string, Article> = {
       "#MC"
     ],
     "vi": {
-      "title": "Quyền Năng Của Giọng Nói - Tại Sao Giọng Thông Thường Lại Kéo Tụt Sự Nghiệp Của Bạn?",
-      "dek": "Khám phá lý do tại sao một giọng nói được huấn luyện bài bản lại có sức mạnh chốt sale và tạo thiện cảm gấp nhiều lần so với giọng nói thông thường.",
+      "title": "Vai Trò Của Giọng Nói — Vì Sao Cải Thiện Chất Giọng Giúp Bạn Tự Tin Hơn Trong Sự Nghiệp?",
+      "dek": "Khám phá vì sao một giọng nói được rèn luyện bài bản lại giúp bạn tự tin giao tiếp, xây dựng thiện cảm và tạo dựng niềm tin bền vững.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
       "coverImage": "/images/blog/voice_training_cover.jpg",
       "body": [
   {
     "t": "p",
-    "c": "Có bao giờ bạn xem lại video mình vừa quay và cảm thấy rùng mình ngượng ngùng: <em>'Trời ơi, giọng mình đây sao? Sao nó chua, chóe và thiếu tự tin đến thế?'</em>. Đừng lo, 99% mọi người đều trải qua cảm giác đó (Hiện tượng Voice Confrontation). Sự khác biệt là: Những người thành công sẽ tìm cách rèn luyện nó, còn người thất bại thì trốn tránh. <strong>Giọng nói chính là 'Giao diện' (UI/UX) của tâm hồn và trí tuệ bạn.</strong>"
+    "c": "Có bao giờ bạn xem lại video mình vừa quay và cảm thấy bối rối: <em>'Trời ơi, giọng mình đây sao? Sao nó hơi mỏng và thiếu tự tin đến thế?'</em>. Đừng lo, phần lớn mọi người đều trải qua cảm giác đó (Hiện tượng Voice Confrontation). Sự khác biệt là: Những ai mong muốn hoàn thiện bản thân sẽ kiên trì rèn luyện để từng bước cải thiện. <strong>Giọng nói chính là cầu nối thể hiện phong thái và sự chân thành của bạn.</strong>"
   },
   {
     "t": "h",
     "sn": "01",
-    "c": "Tại sao Giọng nói Quyết định Tỷ lệ Chốt đơn?"
+    "c": "Tại sao Giọng nói Quyết định Sự Tin Tưởng Của Người Nghe?"
   },
   {
     "t": "p",

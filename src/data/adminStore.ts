@@ -94,8 +94,8 @@ export const defaultServices: ServiceItem[] = [
     id: 'sv-3',
     iconName: 'Tv',
     title: 'Sản Xuất Livestream Bán Hàng Brand',
-    description: 'Tối ưu phiên live bán hàng TikTok Shop, Shopee Live với kịch bản chốt đơn kỷ lục và điều phối phòng live.',
-    tags: 'TikTok Shop Live · Shopee Live · Kịch Bản Chốt Đơn · Vận Hành Phòng Live',
+    description: 'Tối ưu phiên live bán hàng TikTok Shop, Shopee Live với kịch bản mạch lạc, thu hút và điều phối phòng live chỉn chu.',
+    tags: 'TikTok Shop Live · Shopee Live · Kịch Bản Thu Hút · Vận Hành Phòng Live',
     thumbnailUrl: '/images/covers/thumb_service_3.png'
   },
   {
@@ -110,7 +110,7 @@ export const defaultServices: ServiceItem[] = [
     id: 'sv-5',
     iconName: 'Award',
     title: 'Đào Tạo Kỹ Năng MC & Thuyết Trình Sân Khấu',
-    description: 'Xây dựng sự tự tin, thần thái trước camera, ngôn ngữ cơ thể và kỹ năng làm chủ mọi sự kiện trực tiếp.',
+    description: 'Xây dựng sự tự tin, thần thái trước camera, ngôn ngữ cơ thể và kỹ năng làm chủ các sự kiện trực tiếp một cách linh hoạt.',
     tags: 'Thuyết Trình Sân Khấu · Thần Thái Camera · Thấu Hiểu Tâm Lý · Kịch Bản',
     thumbnailUrl: '/images/covers/thumb_course_4.png'
   }
@@ -670,7 +670,7 @@ export const defaultTestimonials: TestimonialItem[] = [
     id: 't-4',
     name: 'Vũ Hải Yến',
     role: 'Giám Đốc Truyền Thông / Đối Tác Sản Xuất Live',
-    content: 'Hợp tác sản xuất cùng MC Xuân Hiến mang lại sự an tâm tuyệt đối. Khả năng làm chủ sân khấu, điều phối kịch bản và xử lý sự cố trực tiếp của anh luôn đạt tiêu chuẩn truyền hình cao nhất.',
+    content: 'Hợp tác sản xuất cùng MC Xuân Hiến mang lại sự an tâm và tin cậy. Khả năng làm chủ sân khấu, điều phối kịch bản và xử lý sự cố trực tiếp của anh luôn đảm bảo sự chỉn chu và đạt chuẩn mực.',
     rating: 5,
     avatarUrl: '/images/avatars/avatar_4.jpg'
   }
@@ -740,12 +740,12 @@ export const defaultAdminData: FullAdminData = {
     ],
     aboutTrainingVideos: [],
     studioLocation: "TP. Hồ Chí Minh (Đào tạo Offline 1-1 & Online)",
-    ctaHeader: "BẮT ĐẦU HÀNH TRÌNH BỨT PHÁ CÙNG XUÂN HIẾN",
+    ctaHeader: "ĐỒNG HÀNH VÀ CHIA SẺ CÙNG XUÂN HIẾN",
     ctaSubheader: "Bạn cần thiết kế lộ trình đào tạo riêng?",
     ctaDescription: "Liên hệ trực tiếp với Xuân Hiến qua Zalo/Hotline hoặc gửi thông tin để nhận buổi tư vấn 1-1 định hướng miễn phí.",
     videoBgUrl: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_065045_c44942da-53c6-4804-b734-f9e07fc22e08.mp4",
     heroHeadline1: "ĐÀO TẠO KỸ NĂNG CÁ NHÂN",
-    heroHeadline2: "TUYỆT VỜI CHO BẠN",
+    heroHeadline2: "THIẾT THỰC DÀNH CHO BẠN",
     heroSub: "Tôi là <strong>Xuân Hiến</strong> — Chuyên gia Đào Tạo Kỹ Năng, Mentor đồng hành & Producer Livestream chuyên nghiệp với <strong>12+ năm kinh nghiệm MC truyền hình</strong> và <strong>8+ năm tư vấn setup studio livestream</strong>.",
     stat1Value: "12+",
     stat1Label: "Năm MC Truyền Hình",

@@ -13,7 +13,7 @@ export const translations: Record<Language, Record<string, string>> = {
     
     hero_sys: "SYS.ONLINE — ĐÀO TẠO KỸ NĂNG CÁ NHÂN & LIVESTREAM STUDIO",
     hero_h1a: "ĐÀO TẠO KỸ NĂNG CÁ NHÂN",
-    hero_h1b: "TUYỆT VỜI CHO BẠN",
+    hero_h1b: "THIẾT THỰC DÀNH CHO BẠN",
     hero_sub: "Tôi là <strong>Nguyễn Hồng Xuân Hiến</strong> — Chuyên gia Đào Tạo Kỹ Năng Cá Nhân, Mentor đồng hành & Producer Livestream chuyên nghiệp với <strong>10+ năm kinh nghiệm MC truyền hình</strong> và <strong>8+ năm tư vấn setup studio livestream</strong>.",
     hero_btn1: "Đăng ký khóa học",
     hero_btn2: "Xem chi tiết dịch vụ",
@@ -35,7 +35,7 @@ export const translations: Record<Language, Record<string, string>> = {
     p2h: "Đào tạo Thực chiến",
     p2p: "Không giảng lý thuyết suông. Cầm tay chỉ việc từ kỹ thuật ánh sáng, thiết bị, tiếng nói, kịch bản cho đến thần thái lên hình.",
     p3h: "Kinh nghiệm thực chiến 10+ năm",
-    p3p: "Á quân TV Face 2017, MC Chuyện Trưa 12 Giờ, dẫn trực tiếp trên 14 đài truyền hình & sản xuất livestream cho các brand hàng đầu.",
+    p3p: "Á quân TV Face 2017, MC Chuyện Trưa 12 Giờ, dẫn trực tiếp trên 14 đài truyền hình & sản xuất livestream cho các nhãn hàng, thương hiệu.",
 
     a_achievements_title: "THÀNH TỰU & KINH NGHIỆM THỰC CHIẾN",
     a_m1_desc: "MC Trực tiếp \"Giai điệu Phương Nam\" (14 đài truyền hình Miền Nam)",
@@ -43,7 +43,7 @@ export const translations: Record<Language, Record<string, string>> = {
     a_m3_desc: "Á quân TV Face — Gương Mặt Truyền Hình",
     a_m4_desc: "MC chính \"Chuyện trưa 12 giờ\" & TVO Báo Tuổi Trẻ",
     a_m5_desc: "8+ Năm Producer Setup Studio & Sản xuất Livestream Brand",
-    a_mentor_quote: "✦ Định hướng Mentor: Đồng hành cho Sinh viên, Chủ doanh nghiệp & Đơn vị truyền hình/media bứt phá tiềm năng.",
+    a_mentor_quote: "✦ Định hướng Mentor: Đồng hành cùng Sinh viên, Chủ doanh nghiệp & Đội ngũ truyền thông hoàn thiện kỹ năng một cách vững chắc và tự tin.",
 
     cs_title: "CÁC KHÓA HỌC ĐÀO TẠO CHUYÊN SÂU",
     cs_sub: "Đào tạo cá nhân hóa theo định hướng và mục tiêu riêng của từng học viên",
@@ -55,14 +55,14 @@ export const translations: Record<Language, Record<string, string>> = {
     sv2h: "Vận Hành & Điều Phối Live Multi-Cam",
     sv2p: "Chuyển cảnh mượt mà với OBS/VMix, tích hợp khung graphics thương hiệu, overlay sản phẩm và khiển âm thanh.",
     sv3h: "Sản Xuất Livestream Bán Hàng Brand",
-    sv3p: "Tối ưu phiên live bán hàng TikTok Shop, Shopee Live với kịch bản chốt đơn kỷ lục và điều phối phòng live.",
+    sv3p: "Tối ưu phiên live bán hàng TikTok Shop, Shopee Live với kịch bản mạch lạc, thu hút và điều phối phòng live chỉn chu.",
     sv4h: "Đào Tạo Voice Talent & Lồng Tiếng Quảng Cáo",
     sv4p: "Huấn luyện kỹ thuật đọc TVC, viral video, kiểm soát tốc độ, khẩu hình và làm chủ chất giọng tròn vang.",
     sv5h: "Đào Tạo Kỹ Năng MC & Thuyết Trình Sân Khấu",
-    sv5p: "Xây dựng sự tự tin, thần thái trước camera, ngôn ngữ cơ thể và kỹ năng làm chủ mọi sự kiện trực tiếp.",
+    sv5p: "Xây dựng sự tự tin, thần thái trước camera, ngôn ngữ cơ thể và kỹ năng làm chủ các sự kiện trực tiếp một cách linh hoạt.",
 
     pd_title: "DỰ ÁN & SẢN PHẨM ĐÃ THỰC HIỆN",
-    pd_sub: "Minh chứng thực tế cho năng lực và sự chuyên nghiệp trong sản xuất Livestream & Video",
+    pd_sub: "Tổng hợp một số dự án thực tế tôi đã tham gia tư vấn, điều phối và đồng hành sản xuất",
 
     bl_title: "GÓC KIẾN THỨC & KINH NGHIỆM THỰC CHIẾN",
     bl_sub2: "Bài viết chia sẻ kiến thức về Livestream, Setup Studio, Giọng nói và Kỹ năng dẫn chương trình.",
@@ -75,7 +75,7 @@ export const translations: Record<Language, Record<string, string>> = {
     cat_lighting: "Ánh sáng Studio",
     cat_setup: "Setup Kỹ thuật",
 
-    ct_tag: "Bạn đã sẵn sàng bứt phá?",
+    ct_tag: "Đồng hành cùng sự phát triển của bạn",
     ct_title: "Hãy để tôi đồng hành cùng bạn trên hành trình này",
     ct_sub: "Dù bạn là sinh viên tìm kiếm hướng đi, chủ doanh nghiệp muốn tối ưu livestream bán hàng, hay cá nhân muốn làm chủ giọng nói và phong thái trước đám đông.",
     ct_b1: "Đăng ký tư vấn ngay",
@@ -98,8 +98,8 @@ export const translations: Record<Language, Record<string, string>> = {
     nav_cta: "Call 0813.13.13.85",
     
     hero_sys: "SYS.ONLINE — PERSONAL SKILL TRAINING & LIVESTREAM STUDIO",
-    hero_h1a: "EXCELLENT PERSONAL SKILL",
-    hero_h1b: "TRAINING FOR YOU",
+    hero_h1a: "PRACTICAL PERSONAL SKILL",
+    hero_h1b: "COACHING DEDICATED FOR YOU",
     hero_sub: "I am <strong>Nguyen Hong Xuan Hien</strong> — Specialist Trainer, Mentor & Professional Livestream Producer with <strong>10+ years of TV hosting experience</strong> and <strong>8+ years of livestream studio setup consultancy</strong>.",
     hero_btn1: "Register 1-1 Course",
     hero_btn2: "Explore Services",
@@ -121,7 +121,7 @@ export const translations: Record<Language, Record<string, string>> = {
     p2h: "Hands-on 1-1 Mentorship",
     p2p: "No abstract theories. Direct hands-on coaching covering lighting, camera gear, voice control, scripts, and stage presence.",
     p3h: "10+ Years Proven Track Record",
-    p3p: "TV Face 1st Runner-up 2017, host of 'Chuyen Trua 12 Gio', live host across 14 TV stations & producer for top commercial brands.",
+    p3p: "TV Face 1st Runner-up 2017, host of 'Chuyen Trua 12 Gio', live host across 14 TV stations & producer for commercial brands.",
 
     a_achievements_title: "ACHIEVEMENTS & PRACTICAL EXPERIENCE",
     a_m1_desc: "Live MC for 'Giai Dieu Phuong Nam' (14 Southern TV Channels)",
@@ -129,7 +129,7 @@ export const translations: Record<Language, Record<string, string>> = {
     a_m3_desc: "1st Runner-up TV Face — The National TV Presenter",
     a_m4_desc: "Main MC 'Chuyen Trua 12 Gio' & Tuoi Tre TV",
     a_m5_desc: "8+ Years Studio Setup Producer & Brand Livestream Production",
-    a_mentor_quote: "✦ Mentoring Focus: 1-on-1 guidance for Students, Business Owners & Media Teams to unlock their full potential.",
+    a_mentor_quote: "✦ Mentoring Focus: Dedicated guidance for Students, Business Owners & Media Teams to steadily develop confidence and skills.",
 
     cs_title: "INTENSIVE 1-ON-1 COURSES",
     cs_sub: "Personalized training tailored to your specific goals and schedule",
@@ -138,7 +138,7 @@ export const translations: Record<Language, Record<string, string>> = {
     sv_sub: "End-to-end guidance from A to Z for individuals and companies",
 
     pd_title: "SHOWCASE & PORTFOLIO",
-    pd_sub: "Proven execution across Livestream production, Social Media & Brand Videos",
+    pd_sub: "Selected showcase across Livestream production, Social Media & Brand Videos",
 
     bl_title: "KNOWLEDGE & PRACTICAL INSIGHTS",
     bl_sub2: "Articles and guides on Livestreaming, Studio Lighting, Audio & Public Speaking.",
@@ -151,7 +151,7 @@ export const translations: Record<Language, Record<string, string>> = {
     cat_lighting: "Studio Lighting",
     cat_setup: "Technical Setup",
 
-    ct_tag: "Ready to Transform?",
+    ct_tag: "Ready to Grow?",
     ct_title: "Let me guide you on your journey",
     ct_sub: "Whether you are a student, business owner, content creator, or aspiring MC, let's unlock your full potential together.",
     ct_b1: "Book Free Consultation",

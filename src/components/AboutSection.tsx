@@ -474,8 +474,8 @@ export function AboutSection({ lang, isEditActive = false, onEditField }: AboutS
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                   {isVi 
-                    ? 'Giải thưởng Gương Mặt Truyền Hình toàn quốc, khẳng định năng lực biên tập kịch bản & phong thái sân khấu đỉnh cao.'
-                    : 'National TV Host Competition Runner-up award, demonstrating master script writing & high-end stage presence.'}
+                    ? 'Giải thưởng Gương Mặt Truyền Hình toàn quốc, ghi nhận năng lực biên tập kịch bản và phong thái sân khấu chỉn chu, đĩnh đạc.'
+                    : 'National TV Host Competition Runner-up award, recognizing thoughtful scriptwriting & confident stage presence.'}
                 </p>
               </div>
             </div>
@@ -491,8 +491,8 @@ export function AboutSection({ lang, isEditActive = false, onEditField }: AboutS
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                   {isVi 
-                    ? 'Đồng hành cá nhân hóa giúp học viên, doanh nghiệp & KOLs bứt phá thần thái lên hình, giọng nói & tối ưu doanh số.'
-                    : 'Personalized 1-on-1 mentoring helping students, enterprise hosts & creators boost camera presence, voice & sales.'}
+                    ? 'Đồng hành cá nhân hóa giúp học viên, người sáng tạo nội dung và doanh nghiệp tự tin trước ống kính, hoàn thiện giọng nói và truyền tải thông điệp hiệu quả.'
+                    : 'Personalized 1-on-1 mentoring helping students, creators and teams build authentic camera presence, voice control and clear communication.'}
                 </p>
               </div>
             </div>

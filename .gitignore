@@ -13,4 +13,6 @@ scratch/
 .vercel
 .env*
 .next/
+Microsoft/
+*.tsbuildinfo
  

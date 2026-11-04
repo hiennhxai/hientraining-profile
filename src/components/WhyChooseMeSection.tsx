@@ -13,7 +13,7 @@ export function WhyChooseMeSection() {
             <span>Triết Lý Đào Tạo</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight">
-            Sự Chính Trực Là <span className="text-orange-500">Vũ Khí</span> Bán Hàng Mạnh Nhất
+            Sự Chính Trực & Chân Thành Là <span className="text-orange-500">Nền Tảng</span> Bền Vững Nhất
           </h2>
           <p className="text-lg text-slate-400">
             Không sáo rỗng, không lý thuyết suông. Với Xuân Hiến, mọi kỹ năng MC hay Livestream đều phải bắt nguồn từ sự thấu hiểu và chân thành.
@@ -22,7 +22,7 @@ export function WhyChooseMeSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           <div className="p-6 md:p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-orange-500/50 transition-colors group text-center">
-            <h3 className="text-xl font-bold mb-3 text-slate-100">Thực Chiến 100%</h3>
+            <h3 className="text-xl font-bold mb-3 text-slate-100">Thực Hành Trọng Tâm</h3>
             <p className="text-slate-400 leading-relaxed">
               Học là làm được ngay. Giáo trình đúc kết từ 12 năm cần mẫn trên sân khấu và hàng ngàn giờ livestream thực tế.
             </p>
@@ -31,14 +31,14 @@ export function WhyChooseMeSection() {
           <div className="p-6 md:p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-orange-500/50 transition-colors group text-center">
             <h3 className="text-xl font-bold mb-3 text-slate-100">Đồng Hành Tận Tâm</h3>
             <p className="text-slate-400 leading-relaxed">
-              Không bỏ con giữa chợ. Cam kết hỗ trợ 1 kèm 1, chỉnh sửa từng lỗi nhỏ nhất cho đến khi học viên tự tin cầm mic.
+              Luôn sát cánh và kiên nhẫn, hướng dẫn 1 kèm 1 từng chi tiết nhỏ cho đến khi học viên thực sự vững vàng và tự tin.
             </p>
           </div>
 
           <div className="p-6 md:p-8 rounded-3xl bg-slate-800/50 border border-slate-700 hover:border-orange-500/50 transition-colors group text-center">
-            <h3 className="text-xl font-bold mb-3 text-slate-100">Chất Lượng Premium</h3>
+            <h3 className="text-xl font-bold mb-3 text-slate-100">Tiêu Chuẩn Chỉn Chu</h3>
             <p className="text-slate-400 leading-relaxed">
-              Từ hình ảnh, âm thanh đến phong thái. Mọi giải pháp setup studio và coaching đều đạt chuẩn khắt khe nhất.
+              Từ hình ảnh, âm thanh đến phong thái. Mọi giải pháp tư vấn studio và hướng dẫn đều hướng tới sự bài bản, tinh tế và phù hợp với bạn.
             </p>
           </div>
         </div>

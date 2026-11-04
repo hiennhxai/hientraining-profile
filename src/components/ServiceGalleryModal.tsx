@@ -152,10 +152,10 @@ export function ServiceGalleryModal({ service, onClose, lang = 'vi' }: ServiceGa
             <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h4 className="font-bold text-slate-900 text-sm mb-1">
-                  {isVi ? 'Bạn ấn tượng với dự án của chúng tôi?' : 'Impressed by our portfolio?'}
+                  {isVi ? 'Bạn cần thêm thông tin hoặc tư vấn giải pháp?' : 'Looking for more details or tailored solutions?'}
                 </h4>
                 <p className="text-slate-600 text-xs">
-                  {isVi ? 'Liên hệ ngay để nhận báo giá chi tiết và tư vấn giải pháp' : 'Contact us for a detailed quotation & consultation'}
+                  {isVi ? 'Kết nối trực tiếp để cùng trao đổi và tìm ra giải pháp phù hợp nhất với bạn' : 'Reach out directly for a sincere consultation tailored to your needs'}
                 </p>
               </div>
               <a 
