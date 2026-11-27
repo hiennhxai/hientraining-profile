@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Language, CourseItem } from '../types';
 import { X, CheckCircle2, Phone, Calendar, Clock, Award, MapPin, Sparkles } from 'lucide-react';
 import Image from 'next/image';
+import { sanitizeHtml } from '../lib/sanitize';
 
 interface CourseModalProps {
   course: CourseItem | null;
@@ -89,7 +90,7 @@ export function CourseModal({ course, onClose, lang = 'vi' }: CourseModalProps) 
 
           {/* Title */}
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-4">{course.title}</h1>
-          <p className="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed font-medium">{course.subtitle}</p>
+          <p className="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed font-medium" dangerouslySetInnerHTML={{ __html: sanitizeHtml(course.subtitle) }} />
 
           {/* Course Info Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

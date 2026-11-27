@@ -3,6 +3,7 @@ import { Language, CourseItem } from '../types';
 import { getAdminData } from '../data/adminStore';
 import { ChevronLeft, ChevronRight, Mic, Clock, ArrowRight, Radio } from 'lucide-react';
 import Image from 'next/image';
+import { sanitizeHtml } from '../lib/sanitize';
 
 interface CourseBannerCarouselProps {
   lang: Language;
@@ -113,9 +114,10 @@ export function CourseBannerCarousel({ lang, onSelectCourse }: CourseBannerCarou
             {currentCourse.title}
           </h3>
 
-          <p className="text-slate-200 text-sm sm:text-base font-normal leading-relaxed max-w-2xl mb-6 drop-shadow-sm">
-            {currentCourse.subtitle}
-          </p>
+          <p 
+            className="text-slate-200 text-sm sm:text-base font-normal leading-relaxed max-w-2xl mb-6 drop-shadow-sm"
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(currentCourse.subtitle) }}
+          />
 
           <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-slate-300 font-mono text-xs sm:text-sm font-medium">

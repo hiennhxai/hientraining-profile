@@ -81,7 +81,7 @@ export const translations: Record<Language, Record<string, string>> = {
     ct_b1: "Đăng ký tư vấn ngay",
 
     ft_tag: "Nguyễn Hồng Xuân Hiến — Specialist Skill Trainer & Mentor",
-    ft_parent: "Hotline/Zalo: <b>0813.13.13.85</b> · Email: <b>admin@xuanhien.info</b>",
+    ft_parent: "Hotline/Zalo: 0813.13.13.85 · Email: admin@xuanhien.info",
 
     reader_back: "Quay lại danh sách",
     reader_cta: "Bạn có câu hỏi hoặc cần tư vấn sâu hơn? Liên hệ trực tiếp với Nguyễn Hồng Xuân Hiến.",
@@ -157,7 +157,7 @@ export const translations: Record<Language, Record<string, string>> = {
     ct_b1: "Book Free Consultation",
 
     ft_tag: "Nguyen Hong Xuan Hien — Specialist Skill Trainer & Mentor",
-    ft_parent: "Hotline/Zalo: <b>0813.13.13.85</b> · Email: <b>admin@xuanhien.info</b>",
+    ft_parent: "Hotline/Zalo: 0813.13.13.85 · Email: admin@xuanhien.info",
 
     reader_back: "Back to list",
     reader_cta: "Have questions or need personal coaching? Reach out to Nguyen Hong Xuan Hien directly.",
