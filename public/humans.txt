@@ -1,0 +1,12 @@
+/* TEAM */
+Brand: Hiến Training
+Founder & Lead Mentor: Nguyễn Hồng Xuân Hiến (MC Xuân Hiến)
+Role: TV Presenter (10+ years), TV Face 2017 Runner-up, Livestream Studio Producer (8+ years)
+Location: Ho Chi Minh City, Vietnam
+Website: https://www.hientraining.com
+Contact: admin@xuanhien.info | Hotline/Zalo: 0813 13 13 85
+
+/* SITE */
+Platform: Next.js 16 (App Router)
+Language: Vietnamese (vi-VN)
+Standards: Schema.org JSON-LD, Open Graph, Sitemap XML, RSS 2.0, IndexNow, llms.txt / llms-full.txt

@@ -4,6 +4,7 @@ import { X, CheckCircle2, Phone, Calendar, Clock, Award, MapPin, Sparkles } from
 import Image from 'next/image';
 import Link from 'next/link';
 import { sanitizeHtml } from '../lib/sanitize';
+import { SocialShareBar } from './SocialShareBar';
 
 interface CourseModalProps {
   course: CourseItem | null;
@@ -176,6 +177,14 @@ export function CourseModal({ course, onClose, lang = 'vi', standalone = false }
             <Link href={consultation} className="px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs hover:bg-orange-700 transition-colors shadow-sm">
               {isVi ? 'Gửi yêu cầu tư vấn' : 'Request a consultation'}
             </Link>
+          </div>
+
+          <div className="mt-6">
+            <SocialShareBar
+              url={`https://www.hientraining.com/course/${encodeURIComponent(course.id)}`}
+              title={`${course.title} (Học 1 kèm 1)`}
+              isVi={isVi}
+            />
           </div>
         </div>
       </div>

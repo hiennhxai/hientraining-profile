@@ -83,7 +83,7 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               // Scripts: Chỉ cho phép từ chính web, Google (Analytics/Tag/reCAPTCHA), Facebook Pixel
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://translate.google.com https://translate.googleapis.com https://www.google.com https://www.gstatic.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://translate.google.com https://translate.googleapis.com https://www.google.com https://www.gstatic.com https://www.clarity.ms https://*.clarity.ms",
               // Styles: cho phép Google Fonts và inline styles
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               // Fonts: chỉ Google Fonts
@@ -91,7 +91,7 @@ const nextConfig = {
               // Images: cho phép supabase, unsplash, cloudfront, pravatar, và data URLs
               "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://d8j0ntlcm91z4.cloudfront.net https://i.pravatar.cc https://www.facebook.com https://www.googletagmanager.com https://*.google-analytics.com",
               // API connections: cho phép gọi đến Supabase, Gemini, Facebook
-              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://api.gemini.google.com https://translate.googleapis.com https://www.google.com https://www.googletagmanager.com https://*.google-analytics.com https://www.facebook.com",
+              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://api.gemini.google.com https://translate.googleapis.com https://www.google.com https://www.googletagmanager.com https://*.google-analytics.com https://www.facebook.com https://www.clarity.ms https://*.clarity.ms",
               // Frames: chỉ YouTube embed, Google Drive, Google Maps, reCAPTCHA, Google Calendar
               "frame-src https://www.youtube.com https://drive.google.com https://www.google.com https://calendar.google.com",
               // Media: supabase storage và cloudfront

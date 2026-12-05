@@ -7,6 +7,7 @@ const publicSite = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hien
 const gaId = (process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? 'G-PWN56EC56G').trim();
 const gtmId = (process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID ?? 'GTM-NFLM4L48').trim();
 const metaId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || '';
+const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || '';
 
 const subscribe = () => () => {};
 const serverSnapshot = () => false;
@@ -29,7 +30,18 @@ export function MarketingTags() {
             `}
           </Script>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-        </>
+          {/^[a-z0-9]{6,20}$/i.test(clarityId) && (
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", ${JSON.stringify(clarityId)});
+          `}
+        </Script>
+      )}
+    </>
       )}
       {/^GTM-[A-Z0-9]+$/.test(gtmId) && (
         <Script id="google-tag-manager">
@@ -56,6 +68,17 @@ export function MarketingTags() {
             'https://connect.facebook.net/en_US/fbevents.js');
             window.fbq('init', ${JSON.stringify(metaId)});
             window.fbq('trackSingle', ${JSON.stringify(metaId)}, 'PageView');
+          `}
+        </Script>
+      )}
+      {/^[a-z0-9]{6,20}$/i.test(clarityId) && (
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", ${JSON.stringify(clarityId)});
           `}
         </Script>
       )}

@@ -10,6 +10,7 @@ import {
   Download, ArrowUpDown, Sparkles, Clock, Filter, Lock, FileCode, Search
 } from 'lucide-react';
 import { LeadCaptureModal } from './LeadCaptureModal';
+import { SocialShareBar } from './SocialShareBar';
 
 interface ResourceLibrarySectionProps {
   lang: Language;
@@ -373,6 +374,12 @@ export function ResourceLibrarySection({ lang, initialResources, isEditActive = 
             </button>
           </div>
         )}
+
+        <SocialShareBar
+          url="https://www.hientraining.com/resources"
+          title="Kho Tài Liệu & Mẫu Kịch Bản Livestream Miễn Phí"
+          isVi={isVi}
+        />
 
       </div>
 

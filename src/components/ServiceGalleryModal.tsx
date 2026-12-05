@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ServiceItem, Language } from '../types';
+import { SocialShareBar } from './SocialShareBar';
 import { X, ZoomIn, Image as ImageIcon, Sparkles, Phone, ArrowLeft } from 'lucide-react';
 
 interface ServiceGalleryModalProps {
@@ -170,6 +171,14 @@ export function ServiceGalleryModal({ service, onClose, lang = 'vi', standalone 
                   <Phone className="w-3.5 h-3.5" /> {isVi ? 'Gọi 0813.13.13.85' : 'Call 0813.13.13.85'}
                 </a>
               </div>
+            </div>
+
+            <div className="mt-6">
+              <SocialShareBar
+                url={`https://www.hientraining.com/service/${encodeURIComponent(service.id)}`}
+                title={service.title}
+                isVi={isVi}
+              />
             </div>
           </div>
         </div>
