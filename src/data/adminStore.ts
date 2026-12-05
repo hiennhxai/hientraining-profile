@@ -1,6 +1,6 @@
 import { Language, CourseItem, Article, ServiceItem, PhotoAlbumItem, BrandLogoItem, SocialLinkItem, ResourceItem, TestimonialItem, LeadItem } from '../types';
 import { translations } from './translations';
-import { coursesData } from './courses';
+import { coursesData, updateLegacyCourseCover } from './courses';
 import { projectCategoriesData, tiktokChannels, brandVideos } from './projects';
 import { articles } from './articles';
 
@@ -834,6 +834,9 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           currentAdminData = { ...defaultAdminData, ...JSON.parse(saved) };
+          if (Array.isArray(currentAdminData.courses)) {
+            currentAdminData.courses = currentAdminData.courses.map(updateLegacyCourseCover);
+          }
           window.dispatchEvent(new Event('admin_data_updated'));
           return currentAdminData;
         }
@@ -851,6 +854,9 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         currentAdminData = { ...defaultAdminData, ...JSON.parse(saved) };
+        if (Array.isArray(currentAdminData.courses)) {
+          currentAdminData.courses = currentAdminData.courses.map(updateLegacyCourseCover);
+        }
       }
     } else if (data) {
       const value = data.data_json ?? data.data;
@@ -860,7 +866,7 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
         general: { ...defaultAdminData.general, ...(parsed.general || {}) },
         courses: Array.isArray(parsed.courses) && parsed.courses.length > 0
           ? [
-              ...parsed.courses,
+              ...parsed.courses.map(updateLegacyCourseCover),
               ...defaultAdminData.courses.filter(dc => !parsed.courses.some((pc: any) => pc.id === dc.id))
             ]
           : defaultAdminData.courses,
@@ -902,7 +908,7 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
           if (parsed) {
             currentAdminData = {
               general: { ...defaultAdminData.general, ...(parsed.general || {}) },
-              courses: Array.isArray(parsed.courses) ? parsed.courses : defaultAdminData.courses,
+              courses: Array.isArray(parsed.courses) ? parsed.courses.map(updateLegacyCourseCover) : defaultAdminData.courses,
               services: Array.isArray(parsed.services) ? parsed.services : defaultAdminData.services,
               projects: parsed.projects || defaultAdminData.projects,
               tiktokChannels: Array.isArray(parsed.tiktokChannels) ? parsed.tiktokChannels : defaultAdminData.tiktokChannels,

@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { supabase } from './supabase';
 import { defaultAdminData, type FullAdminData } from '../data/adminStore';
+import { updateLegacyCourseCover } from '../data/courses';
 import type { Article } from '../types';
 
 export const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hientraining.com').origin;
@@ -18,7 +19,7 @@ export const getSiteContent = cache(async () => {
     }
   }
 
-  const savedCourses = Array.isArray(config.courses) ? config.courses : [];
+  const savedCourses = Array.isArray(config.courses) ? config.courses.map(updateLegacyCourseCover) : [];
   const courses = [...savedCourses, ...defaultAdminData.courses.filter(course => !savedCourses.some(saved => saved.id === course.id))];
   const savedArticles = config.articles;
   const articles = savedArticles && Object.keys(savedArticles).length ? savedArticles : defaultAdminData.articles;

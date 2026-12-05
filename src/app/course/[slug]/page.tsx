@@ -1,5 +1,6 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import { JsonLd } from '../../../components/JsonLd';
+import { getCourseImageAlt } from '../../../data/courses';
 import { breadcrumb, organizationId, pageMetadata, personId, seoImage, seoText } from '../../../lib/seo';
 import { findCourse, siteOrigin } from '../../../lib/siteContent';
 import CoursePageClient from './CoursePageClient';
@@ -20,11 +21,13 @@ async function getCoursePage({ params }: CoursePageProps) {
 
 export async function generateMetadata(props: CoursePageProps) {
   const { path, title, description, image, item } = await getCoursePage(props);
+  const metadataTitle = `${title} (Học 1 Kèm 1)`;
   return pageMetadata({
     path,
-    title: `${title} (Học 1 Kèm 1)`,
+    title: metadataTitle,
     description: `${description}. Thời lượng: ${seoText(item.duration)}. Đào tạo 1 kèm 1 tại TP.HCM & Online cùng MC Xuân Hiến.`,
     image,
+    imageAlt: getCourseImageAlt(item.bannerImage || item.thumbnailUrl, metadataTitle),
     keywords: [title, seoText(item.badge), 'học 1 kèm 1', 'MC Xuân Hiến', 'Hiến Training'],
   });
 }

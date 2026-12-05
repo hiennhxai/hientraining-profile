@@ -1,5 +1,28 @@
 import { CourseItem } from '../types';
 
+const websiteCourseCover = '/images/covers/khoa-hoc-xay-dung-website-ca-nhan-bang-ai.webp';
+const websiteCourseCoverAlt = 'Laptop hiển thị giao diện website cá nhân mẫu';
+
+export function getCourseImageAlt(src: string | undefined, title: string) {
+  return src === websiteCourseCover ? websiteCourseCoverAlt : title;
+}
+
+export function updateLegacyCourseCover(course: CourseItem): CourseItem {
+  if (course.id !== 'xay-dung-website-bang-ai') return course;
+
+  const legacyCover = '/og-image.jpg';
+  if (course.bgImage !== legacyCover && course.bannerImage !== legacyCover && course.thumbnailUrl !== legacyCover) {
+    return course;
+  }
+
+  return {
+    ...course,
+    bgImage: course.bgImage === legacyCover ? websiteCourseCover : course.bgImage,
+    bannerImage: course.bannerImage === legacyCover ? websiteCourseCover : course.bannerImage,
+    thumbnailUrl: course.thumbnailUrl === legacyCover ? websiteCourseCover : course.thumbnailUrl,
+  };
+}
+
 export const coursesData: CourseItem[] = [
   {
     id: 'setup-livestream',
@@ -217,9 +240,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: 'Linh hoạt theo tốc độ tiếp thu (Dự kiến 16-20 tiếng)',
     badge: 'Ứng dụng AI & No-Code',
-    bgImage: '/og-image.jpg',
-    bannerImage: '/og-image.jpg',
-    thumbnailUrl: '/og-image.jpg',
+    bgImage: websiteCourseCover,
+    bannerImage: websiteCourseCover,
+    thumbnailUrl: websiteCourseCover,
     lessons: [
       {
         lessonTitle: 'Định Vị Chiến Lược & Xây Dựng Cấu Trúc (Sitemap) Bằng AI',

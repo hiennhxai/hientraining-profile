@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useEffect, useCallback } from 'react';
 import { CourseItem, Language } from '../types';
 import { getAdminData } from '../data/adminStore';
+import { getCourseImageAlt } from '../data/courses';
 import { translations } from '../data/translations';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { EditableWrapper } from './EditableWrapper';
@@ -111,7 +112,7 @@ export function CoursesSection({ lang, initialCourses, isEditActive = false, onE
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
                     <OptimizedFillImage
                       src={thumbUrl}
-                      alt={course.title}
+                      alt={getCourseImageAlt(thumbUrl, course.title)}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
                       priority={false}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
@@ -215,7 +216,7 @@ export function CoursesSection({ lang, initialCourses, isEditActive = false, onE
                           <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
                             <OptimizedFillImage
                               src={thumbUrl}
-                              alt={course.title}
+                              alt={getCourseImageAlt(thumbUrl, course.title)}
                               sizes="(max-width: 768px) 85vw, 380px"
                               priority={false}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"

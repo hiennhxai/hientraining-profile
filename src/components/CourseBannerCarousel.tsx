@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Language, CourseItem } from '../types';
 import { getAdminData } from '../data/adminStore';
+import { getCourseImageAlt } from '../data/courses';
 import { ChevronLeft, ChevronRight, Mic, Clock, ArrowRight, Radio } from 'lucide-react';
 import Image from 'next/image';
 import { sanitizeHtml } from '../lib/sanitize';
@@ -74,7 +75,7 @@ export function CourseBannerCarousel({ lang, onSelectCourse }: CourseBannerCarou
         {activeBannerImg ? (
           <>
             <Image src={activeBannerImg} 
-              alt={currentCourse.title || "Course Banner"}
+              alt={getCourseImageAlt(activeBannerImg, currentCourse.title || "Course Banner")}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 1200px"

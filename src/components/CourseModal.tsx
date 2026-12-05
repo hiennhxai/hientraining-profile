@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Language, CourseItem } from '../types';
 import { X, CheckCircle2, Phone, Calendar, Clock, Award, MapPin, Sparkles } from 'lucide-react';
 import Image from 'next/image';
+import { getCourseImageAlt } from '../data/courses';
 import Link from 'next/link';
 import { sanitizeHtml } from '../lib/sanitize';
 import { SocialShareBar } from './SocialShareBar';
@@ -79,7 +80,7 @@ export function CourseModal({ course, onClose, lang = 'vi', standalone = false }
           {/* Optional Wide Banner */}
           {course.bannerImage && (
             <div className="relative w-full aspect-[21/9] sm:aspect-[3/1] bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-200 mb-6">
-              <Image src={course.bannerImage} alt={`${course.title} Banner`} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 1024px" />
+              <Image src={course.bannerImage} alt={getCourseImageAlt(course.bannerImage, `${course.title} Banner`)} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 1024px" />
             </div>
           )}
 

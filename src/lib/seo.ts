@@ -138,11 +138,12 @@ export function faqSchema(items: FaqItem[], idUrl?: string) {
   };
 }
 
-export function pageMetadata({ path, title, description, image, article, keywords }: {
+export function pageMetadata({ path, title, description, image, imageAlt, article, keywords }: {
   path: string;
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   article?: { publishedTime?: string; modifiedTime?: string; authors?: string[]; tags?: string[] };
   keywords?: string[];
 }): Metadata {
@@ -168,7 +169,7 @@ export function pageMetadata({ path, title, description, image, article, keyword
       url,
       siteName,
       locale: 'vi_VN',
-      images: [{ url: imageUrl, alt: cleanTitle }],
+      images: [{ url: imageUrl, alt: imageAlt || cleanTitle }],
       ...(article ? { type: 'article' as const, ...article } : { type: 'website' as const }),
     },
     twitter: {
