@@ -721,7 +721,18 @@ export const defaultBrandLogos: BrandLogoItem[] = [
   { id: 'vtv-hyundai', name: 'VTV Hyundai', category: 'Kênh Truyền Hình Mua Sắm', logoUrl: '/logos/vtv-hyundai.png' },
 ];
 
-export const defaultResources: ResourceItem[] = [];
+export const defaultResources: ResourceItem[] = [{
+  id: 'checklist-livestream-ban-hang',
+  title: 'Checklist chuẩn bị phiên livestream bán hàng đầu tiên',
+  description: 'Danh sách việc cần làm trước, trong và sau buổi live. Có mục kiểm tra kịch bản, ánh sáng, mic, OBS và phương án dự phòng.',
+  cat: 'setup_guide',
+  fileType: 'LINK',
+  fileUrl: '/tai-lieu/checklist-livestream-ban-hang.txt',
+  directDownload: true,
+  date: '2026.12.05',
+  tags: ['Livestream', 'OBS', 'Checklist'],
+  isPinned: true,
+}];
 
 export const defaultAdminData: FullAdminData = {
   general: {

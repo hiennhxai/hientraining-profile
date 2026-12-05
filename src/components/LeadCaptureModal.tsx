@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, FormEvent } from 'react';
+import Link from 'next/link';
 import { X, User, Phone, Mail, FileText, Download, Loader2, CheckCircle2 } from 'lucide-react';
 
 import { submitLead } from '../actions/submitLead';
@@ -160,8 +161,9 @@ export function LeadCaptureModal({ isOpen, onClose, resourceTitle, resourceFileU
                   </button>
                 </div>
                 
-                <p className="text-center text-xs font-medium text-slate-400 mt-4 px-4">
-                  Thông tin của bạn sẽ được bảo mật tuyệt đối và chỉ dùng để gửi tài liệu cập nhật mới nhất.
+                <p className="text-center text-xs font-medium text-slate-600 mt-4 px-4">
+                  Hiến Training lưu thông tin đăng ký tải tài liệu.{' '}
+                  <Link href="/quyen-rieng-tu" className="font-semibold text-orange-800 underline" target="_blank" rel="noopener noreferrer">Quyền riêng tư (mở tab mới)</Link>
                 </p>
               </form>
             </>

@@ -38,6 +38,10 @@ export const publicPages = {
     title: 'Liên hệ tư vấn khóa học và dịch vụ studio',
     description: 'Liên hệ Hiến Training để được tư vấn lộ trình đào tạo 1 kèm 1 hoặc trao đổi về dự án studio và livestream tại TP.HCM và online.',
   },
+  '/quyen-rieng-tu': {
+    title: 'Quyền riêng tư',
+    description: 'Cách Hiến Training sử dụng thông tin tư vấn, đặt lịch và đăng ký tải tài liệu, cùng cách liên hệ về dữ liệu của bạn.',
+  },
 } as const;
 
 export function seoText(value?: string) {

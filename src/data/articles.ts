@@ -115,58 +115,74 @@ export const articles: Record<string, Article> = {
       "readTime": "Đọc 3 phút",
       "coverImage": "/images/blog/setup-anh-sang-livestream-30-phut.jpg",
       "body": [
-  {
-    "t": "p",
-    "c": "Ánh sáng quyết định đến 70% chất lượng hình ảnh livestream của bạn, chứ không phải một chiếc máy ảnh đắt tiền. Một setup ánh sáng tồi tệ có thể biến chiếc camera 50 triệu của bạn thành một chiếc webcam rẻ tiền mờ căm. Ngược lại, một hệ thống ánh sáng được bố trí bài bản có thể hô biến không gian chật hẹp thành một studio chuyên nghiệp."
-  },
-  {
-    "t": "h",
-    "sn": "01",
-    "c": "Nguyên tắc 3 điểm kinh điển (Three-Point Lighting)"
-  },
-  {
-    "t": "p",
-    "c": "Đây là nguyên tắc nền tảng trong điện ảnh và nhiếp ảnh thương mại. <strong>Đừng bao giờ bật đèn huỳnh quang trên trần nhà và nghĩ thế là đủ!</strong> Ánh sáng trần nhà sẽ tạo ra những vùng bóng đổ (shadows) rất xấu dưới hốc mắt và mũi, khiến bạn trông già đi chục tuổi. Bạn cần thiết lập 3 nguồn sáng chiến lược sau:"
-  },
-  {
-    "t": "list",
-    "items": [
-      "<strong>Key Light (Sáng chính):</strong> Là nguồn sáng mạnh nhất. Đặt ở góc 45 độ so với khuôn mặt, cao hơn tầm mắt một chút và chúi xuống. Đèn này có nhiệm vụ tạo khối (khuôn mặt không bị bẹt) và cung cấp 70% độ sáng tổng thể.",
-      "<strong>Fill Light (Sáng phụ):</strong> Đặt đối diện Key Light ở góc 45 độ còn lại. Cường độ chỉ bằng 30% - 50% so với Key Light. Nhiệm vụ của nó là làm mềm đi những bóng gắt do Key Light tạo ra trên nửa khuôn mặt còn lại.",
-      "<strong>Backlight (Sáng ven/Sáng nền):</strong> Đánh từ phía sau lưng, chiếu vào tóc và vai. Đèn này cực kỳ quan trọng vì nó bóc tách bạn ra khỏi background, tạo cảm giác 3D sâu thẳm (Cinematic Depth) chứ không bị chìm nghỉm vào phông nền."
-    ]
-  },
-  {
-    "t": "h",
-    "sn": "02",
-    "c": "Quy trình Setup chi tiết trong 30 phút"
-  },
-  {
-    "t": "p",
-    "c": "<strong>Bước 1: Thiết lập Key Light (10 phút)</strong>. Hãy tắt hết toàn bộ đèn phòng. Bật duy nhất Key Light lên. Gắn Softbox lồng đèn (Lantern) hoặc Bát giác (Octagon) có đường kính tối thiểu 60-90cm. Softbox càng lớn, ánh sáng càng mềm và da bạn trông càng mịn màng. <strong>Sai lầm lớn nhất là chĩa thẳng đèn LED trần vào mặt mà không qua tản sáng.</strong>"
-  },
-  {
-    "t": "p",
-    "c": "<strong>Bước 2: Bổ sung Fill Light (10 phút)</strong>. Nếu không có ngân sách mua đèn Fill Light, hãy sử dụng một tấm hắt sáng (Reflector) màu trắng hoặc bạc, đặt phía bên tối của khuôn mặt để hắt lại ánh sáng từ Key Light. Chi phí rất tiết kiệm nhưng mang lại hiệu quả rõ rệt."
-  },
-  {
-    "t": "p",
-    "c": "<strong>Bước 3: Đánh Backlight và Ambient Light (10 phút)</strong>. Đặt một đèn hắt ngược lên tóc (có thể dùng đèn LED ống tube). Ở background, hãy sử dụng đèn LED RGB (đổi màu) đánh hắt lên tường. <strong>Mẹo chuyên gia:</strong> Nếu Key Light của bạn có màu vàng ấm (3200K - 4000K), hãy dùng đèn RGB màu Xanh ngọc (Teal/Blue) ở background. Sự tương phản Cam - Xanh (Teal & Orange) là chuẩn mực màu sắc của Hollywood, mang lại cảm giác cực kỳ sang trọng."
-  },
-  {
-    "t": "h",
-    "sn": "03",
-    "c": "Case Study Thực Tế"
-  },
-  {
-    "t": "p",
-    "c": "Khách hàng A bán mỹ phẩm cao cấp nhưng tỷ lệ chốt đơn rất lẹt đẹt vì da cô ấy trên live lúc nào cũng bị xỉn màu và bóng dầu (do ánh sáng gắt). Tôi yêu cầu cô ấy tắt đèn trần, mua 1 đèn Godox SL60W kèm Softbox lồng đèn 65cm đặt góc 45 độ, và 1 đèn hắt sáng nhỏ phía sau. <strong>Kết quả:</strong> Da cô ấy mướt như dùng filter làm đẹp, sản phẩm lên màu chuẩn xác, và hình ảnh trở nên chỉn chu, rõ nét hơn, nhận được sự tin tưởng và phản hồi tích cực từ người xem."
-  },
-  {
-    "t": "quote",
-    "c": "Đừng mua camera xịn nếu bạn chưa biết cách setup ánh sáng. Ánh sáng chính là yếu tố quan trọng giúp nâng tầm chất lượng của mọi khung hình."
-  }
-]
+        {
+          "t": "p",
+          "c": "Trong phòng nhỏ, hãy bắt đầu bằng một nguồn sáng chính chiếu chếch vào mặt. Sau khi nhìn hình trên camera, dùng tấm bìa trắng hắt thêm sáng nếu một bên mặt vẫn quá tối. Thêm đèn nền sau khi mặt và sản phẩm đã đủ rõ."
+        },
+        {
+          "t": "h",
+          "sn": "01",
+          "c": "Nguyên tắc 3 điểm kinh điển (Three-Point Lighting)"
+        },
+        {
+          "t": "p",
+          "c": "Đây là nguyên tắc nền tảng trong điện ảnh và nhiếp ảnh thương mại. <strong>Đừng bao giờ bật đèn huỳnh quang trên trần nhà và nghĩ thế là đủ!</strong> Ánh sáng trần nhà sẽ tạo ra những vùng bóng đổ (shadows) rất xấu dưới hốc mắt và mũi, khiến bạn trông già đi chục tuổi. Bạn cần thiết lập 3 nguồn sáng chiến lược sau:"
+        },
+        {
+          "t": "list",
+          "items": [
+            "<strong>Key Light (Sáng chính):</strong> Là nguồn sáng mạnh nhất. Đặt ở góc 45 độ so với khuôn mặt, cao hơn tầm mắt một chút và chúi xuống. Đèn này có nhiệm vụ tạo khối (khuôn mặt không bị bẹt) và cung cấp 70% độ sáng tổng thể.",
+            "<strong>Fill Light (Sáng phụ):</strong> Đặt đối diện Key Light ở góc 45 độ còn lại. Cường độ chỉ bằng 30% - 50% so với Key Light. Nhiệm vụ của nó là làm mềm đi những bóng gắt do Key Light tạo ra trên nửa khuôn mặt còn lại.",
+            "<strong>Backlight (Sáng ven/Sáng nền):</strong> Đánh từ phía sau lưng, chiếu vào tóc và vai. Đèn này cực kỳ quan trọng vì nó bóc tách bạn ra khỏi background, tạo cảm giác 3D sâu thẳm (Cinematic Depth) chứ không bị chìm nghỉm vào phông nền."
+          ]
+        },
+        {
+          "t": "h",
+          "sn": "02",
+          "c": "Quy trình Setup chi tiết trong 30 phút"
+        },
+        {
+          "t": "p",
+          "c": "<strong>Bước 1: Thiết lập Key Light (10 phút)</strong>. Hãy tắt hết toàn bộ đèn phòng. Bật duy nhất Key Light lên. Gắn Softbox lồng đèn (Lantern) hoặc Bát giác (Octagon) có đường kính tối thiểu 60-90cm. Softbox càng lớn, ánh sáng càng mềm và da bạn trông càng mịn màng. <strong>Sai lầm lớn nhất là chĩa thẳng đèn LED trần vào mặt mà không qua tản sáng.</strong>"
+        },
+        {
+          "t": "p",
+          "c": "<strong>Bước 2: Bổ sung Fill Light (10 phút)</strong>. Nếu không có ngân sách mua đèn Fill Light, hãy sử dụng một tấm hắt sáng (Reflector) màu trắng hoặc bạc, đặt phía bên tối của khuôn mặt để hắt lại ánh sáng từ Key Light. Chi phí rất tiết kiệm nhưng mang lại hiệu quả rõ rệt."
+        },
+        {
+          "t": "p",
+          "c": "<strong>Bước 3: Đánh Backlight và Ambient Light (10 phút)</strong>. Đặt một đèn hắt ngược lên tóc (có thể dùng đèn LED ống tube). Ở background, hãy sử dụng đèn LED RGB (đổi màu) đánh hắt lên tường. <strong>Mẹo chuyên gia:</strong> Nếu Key Light của bạn có màu vàng ấm (3200K - 4000K), hãy dùng đèn RGB màu Xanh ngọc (Teal/Blue) ở background. Sự tương phản Cam - Xanh (Teal & Orange) là chuẩn mực màu sắc của Hollywood, mang lại cảm giác cực kỳ sang trọng."
+        },
+        {
+          "t": "h",
+          "c": "Thử ánh sáng trong phòng nhỏ trước khi mua thêm đèn"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Đặt máy ở góc quay thật và tắt bớt những nguồn sáng khác màu. Thử cửa sổ hoặc một đèn chính từ một bên rồi dịch dần đến khi cả mặt và sản phẩm rõ.",
+            "Đặt một tấm bìa trắng ở bên tối để hắt sáng. Di chuyển tấm bìa gần hoặc xa và quan sát phần bóng trên mặt. Với kính mắt hoặc bao bì bóng, đổi góc đèn để điểm phản chiếu không che mắt hoặc nhãn.",
+            "Quay hai đoạn ngắn với cùng camera và góc quay, trước và sau khi đổi ánh sáng. So sánh độ rõ của mắt, màu sản phẩm và độ sáng nền trước khi quyết định có cần thêm đèn."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "Dùng <a href=\"/resources#resources\">checklist chuẩn bị phiên livestream</a> để kiểm tra cùng lúc ánh sáng, âm thanh và thứ tự demo."
+        },
+        {
+          "t": "h",
+          "sn": "03",
+          "c": "Case Study Thực Tế"
+        },
+        {
+          "t": "p",
+          "c": "Khách hàng A bán mỹ phẩm cao cấp nhưng tỷ lệ chốt đơn rất lẹt đẹt vì da cô ấy trên live lúc nào cũng bị xỉn màu và bóng dầu (do ánh sáng gắt). Tôi yêu cầu cô ấy tắt đèn trần, mua 1 đèn Godox SL60W kèm Softbox lồng đèn 65cm đặt góc 45 độ, và 1 đèn hắt sáng nhỏ phía sau. <strong>Kết quả:</strong> Da cô ấy mướt như dùng filter làm đẹp, sản phẩm lên màu chuẩn xác, và hình ảnh trở nên chỉn chu, rõ nét hơn, nhận được sự tin tưởng và phản hồi tích cực từ người xem."
+        },
+        {
+          "t": "quote",
+          "c": "Đừng mua camera xịn nếu bạn chưa biết cách setup ánh sáng. Ánh sáng chính là yếu tố quan trọng giúp nâng tầm chất lượng của mọi khung hình."
+        }
+      ]
     },
     "en": {
       "title": "Master Livestream Lighting Setup in Just 30 Minutes!",
@@ -926,57 +942,72 @@ export const articles: Record<string, Article> = {
       "readTime": "Đọc 3 phút",
       "coverImage": "/images/blog/loi-am-thanh-thuong-gap-khi-live.jpg",
       "body": [
-  {
-    "t": "p",
-    "c": "Thị giác có thể bị đánh lừa bởi filter, nhưng thính giác thì không. Bộ não con người vô cùng nhạy cảm với những âm thanh khó chịu. Một luồng âm thanh chói tai, vang vọng hay ngắt quãng không chỉ giết chết cảm xúc mua hàng mà còn gây ra sự ức chế vật lý, khiến người xem ngay lập tức vạch ranh giới từ chối bạn."
-  },
-  {
-    "t": "h",
-    "sn": "01",
-    "c": "3 nguyên nhân phổ biến làm suy giảm chất lượng âm thanh"
-  },
-  {
-    "t": "p",
-    "c": "<strong>1. Hiệu ứng Hang Động (Room Reverb):</strong> Lỗi phổ biến khi live trong phòng trống. Âm thanh đập vào tường trơn và dội lại liên tục tạo ra tiếng vang ồm ồm (echo), khiến giọng nói bị loãng và thiếu tính chuyên nghiệp."
-  },
-  {
-    "t": "p",
-    "c": "<strong>Khắc phục:</strong> Dán mút tiêu âm (Acoustic foam) hình hột gà lên 4 bức tường. Nếu không có ngân sách, hãy lấp đầy phòng bằng rèm vải dày, thảm lông trải sàn, kệ sách, tủ quần áo hở. Bất cứ bề mặt gồ ghề hoặc xốp mềm nào cũng có khả năng triệt tiêu tiếng vang."
-  },
-  {
-    "t": "p",
-    "c": "<strong>2. Tiếng nổ âm 'P', 'B' (Plosives):</strong> Khi bạn phát âm các phụ âm bật hơi như 'P', 'B', luồng hơi mạnh từ miệng đập thẳng vào màng micro tạo ra tiếng 'Bụp! Bụp!' cực kỳ chói tai. Nó giống như ai đó đang đấm vào lỗ tai người xem."
-  },
-  {
-    "t": "p",
-    "c": "<strong>Khắc phục:</strong> Tuyệt đối không để micro ngay trước đường đi của luồng hơi thở. Đặt mic chếch sang 1 bên mép hoặc thấp dưới cằm. Nếu dùng mic để bàn, <strong>bắt buộc phải có tấm màng chắn (Pop Filter)</strong>."
-  },
-  {
-    "t": "p",
-    "c": "<strong>3. Tạp âm rỉ rả (White Noise/Background Noise):</strong> Tiếng rè rè của quạt máy, tiếng lạo xạo của áo cọ vào mic cài áo (Lavalier), hay tiếng còi xe ngoài đường. Dù rất nhỏ, nhưng nghe liên tục 2 tiếng đồng hồ sẽ khiến não bộ bị mệt mỏi (Audio Fatigue)."
-  },
-  {
-    "t": "p",
-    "c": "<strong>Khắc phục:</strong> Sử dụng phần mềm triệt tiêu tiếng ồn AI (như Nvidia Broadcast nếu dùng PC) hoặc các dòng micro tích hợp nút ANC (Active Noise Cancelling) phần cứng. Dán một miếng băng keo nhỏ cố định dây mic cài áo để nó không cọ vào lớp áo thứ 2."
-  },
-  {
-    "t": "h",
-    "sn": "02",
-    "c": "Quản trị năng lượng giọng nói (Voice Pacing)"
-  },
-  {
-    "t": "p",
-    "c": "Âm thanh tốt không chỉ là thiết bị tốt, mà còn là <strong>cách bạn sử dụng giọng nói</strong>. Lỗi nặng nhất là 'gào thét liên tục'. Nó thể hiện sự tuyệt vọng trong việc bán hàng và khiến khán giả bị điếc tai."
-  },
-  {
-    "t": "p",
-    "c": "Thay vào đó, hãy sử dụng kỹ thuật <strong>'Thì thầm quyền lực' (The Power Whisper)</strong>. Khi muốn chốt một mã giảm giá sốc, thay vì hét lên, hãy hạ giọng xuống, ghé sát vào mic và nói trầm ấm: <em>'Mã này em giấu sếp, chỉ đưa lên đúng 5 combo thôi, các chị nhanh tay nhé'</em>. Sự thay đổi đột ngột về cường độ âm thanh (Dynamics) sẽ tạo ra sự tập trung tuyệt đối."
-  },
-  {
-    "t": "quote",
-    "c": "Âm thanh dở tệ giống như bạn mời khách ăn sơn hào hải vị nhưng lại đựng trong một chiếc bát dơ bẩn."
-  }
-]
+        {
+          "t": "p",
+          "c": "Muốn biết lỗi nằm ở micro, phòng hay OBS, hãy ghi thử 30 giây chỉ với giọng nói rồi nghe lại bằng tai nghe. Tắt lần lượt các nguồn âm trong OBS và thay đổi từng cài đặt một để xác định nguyên nhân."
+        },
+        {
+          "t": "h",
+          "sn": "01",
+          "c": "3 nguyên nhân phổ biến làm suy giảm chất lượng âm thanh"
+        },
+        {
+          "t": "p",
+          "c": "<strong>1. Hiệu ứng Hang Động (Room Reverb):</strong> Lỗi phổ biến khi live trong phòng trống. Âm thanh đập vào tường trơn và dội lại liên tục tạo ra tiếng vang ồm ồm (echo), khiến giọng nói bị loãng và thiếu tính chuyên nghiệp."
+        },
+        {
+          "t": "p",
+          "c": "<strong>Khắc phục:</strong> Dán mút tiêu âm (Acoustic foam) hình hột gà lên 4 bức tường. Nếu không có ngân sách, hãy lấp đầy phòng bằng rèm vải dày, thảm lông trải sàn, kệ sách, tủ quần áo hở. Bất cứ bề mặt gồ ghề hoặc xốp mềm nào cũng có khả năng triệt tiêu tiếng vang."
+        },
+        {
+          "t": "p",
+          "c": "<strong>2. Tiếng nổ âm 'P', 'B' (Plosives):</strong> Khi bạn phát âm các phụ âm bật hơi như 'P', 'B', luồng hơi mạnh từ miệng đập thẳng vào màng micro tạo ra tiếng 'Bụp! Bụp!' cực kỳ chói tai. Nó giống như ai đó đang đấm vào lỗ tai người xem."
+        },
+        {
+          "t": "p",
+          "c": "<strong>Khắc phục:</strong> Tuyệt đối không để micro ngay trước đường đi của luồng hơi thở. Đặt mic chếch sang 1 bên mép hoặc thấp dưới cằm. Nếu dùng mic để bàn, <strong>bắt buộc phải có tấm màng chắn (Pop Filter)</strong>."
+        },
+        {
+          "t": "p",
+          "c": "<strong>3. Tạp âm rỉ rả (White Noise/Background Noise):</strong> Tiếng rè rè của quạt máy, tiếng lạo xạo của áo cọ vào mic cài áo (Lavalier), hay tiếng còi xe ngoài đường. Dù rất nhỏ, nhưng nghe liên tục 2 tiếng đồng hồ sẽ khiến não bộ bị mệt mỏi (Audio Fatigue)."
+        },
+        {
+          "t": "p",
+          "c": "<strong>Khắc phục:</strong> Sử dụng phần mềm triệt tiêu tiếng ồn AI (như Nvidia Broadcast nếu dùng PC) hoặc các dòng micro tích hợp nút ANC (Active Noise Cancelling) phần cứng. Dán một miếng băng keo nhỏ cố định dây mic cài áo để nó không cọ vào lớp áo thứ 2."
+        },
+        {
+          "t": "h",
+          "c": "Tiếng vỡ khi nói lớn và tiếng lệch hình"
+        },
+        {
+          "t": "list",
+          "items": [
+            "<strong>4. Tiếng vỡ khi nói lớn (clipping).</strong> Nói thử đoạn lớn nhất của buổi live. Nếu đồng hồ âm thanh thường xuyên chạm đỉnh và bản ghi bị vỡ, giảm mức đầu vào của micro hoặc soundcard trước. Nếu tiếng đã méo từ thiết bị đầu vào, kéo nhỏ thanh âm lượng trong OBS cũng không khôi phục tín hiệu.",
+            "<strong>5. Tiếng lệch hình (delay).</strong> Vỗ tay một lần trước camera rồi nghe lại bản ghi. Nếu âm thanh đến sớm hơn hình, tăng dần Sync Offset cho nguồn âm trong Advanced Audio Properties. Nếu âm thanh đến muộn, kiểm tra thiết bị và đường truyền trước khi chỉnh độ trễ. Ghi lại một đoạn mới sau mỗi thay đổi."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "Nếu nghe hai tiếng giống nhau cách nhau một nhịp, kiểm tra mic có bị thêm cả trong Settings → Audio và trong Sources hay không. Khi thử, dùng tai nghe và tắt loa ngoài để phân biệt tín hiệu bị thu hai lần với tiếng dội trong phòng. Tham khảo <a href=\"https://obsproject.com/kb/audio-sources\">hướng dẫn nguồn âm thanh của OBS</a>."
+        },
+        {
+          "t": "h",
+          "sn": "02",
+          "c": "Quản trị năng lượng giọng nói (Voice Pacing)"
+        },
+        {
+          "t": "p",
+          "c": "Âm thanh tốt không chỉ là thiết bị tốt, mà còn là <strong>cách bạn sử dụng giọng nói</strong>. Lỗi nặng nhất là 'gào thét liên tục'. Nó thể hiện sự tuyệt vọng trong việc bán hàng và khiến khán giả bị điếc tai."
+        },
+        {
+          "t": "p",
+          "c": "Thay vào đó, hãy sử dụng kỹ thuật <strong>'Thì thầm quyền lực' (The Power Whisper)</strong>. Khi muốn chốt một mã giảm giá sốc, thay vì hét lên, hãy hạ giọng xuống, ghé sát vào mic và nói trầm ấm: <em>'Mã này em giấu sếp, chỉ đưa lên đúng 5 combo thôi, các chị nhanh tay nhé'</em>. Sự thay đổi đột ngột về cường độ âm thanh (Dynamics) sẽ tạo ra sự tập trung tuyệt đối."
+        },
+        {
+          "t": "quote",
+          "c": "Âm thanh dở tệ giống như bạn mời khách ăn sơn hào hải vị nhưng lại đựng trong một chiếc bát dơ bẩn."
+        }
+      ]
     },
     "en": {
       "title": "5 Common Livestream Audio Glitches & Fast Fixes",
@@ -1287,67 +1318,84 @@ export const articles: Record<string, Article> = {
       "readTime": "Đọc 3 phút",
       "coverImage": "/images/blog/huong-dan-dung-obs-studio-cho-nguoi-moi.jpg",
       "body": [
-  {
-    "t": "p",
-    "c": "Hầu hết những người mới livestream đều cảm thấy khiếp sợ khi lần đầu mở OBS Studio lên. Giao diện đen ngòm, chi chít nút bấm và các thuật ngữ kỹ thuật như Bitrate, Encoder, Keyframe khiến nó trông giống bảng điều khiển của một trạm không gian hơn là một phần mềm phát sóng. Nhưng sự thật là: <strong>Bạn chỉ cần nắm vững đúng 20% tính năng của OBS để tạo ra 80% sức mạnh của một đài truyền hình chuyên nghiệp.</strong>"
-  },
-  {
-    "t": "h",
-    "sn": "01",
-    "c": "Bản chất của OBS Studio"
-  },
-  {
-    "t": "p",
-    "c": "OBS (Open Broadcaster Software) là một 'nhà bếp'. Bạn mang nguyên liệu (Video từ camera, Âm thanh từ mic, Hình ảnh logo, Chữ chạy) vào nhà bếp này. OBS sẽ 'xào nấu' (Mã hóa - Encoding) tất cả lại thành một món ăn duy nhất (Luồng phát - Stream) và giao nó đến bàn ăn của khách hàng (Facebook/TikTok/Shopee)."
-  },
-  {
-    "t": "h",
-    "sn": "02",
-    "c": "Cấu trúc 3 tầng: Scenes - Sources - Audio"
-  },
-  {
-    "t": "p",
-    "c": "Hãy quên hết các thông số phức tạp đi và tập trung vào 3 khu vực sống còn này:"
-  },
-  {
-    "t": "list",
-    "items": [
-      "<strong>Scenes (Cảnh):</strong> Hãy tưởng tượng Scenes như những 'Trang giấy'. Trang 1 là 'Màn hình chờ', Trang 2 là 'Camera cận mặt', Trang 3 là 'Màn hình chốt deal'. Khi live, bạn chỉ việc bấm lật trang để thay đổi toàn bộ nội dung hiển thị.",
-      "<strong>Sources (Nguồn):</strong> Đây là những thứ bạn vẽ lên trang giấy đó. Bạn có thể thêm <em>Video Capture Device</em> (Camera của bạn), <em>Image</em> (Khung viền - Overlay), <em>Text</em> (Chữ chạy báo giá). OBS cho phép bạn xếp chồng chúng lên nhau y hệt như các layer trong Photoshop.",
-      "<strong>Audio Mixer (Bộ trộn âm):</strong> Nơi bạn kiểm soát âm thanh. Quy tắc vàng: <strong>Luôn tắt hết các nguồn âm thanh không cần thiết (như tiếng Desktop, tiếng mic của webcam cùi bắp)</strong> và chỉ để lại thanh âm thanh của chiếc Micro xịn mà bạn đã kết nối."
-    ]
-  },
-  {
-    "t": "h",
-    "sn": "03",
-    "c": "Cấu hình tối ưu (Settings) để không bị giật lag"
-  },
-  {
-    "t": "p",
-    "c": "Nhiều bạn máy rất xịn, mạng rất mạnh nhưng stream vẫn bị giật tung chảo, hình ảnh mờ căm (pixelated). Lỗi 100% nằm ở phần Settings. Hãy copy y chang công thức sau vào mục <strong>Settings -> Output</strong>:"
-  },
-  {
-    "t": "list",
-    "items": [
-      "<strong>Video Bitrate:</strong> Đặt ở mức 4000 - 6000 Kbps (Cho độ phân giải 1080p). Nếu đặt quá thấp, hình sẽ bị vỡ nét (răng cưa) khi bạn di chuyển nhanh. Nếu đặt quá cao (VD: 15000 Kbps), mạng của người xem không tải nổi sẽ bị hiện tượng xoay vòng (Buffering).",
-      "<strong>Encoder (Bộ mã hóa):</strong> TUYỆT ĐỐI không dùng x264 (Dùng CPU để xử lý) nếu bạn có Card màn hình rời. Hãy chọn <strong>NVIDIA NVENC H.264</strong> (hoặc AMD HW H.264). Card màn hình sinh ra để làm việc này, nó sẽ giúp CPU của bạn được nghỉ ngơi, máy sẽ mát rượi và không bao giờ bị drop FPS.",
-      "<strong>Keyframe Interval:</strong> Đặt là <strong>2</strong>. Đây là thông số bắt buộc của Facebook và Twitch để đồng bộ luồng phát."
-    ]
-  },
-  {
-    "t": "h",
-    "sn": "04",
-    "c": "Tính năng Filter (Bộ lọc) - Tinh chỉnh hình ảnh chuyên sâu"
-  },
-  {
-    "t": "p",
-    "c": "Bạn có biết bạn có thể làm mịn da, chỉnh màu nghệ thuật ngay trên OBS mà không cần app bên thứ ba không? Chuột phải vào Source Camera của bạn, chọn <em>Filters -> Color Correction</em>. Tăng nhẹ Contrast (Độ tương phản) và Saturation (Độ bão hòa màu), khung hình của bạn sẽ lập tức rực rỡ và có chiều sâu như phim điện ảnh."
-  },
-  {
-    "t": "quote",
-    "c": "Đừng ngại tìm hiểu OBS. Đây là phần mềm mã nguồn mở mạnh mẽ giúp hình ảnh livestream của bạn trở nên bài bản và chỉn chu như một buổi phát sóng chuyên nghiệp."
-  }
-]
+        {
+          "t": "p",
+          "c": "Hầu hết những người mới livestream đều cảm thấy khiếp sợ khi lần đầu mở OBS Studio lên. Giao diện đen ngòm, chi chít nút bấm và các thuật ngữ kỹ thuật như Bitrate, Encoder, Keyframe khiến nó trông giống bảng điều khiển của một trạm không gian hơn là một phần mềm phát sóng. Nhưng sự thật là: <strong>Bạn chỉ cần nắm vững đúng 20% tính năng của OBS để tạo ra 80% sức mạnh của một đài truyền hình chuyên nghiệp.</strong>"
+        },
+        {
+          "t": "h",
+          "sn": "01",
+          "c": "Bản chất của OBS Studio"
+        },
+        {
+          "t": "p",
+          "c": "OBS (Open Broadcaster Software) là một 'nhà bếp'. Bạn mang nguyên liệu (Video từ camera, Âm thanh từ mic, Hình ảnh logo, Chữ chạy) vào nhà bếp này. OBS sẽ 'xào nấu' (Mã hóa - Encoding) tất cả lại thành một món ăn duy nhất (Luồng phát - Stream) và giao nó đến bàn ăn của khách hàng (Facebook/TikTok/Shopee)."
+        },
+        {
+          "t": "h",
+          "c": "Cài OBS và ghi thử 30 giây"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Tải OBS Studio từ <a href=\"https://obsproject.com/download\">trang tải chính thức</a>. Mở Tools → Auto-Configuration Wizard để có cấu hình khởi đầu phù hợp với máy và mạng của bạn.",
+            "Tạo một Scene, thêm camera bằng Video Capture Device và kiểm tra mic trong Audio Mixer. Nếu OBS đã nhận mic toàn cục, kiểm tra trước khi thêm lại cùng mic vào Sources.",
+            "Bấm Start Recording, nói một đoạn ngắn, vỗ tay một lần trước camera rồi dừng ghi. Nghe lại bằng tai nghe để kiểm tra tiếng rè, tiếng vọng và độ khớp hình–tiếng.",
+            "Khi bản ghi chạy ổn, chọn nền tảng trong Settings → Stream và đối chiếu độ phân giải, tốc độ khung hình và bitrate theo hướng dẫn của nền tảng trước khi lên sóng."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "Xem thêm <a href=\"https://obsproject.com/kb/quick-start-guide\">hướng dẫn bắt đầu của OBS</a> và <a href=\"/article/loi-am-thanh-thuong-gap-khi-live\">cách xử lý lỗi âm thanh khi livestream</a>."
+        },
+        {
+          "t": "h",
+          "sn": "02",
+          "c": "Cấu trúc 3 tầng: Scenes - Sources - Audio"
+        },
+        {
+          "t": "p",
+          "c": "Hãy quên hết các thông số phức tạp đi và tập trung vào 3 khu vực sống còn này:"
+        },
+        {
+          "t": "list",
+          "items": [
+            "<strong>Scenes (Cảnh):</strong> Hãy tưởng tượng Scenes như những 'Trang giấy'. Trang 1 là 'Màn hình chờ', Trang 2 là 'Camera cận mặt', Trang 3 là 'Màn hình chốt deal'. Khi live, bạn chỉ việc bấm lật trang để thay đổi toàn bộ nội dung hiển thị.",
+            "<strong>Sources (Nguồn):</strong> Đây là những thứ bạn vẽ lên trang giấy đó. Bạn có thể thêm <em>Video Capture Device</em> (Camera của bạn), <em>Image</em> (Khung viền - Overlay), <em>Text</em> (Chữ chạy báo giá). OBS cho phép bạn xếp chồng chúng lên nhau y hệt như các layer trong Photoshop.",
+            "<strong>Audio Mixer (Bộ trộn âm):</strong> Nơi bạn kiểm soát âm thanh. Quy tắc vàng: <strong>Luôn tắt hết các nguồn âm thanh không cần thiết (như tiếng Desktop, tiếng mic của webcam cùi bắp)</strong> và chỉ để lại thanh âm thanh của chiếc Micro xịn mà bạn đã kết nối."
+          ]
+        },
+        {
+          "t": "h",
+          "sn": "03",
+          "c": "Chọn thông số phù hợp với máy, mạng và nền tảng"
+        },
+        {
+          "t": "p",
+          "c": "Nếu hình bị giật, mở View → Stats để xem có khung hình bị mất trong lúc gửi qua mạng, hay máy đang quá tải khi dựng hoặc mã hóa. Đổi một thiết lập rồi chạy thử lại để biết thay đổi nào có tác dụng."
+        },
+        {
+          "t": "list",
+          "items": [
+            "Với lỗi mạng, thử kết nối có dây nếu có và giảm bitrate trong giới hạn nền tảng cho phép.",
+            "Nếu máy xử lý không kịp, thử giảm độ phân giải đầu ra hoặc tốc độ khung hình. Nếu máy hỗ trợ bộ mã hóa phần cứng, thử so sánh kết quả trước khi chọn.",
+            "Đặt khoảng cách keyframe theo yêu cầu của nền tảng bạn đang phát. Với lần thử đầu tiên, ưu tiên bản ghi ổn định và dễ nghe."
+          ]
+        },
+        {
+          "t": "h",
+          "sn": "04",
+          "c": "Tính năng Filter (Bộ lọc) - Tinh chỉnh hình ảnh chuyên sâu"
+        },
+        {
+          "t": "p",
+          "c": "Bạn có biết bạn có thể làm mịn da, chỉnh màu nghệ thuật ngay trên OBS mà không cần app bên thứ ba không? Chuột phải vào Source Camera của bạn, chọn <em>Filters -> Color Correction</em>. Tăng nhẹ Contrast (Độ tương phản) và Saturation (Độ bão hòa màu), khung hình của bạn sẽ lập tức rực rỡ và có chiều sâu như phim điện ảnh."
+        },
+        {
+          "t": "quote",
+          "c": "Đừng ngại tìm hiểu OBS. Đây là phần mềm mã nguồn mở mạnh mẽ giúp hình ảnh livestream của bạn trở nên bài bản và chỉn chu như một buổi phát sóng chuyên nghiệp."
+        }
+      ]
     },
     "en": {
       "title": "OBS Studio Beginner Guide: Optimal Settings & Setup",

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Language, CourseItem } from '../types';
 import { X, CheckCircle2, Phone, Calendar, Clock, Award, MapPin, Sparkles } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { sanitizeHtml } from '../lib/sanitize';
 
 interface CourseModalProps {
@@ -37,6 +38,7 @@ export function CourseModal({ course, onClose, lang = 'vi', standalone = false }
 
   if (!course) return null;
   const isVi = lang === 'vi';
+  const consultation = `/contact?course=${encodeURIComponent(course.id)}#contact`;
   
   return (
     <>
@@ -55,15 +57,15 @@ export function CourseModal({ course, onClose, lang = 'vi', standalone = false }
       >
         {/* Top Sticky Header */}
         <div className="bg-slate-900 text-white px-6 py-4 border-b border-slate-800 flex items-center justify-between shrink-0">
-          <button
+          <button type="button"
             className="text-orange-400 hover:text-orange-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
             onClick={onClose}
-            aria-label="Action button" >
+          >
             <span className="text-base font-bold">←</span>
             <span>{isVi ? 'Quay lại danh sách' : 'Back to list'}</span>
           </button>
           <span className="font-mono text-xs font-bold text-slate-400">XUÂN HIẾN MEDIA / KHÓA HỌC</span>
-          <button aria-label="Action button" onClick={onClose}
+          <button type="button" aria-label={isVi ? 'Đóng chi tiết khóa học' : 'Close course details'} onClick={onClose}
             className="p-1 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
           >
             ✕
@@ -128,13 +130,14 @@ export function CourseModal({ course, onClose, lang = 'vi', standalone = false }
                   <span>{course.feeNotice}</span>
                 </div>
               </div>
-              <a 
-                href="tel:0813131385" 
-                className="mt-3 py-2.5 px-4 text-center rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs uppercase transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                <span>{isVi ? 'Gọi 0813.13.13.85 để nhận học phí & xếp lịch' : 'Call 0813.13.13.85 for tuition & scheduling'}</span>
-              </a>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <Link href={consultation} className="rounded-lg bg-orange-600 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-orange-700">
+                  {isVi ? 'Nhận tư vấn khóa này' : 'Ask about this course'}
+                </Link>
+                <a href="tel:0813131385" className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-900 underline underline-offset-4">
+                  <Phone className="w-3.5 h-3.5" /> {isVi ? 'Gọi 0813.13.13.85' : 'Call 0813.13.13.85'}
+                </a>
+              </div>
             </div>
           </div>
 
@@ -170,9 +173,9 @@ export function CourseModal({ course, onClose, lang = 'vi', standalone = false }
             <p className="text-slate-800 text-sm font-semibold">
               {isVi ? 'Liên hệ ngay để được tư vấn lộ trình học phù hợp nhất!' : 'Contact us for a personalized learning roadmap!'}
             </p>
-            <a href="tel:0813131385" className="px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs uppercase tracking-wider hover:bg-orange-700 transition-colors shadow-sm">
-              {isVi ? 'Gọi Tư Vấn 0813.13.13.85' : 'Call 0813.13.13.85'}
-            </a>
+            <Link href={consultation} className="px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs hover:bg-orange-700 transition-colors shadow-sm">
+              {isVi ? 'Gửi yêu cầu tư vấn' : 'Request a consultation'}
+            </Link>
           </div>
         </div>
       </div>

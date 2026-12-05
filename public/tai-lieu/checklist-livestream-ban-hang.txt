@@ -1,0 +1,33 @@
+HIẾN TRAINING
+CHECKLIST CHUẨN BỊ PHIÊN LIVESTREAM BÁN HÀNG ĐẦU TIÊN
+
+Ngày / giờ: ____________________  Nền tảng: ____________________
+Người dẫn: _____________________  Người hỗ trợ: ________________
+Mục tiêu phiên live: ___________________________________________
+
+TRƯỚC BUỔI LIVE
+[ ] Chọn 1–3 sản phẩm cần demo. Ghi mã, giá, tồn kho và điều kiện ưu đãi đã xác nhận.
+[ ] Chuẩn bị một câu mở đầu: ai sẽ được lợi khi xem, và họ sẽ thấy gì trong phút đầu.
+[ ] Ghi thứ tự demo: nêu tình huống sử dụng, làm mẫu, trả lời câu hỏi, hướng dẫn đặt hàng.
+[ ] Phân công người theo dõi bình luận và ghim đúng sản phẩm đang được giới thiệu.
+
+20 PHÚT TRƯỚC KHI LÊN SÓNG
+[ ] Đặt máy ngang tầm mắt. Kiểm tra khung hình ở đúng tư thế ngồi hoặc đứng khi dẫn.
+[ ] Bố trí đèn chính, tránh để nguồn sáng mạnh ngay phía sau. Kiểm tra da mặt và màu sản phẩm trên màn hình.
+[ ] Thu thử 30 giây ở âm lượng nói bình thường. Nghe lại bằng tai nghe để phát hiện rè, vọng hoặc lệch tiếng.
+[ ] Nếu dùng OBS, xác nhận đúng nguồn mic và kiểm tra nguồn âm thanh bị thu hai lần.
+[ ] Kiểm tra kết nối, pin, nguồn sạc và có phương án dự phòng nếu thiết bị mất kết nối.
+[ ] Dùng thiết bị thứ hai để xem thử trạng thái hiển thị. Tắt tiếng thiết bị đó khi đặt gần mic.
+
+TRONG VÀ SAU BUỔI LIVE
+[ ] Nói rõ lịch demo và ghim sản phẩm theo đúng thứ tự. Nhắc lại điều kiện ưu đãi khi người xem hỏi.
+[ ] Nếu mất tiếng, kiểm tra nút tắt tiếng, đúng nguồn mic và đồng hồ tín hiệu trước khi chỉnh nhiều thông số.
+[ ] Cuối phiên, nhắc lại cách đặt hàng và nơi hỗ trợ khách sau live.
+[ ] Xem lại một đoạn mở đầu và một đoạn demo. Ghi một điểm tốt, một lỗi và một thay đổi cho buổi sau.
+
+Ghi chú: _______________________________________________________
+________________________________________________________________
+
+Hướng dẫn liên quan
+https://www.hientraining.com/blog/chu-de/livestream-ban-hang
+https://www.hientraining.com/blog/chu-de/setup-studio-obs

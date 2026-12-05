@@ -219,6 +219,9 @@ export function Footer({ lang, onNavigatePage, onOpenAdminLogin, isEditActive = 
                 <Link href="/contact" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
                   › {t.nav_contact}
                 </Link>
+                <Link href="/quyen-rieng-tu" className="block hover:text-orange-600 transition-colors">
+                  › {isVi ? 'Quyền riêng tư' : 'Privacy notice'}
+                </Link>
               </div>
             </div>
           </div>

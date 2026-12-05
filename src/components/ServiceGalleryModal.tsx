@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { ServiceItem, Language } from '../types';
 import { X, ZoomIn, Image as ImageIcon, Sparkles, Phone, ArrowLeft } from 'lucide-react';
 
@@ -161,13 +162,14 @@ export function ServiceGalleryModal({ service, onClose, lang = 'vi', standalone 
                   {isVi ? 'Kết nối trực tiếp để cùng trao đổi và tìm ra giải pháp phù hợp nhất với bạn' : 'Reach out directly for a sincere consultation tailored to your needs'}
                 </p>
               </div>
-              <a 
-                href="tel:0813131385" 
-                className="shrink-0 px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs uppercase tracking-wider hover:bg-orange-700 transition-colors shadow-sm inline-flex items-center gap-2"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                {isVi ? 'Gọi Tư Vấn 0813.13.13.85' : 'Call Support'}
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href={`/contact?service=${encodeURIComponent(service.id)}#contact`} className="rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-orange-700">
+                  {isVi ? 'Nhận tư vấn dịch vụ này' : 'Ask about this service'}
+                </Link>
+                <a href="tel:0813131385" className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-900 underline underline-offset-4">
+                  <Phone className="w-3.5 h-3.5" /> {isVi ? 'Gọi 0813.13.13.85' : 'Call 0813.13.13.85'}
+                </a>
+              </div>
             </div>
           </div>
         </div>

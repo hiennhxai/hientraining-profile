@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Language, ResourceItem } from '../types';
-import { getAdminData } from '../data/adminStore';
+import { defaultResources, getAdminData } from '../data/adminStore';
 import { translations } from '../data/translations';
 import { EditableWrapper } from './EditableWrapper';
 import { 
@@ -33,7 +33,13 @@ const getFileTypeBadge = (fileTypeStr: string) => {
 };
 
 export function ResourceLibrarySection({ lang, isEditActive = false, onEditField, isSubpage = false }: ResourceLibrarySectionProps) {
-  const [resources, setResources] = useState<ResourceItem[]>(getAdminData().resources || []);
+  const [savedResources, setResources] = useState<ResourceItem[]>(getAdminData().resources || []);
+  const resources = useMemo(() => {
+    const published = savedResources.filter(resource => !(
+      resource.title === 'Tuyệt Mật Nhân Tính' && resource.description?.startsWith('Mô tả chi tiết nội dung tài liệu, hướng dẫn sử dụng hoặc mật khẩu truy cập')
+    ));
+    return [...published, ...defaultResources.filter(resource => !published.some(item => item.id === resource.id))];
+  }, [savedResources]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [searchQuery, setSearchQuery] = useState('');
@@ -252,12 +258,12 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
         {/* 2-Column Responsive Balanced Resource Cards Grid */}
         {filteredResources.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
-            {filteredResources.map((res, index) => {
-              const badge = getFileTypeBadge(res.fileType);
+            {filteredResources.map((res) => {
+              const badge = getFileTypeBadge(res.directDownload && res.fileUrl.endsWith('.txt') ? 'TXT' : res.fileType);
               const BadgeIcon = badge.icon;
               const hasDescription = Boolean(res.description && res.description.trim());
               const hasAccessNote = Boolean(res.accessNote && res.accessNote.trim());
-              const fileIndexNumber = filteredResources.length - index;
+              const actionClassName = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-black text-white bg-slate-900 hover:bg-orange-600 transition-all shadow-md cursor-pointer shrink-0 w-full sm:w-auto';
 
               return (
                 <div
@@ -268,11 +274,6 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
                     {/* Top Metadata Row: Badges Cluster on Left, Date on Right */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        {/* Prominent High-Visibility Sequential Index Badge */}
-                        <span className="px-2.5 py-0.5 rounded-lg bg-slate-900 text-amber-400 font-mono text-xs sm:text-sm font-black shrink-0 shadow-2xs border border-amber-400/30">
-                          #{fileIndexNumber}
-                        </span>
-
                         {/* File Format Badge */}
                         <span className={`px-2.5 py-0.5 rounded-lg font-mono text-[10px] sm:text-[11px] font-black flex items-center gap-1 shrink-0 ${badge.bg}`}>
                           <BadgeIcon className="w-3.5 h-3.5" />
@@ -301,16 +302,20 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
                       </h3>
 
                       {/* Prominent Action Button — Full width on mobile for easy thumb tap, shrink-0 on desktop */}
-                      <button type="button" aria-label={`Tải tài liệu: ${res.title}`} onClick={(e) => {
-                          e.preventDefault();
+                      {res.directDownload ? (
+                        <a href={res.fileUrl} download className={actionClassName} aria-label={`Tải tài liệu: ${res.title}`}>
+                          <Download className="w-4 h-4 text-amber-400" />
+                          <span>{isVi ? 'Tải miễn phí' : 'Free download'}</span>
+                        </a>
+                      ) : <button type="button" aria-label={`Tải tài liệu: ${res.title}`} onClick={() => {
                           setSelectedResource(res);
                           setIsLeadModalOpen(true);
                         }}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-black text-white bg-slate-900 hover:bg-orange-600 transition-all shadow-md cursor-pointer group-hover:scale-[1.02] shrink-0 w-full sm:w-auto"
+                        className={actionClassName}
                       >
                         <Download className="w-4 h-4 text-amber-400 group-hover:text-white" />
                         <span>{res.fileType && res.fileType.toUpperCase().includes('DRIVE') ? (isVi ? 'Xem Link Drive' : 'Open Drive') : (isVi ? 'Tải Về Ngay' : 'Download')}</span>
-                      </button>
+                      </button>}
                     </div>
                   </div>
 

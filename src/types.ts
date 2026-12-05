@@ -150,6 +150,7 @@ export interface ResourceItem {
   cat: ResourceCategory;
   fileType: ResourceFileType;
   fileUrl: string;
+  directDownload?: boolean;
   logoUrl?: string;
   date: string;
   fileSize?: string;

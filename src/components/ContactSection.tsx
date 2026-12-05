@@ -1,3 +1,6 @@
+'use client';
+
+import Link from 'next/link';
 import { useState, useEffect, useId, FormEvent } from 'react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
@@ -10,11 +13,12 @@ import { trackConsultationLead } from './MarketingTags';
 
 interface ContactSectionProps {
   lang: Language;
+  initialService?: string;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
 }
 
-export function ContactSection({ lang, isEditActive = false, onEditField }: ContactSectionProps) {
+export function ContactSection({ lang, initialService = '', isEditActive = false, onEditField }: ContactSectionProps) {
   const fieldId = useId();
   const t = translations[lang];
   const isVi = lang === 'vi';
@@ -22,12 +26,14 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showBookingForm, setShowBookingForm] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [formData, setFormData] = useState({ 
-    name: '', phone: '', email: '', service: '', note: '',
+    name: '', phone: '', email: '', service: initialService, note: '',
     bookingDate: '', bookingTime: '', meetingType: 'Online', meetingLocation: ''
   });
   const [adminData, setAdminData] = useState(getAdminData());
   const gen = adminData.general;
+  const hasInitialOption = [...(adminData.courses || []), ...(adminData.services || [])].some(item => item.title === initialService);
 
   useEffect(() => {
     const handleUpdate = () => setAdminData(getAdminData());
@@ -45,6 +51,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     setIsSubmitting(true);
     
     try {
@@ -71,7 +78,6 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
         },
         body: JSON.stringify({
           ...formData,
-          service: formData.service || adminData.courses?.[0]?.title || 'Khác',
           recaptchaToken
         }),
       });
@@ -88,9 +94,8 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
         console.warn('Could not report the consultation conversion', error);
       }
       // We do not clear the formData immediately so that the user can optionally book a meeting in Step 2.
-    } catch (error: any) {
-      console.error('Submit error:', error);
-      alert(isVi ? 'Lỗi: ' + error.message : 'Error: ' + error.message);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : (isVi ? 'Chưa gửi được yêu cầu. Vui lòng thử lại.' : 'Unable to send. Please try again.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -98,6 +103,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
 
   const handleBookingSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     setIsSubmitting(true);
     
     try {
@@ -108,7 +114,6 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
         },
         body: JSON.stringify({
           ...formData,
-          service: formData.service || adminData.courses?.[0]?.title || 'Khác',
           isBookingUpdate: true
         }),
       });
@@ -123,11 +128,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
         setSubmitted(false);
         setBookingSuccess(false);
         setShowBookingForm(false);
-        setFormData({ name: '', phone: '', email: '', service: '', note: '', bookingDate: '', bookingTime: '', meetingType: 'Online', meetingLocation: '' });
+        setFormData({ name: '', phone: '', email: '', service: initialService, note: '', bookingDate: '', bookingTime: '', meetingType: 'Online', meetingLocation: '' });
       }, 5000);
-    } catch (error: any) {
-      console.error('Booking submit error:', error);
-      alert(isVi ? 'Lỗi: ' + error.message : 'Error: ' + error.message);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : (isVi ? 'Chưa gửi được lịch hẹn. Vui lòng thử lại.' : 'Unable to send the booking. Please try again.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -371,6 +375,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                         />
                       </div>
                     )}
+                    {submitError && <p role="alert" className="text-sm font-medium text-red-800">{submitError}</p>}
                     <button type="submit" disabled={isSubmitting} className="w-full py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all">
                       {isSubmitting ? (isVi ? 'Đang gửi...' : 'Sending...') : (isVi ? 'XÁC NHẬN LỊCH HẸN' : 'CONFIRM SCHEDULE')}
                     </button>
@@ -434,10 +439,13 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                     {isVi ? 'Dịch vụ hoặc Khóa học quan tâm' : 'Interested Course or Service'}
                   </label>
                   <select id={fieldId + "-service"}
-                    value={formData.service || adminData.courses?.[0]?.title || 'Khác'}
+                    required
+                    value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-orange-500 focus:bg-white font-medium transition-all"
                   >
+                    <option value="" disabled>{isVi ? 'Chọn khóa học hoặc dịch vụ' : 'Select a course or service'}</option>
+                    {initialService && !hasInitialOption && <option value={initialService}>{initialService}</option>}
                     <optgroup label={isVi ? "Các Khóa Học" : "Courses"}>
                       {adminData.courses?.map((course, idx) => (
                         <option key={`course-${course.id}`} value={course.title}>
@@ -472,6 +480,12 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-orange-500 focus:bg-white font-medium transition-all"
                   />
                 </div>
+
+                <p className="text-xs leading-relaxed text-slate-600">
+                  {isVi ? 'Hiến Training dùng thông tin bạn gửi để liên hệ và xử lý yêu cầu tư vấn.' : 'We use the information you submit to respond to your request.'}{' '}
+                  <Link href="/quyen-rieng-tu" className="font-semibold text-orange-800 underline underline-offset-4">{isVi ? 'Quyền riêng tư' : 'Privacy notice'}</Link>
+                </p>
+                {submitError && <p role="alert" className="text-sm font-medium text-red-800">{submitError}</p>}
 
                 <button type="submit"
                   disabled={isSubmitting}

@@ -15,7 +15,7 @@ export const translations: Record<Language, Record<string, string>> = {
     hero_h1a: "ĐÀO TẠO KỸ NĂNG CÁ NHÂN",
     hero_h1b: "THIẾT THỰC DÀNH CHO BẠN",
     hero_sub: "Tôi là <strong>Nguyễn Hồng Xuân Hiến</strong> — Chuyên gia Đào Tạo Kỹ Năng Cá Nhân, Mentor đồng hành & Producer Livestream chuyên nghiệp với <strong>10+ năm kinh nghiệm MC truyền hình</strong> và <strong>8+ năm tư vấn setup studio livestream</strong>.",
-    hero_btn1: "Đăng ký khóa học",
+    hero_btn1: "Xem các khóa học",
     hero_btn2: "Xem chi tiết dịch vụ",
     
     s1: "Năm MC Truyền Hình",
@@ -101,7 +101,7 @@ export const translations: Record<Language, Record<string, string>> = {
     hero_h1a: "PRACTICAL PERSONAL SKILL",
     hero_h1b: "COACHING DEDICATED FOR YOU",
     hero_sub: "I am <strong>Nguyen Hong Xuan Hien</strong> — Specialist Trainer, Mentor & Professional Livestream Producer with <strong>10+ years of TV hosting experience</strong> and <strong>8+ years of livestream studio setup consultancy</strong>.",
-    hero_btn1: "Register 1-1 Course",
+    hero_btn1: "Explore courses",
     hero_btn2: "Explore Services",
     
     s1: "Years TV Host / MC",

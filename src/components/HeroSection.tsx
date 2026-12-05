@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import { HeroPortraitShowcase } from './HeroPortraitShowcase';
@@ -18,7 +18,7 @@ interface HeroSectionProps {
 export function HeroSection({ lang, onSelectCourse, isEditActive = false, onEditField }: HeroSectionProps) {
   const t = translations[lang];
   const isVi = lang === 'vi';
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [showVideo, setShowVideo] = useState(false);
   const [gen, setGen] = useState(getAdminData().general);
 
   useEffect(() => {
@@ -31,94 +31,32 @@ export function HeroSection({ lang, onSelectCourse, isEditActive = false, onEdit
     };
   }, []);
 
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-
-    let rafId: number;
-    const FD = 600;
-
-    const fadeIn = () => {
-      const s = performance.now();
-      const step = (now: number) => {
-        const progress = Math.min((now - s) / FD, 1);
-        vid.style.opacity = (progress * 0.35).toString();
-        if (progress < 1) {
-          rafId = requestAnimationFrame(step);
-        }
-      };
-      rafId = requestAnimationFrame(step);
-    };
-
-    const fadeOut = (cb: () => void) => {
-      const b = parseFloat(vid.style.opacity) || 0.35;
-      const s = performance.now();
-      const step = (now: number) => {
-        const p = Math.min((now - s) / FD, 1);
-        vid.style.opacity = (b * (1 - p)).toString();
-        if (p < 1) {
-          rafId = requestAnimationFrame(step);
-        } else {
-          cb();
-        }
-      };
-      rafId = requestAnimationFrame(step);
-    };
-
-    const replay = () => {
-      vid.style.opacity = '0';
-      setTimeout(() => {
-        vid.currentTime = 0;
-        vid.play().catch(() => {});
-        fadeIn();
-      }, 120);
-    };
-
-    const handleCanPlay = () => fadeIn();
-    const handleTimeUpdate = () => {
-      const r = vid.duration - vid.currentTime;
-      if (r <= FD / 1000 && parseFloat(vid.style.opacity) > 0.01) {
-        cancelAnimationFrame(rafId);
-        fadeOut(replay);
-      }
-    };
-    const handleEnded = () => {
-      cancelAnimationFrame(rafId);
-      replay();
-    };
-
-    vid.addEventListener('canplay', handleCanPlay, { once: true });
-    vid.addEventListener('timeupdate', handleTimeUpdate);
-    vid.addEventListener('ended', handleEnded);
-
-    vid.play().catch(() => {});
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      vid.removeEventListener('timeupdate', handleTimeUpdate);
-      vid.removeEventListener('ended', handleEnded);
-    };
-  }, []);
-
   const triggerEdit = (key: string, label: string, currentVal: string) => {
     if (onEditField) onEditField(key, label, currentVal);
   };
 
   return (
     <section id="hero" className="relative min-h-[85vh] flex items-center justify-center pt-22 pb-8 sm:pb-10 overflow-hidden bg-gradient-to-b from-orange-50/40 via-amber-50/20 to-white">
-      {/* Background Video with Subtle Brightness Control */}
-      <video
-        ref={videoRef}
-        id="hero-video"
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover opacity-25 z-0 mix-blend-multiply"
-        src={gen.videoBgUrl || "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_065045_c44942da-53c6-4804-b734-f9e07fc22e08.mp4"}
-      />
+      {showVideo && (
+        <video
+          id="hero-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-25 mix-blend-multiply"
+          src={gen.videoBgUrl || "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_065045_c44942da-53c6-4804-b734-f9e07fc22e08.mp4"}
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent z-1 pointer-events-none" />
 
+      <button type="button" onClick={() => setShowVideo(playing => !playing)}
+        className="absolute bottom-3 right-5 z-20 hidden rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:text-orange-800 lg:inline-flex"
+      >
+        {isVi ? (showVideo ? 'Tắt video nền' : 'Phát video nền') : (showVideo ? 'Turn off background video' : 'Play background video')}
+      </button>
       <div className="hero-in relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
@@ -133,7 +71,7 @@ export function HeroSection({ lang, onSelectCourse, isEditActive = false, onEdit
             {/* Section Tag Badge */}
             <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 text-xs font-mono font-bold uppercase tracking-wider shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>{isVi ? 'ĐÀO TẠO KỸ NĂNG CÁ NHÂN HÓA 1 KÈM 1' : '1-ON-1 PERSONAL SKILL COACHING'}</span>
+              <span>{isVi ? 'ĐÀO TẠO MC, LUYỆN GIỌNG VÀ LIVESTREAM 1 KÈM 1' : '1-ON-1 MC, VOICE AND LIVESTREAM COACHING'}</span>
             </div>
 
             {/* Main Headline */}
