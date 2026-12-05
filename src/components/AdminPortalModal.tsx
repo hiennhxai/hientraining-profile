@@ -747,7 +747,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                         const val = e.target.value;
                         const nextGen = { ...data.general, fontHeading: val };
                         setData({ ...data, general: nextGen });
-                        applyTypography(val, data.general.fontBody || 'Lora', data.general.fontMono || 'Fira Code', data.general.fontSizeScale || 100);
+                        applyTypography(val, data.general.fontBody || 'Lora', data.general.fontMono || 'JetBrains Mono', data.general.fontSizeScale || 100);
                       }}
                       className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 font-bold bg-white cursor-pointer"
                     >
@@ -769,7 +769,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                         const val = e.target.value;
                         const nextGen = { ...data.general, fontBody: val };
                         setData({ ...data, general: nextGen });
-                        applyTypography(data.general.fontHeading || 'Montserrat', val, data.general.fontMono || 'Fira Code', data.general.fontSizeScale || 100);
+                        applyTypography(data.general.fontHeading || 'Montserrat', val, data.general.fontMono || 'JetBrains Mono', data.general.fontSizeScale || 100);
                       }}
                       className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 font-bold bg-white cursor-pointer"
                     >
@@ -786,7 +786,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">Font Code / Nhãn (Mono)</label>
                     <select
-                      value={data.general.fontMono || 'Fira Code'}
+                      value={data.general.fontMono && data.general.fontMono !== 'Fira Code' ? data.general.fontMono : 'JetBrains Mono'}
                       onChange={(e) => {
                         const val = e.target.value;
                         const nextGen = { ...data.general, fontMono: val };
@@ -816,7 +816,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                         const val = parseInt(e.target.value);
                         const nextGen = { ...data.general, fontSizeScale: val };
                         setData({ ...data, general: nextGen });
-                        applyTypography(data.general.fontHeading || 'Space Grotesk', data.general.fontBody || 'Be Vietnam Pro', data.general.fontMono || 'IBM Plex Mono', val);
+                        applyTypography(data.general.fontHeading || 'Montserrat', data.general.fontBody || 'Lora', data.general.fontMono || 'JetBrains Mono', val);
                       }}
                       className="w-full accent-orange-600 cursor-pointer"
                     />
@@ -1215,7 +1215,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">Font Mã / Thống Kê (Monospace)</label>
                     <select
-                      value={data.general.fontMono || 'Fira Code'}
+                      value={data.general.fontMono && data.general.fontMono !== 'Fira Code' ? data.general.fontMono : 'JetBrains Mono'}
                       onChange={(e) => setData({ ...data, general: { ...data.general, fontMono: e.target.value } })}
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white text-slate-800"
                     >

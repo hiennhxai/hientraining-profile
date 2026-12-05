@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { Montserrat, Lora, Fira_Code } from 'next/font/google';
+import { Montserrat, Lora, JetBrains_Mono } from 'next/font/google';
 import '../index.css';
 import { ClientLayout } from './ClientLayout';
 import { JsonLd } from '../components/JsonLd';
 import { MarketingTags } from '../components/MarketingTags';
 import { getSiteContent, siteOrigin } from '../lib/siteContent';
 import { extractSameAsUrls, organizationId, pageMetadata, personId, publicPages, seoImage, seoText, siteName } from '../lib/seo';
+import { normalizeVietnameseFont } from '../utils/typographyEngine';
 
 export const revalidate = 3600;
 
@@ -25,8 +26,8 @@ const lora = Lora({
   variable: '--font-next-body',
 });
 
-const firaCode = Fira_Code({
-  subsets: ['latin', 'latin-ext'],
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'vietnamese'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-next-mono',
@@ -59,25 +60,25 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children, modal }: { children: React.ReactNode; modal: React.ReactNode }) {
   const { general, socialLinks } = await getSiteContent();
-  const fontHeading = general.fontHeading || 'Montserrat';
-  const fontBody = general.fontBody || 'Lora';
-  const fontMono = general.fontMono || 'Fira Code';
+  const fontHeading = normalizeVietnameseFont(general.fontHeading, 'Montserrat');
+  const fontBody = normalizeVietnameseFont(general.fontBody, 'Lora');
+  const fontMono = normalizeVietnameseFont(general.fontMono, 'JetBrains Mono');
   const fontSizeScale = general.fontSizeScale || 100;
 
   const isBuiltinHeading = fontHeading.toLowerCase() === 'montserrat';
   const isBuiltinBody = fontBody.toLowerCase() === 'lora';
-  const isBuiltinMono = fontMono.toLowerCase() === 'fira code';
+  const isBuiltinMono = fontMono.toLowerCase() === 'jetbrains mono';
 
-  const headingStack = isBuiltinHeading ? `var(--font-next-heading), 'Montserrat', sans-serif` : `'${fontHeading}', sans-serif`;
-  const bodyStack = isBuiltinBody ? `var(--font-next-body), 'Lora', Georgia, serif` : `'${fontBody}', Georgia, serif`;
-  const monoStack = isBuiltinMono ? `var(--font-next-mono), 'Fira Code', monospace` : `'${fontMono}', monospace`;
+  const headingStack = isBuiltinHeading ? `var(--font-next-heading), 'Montserrat', sans-serif` : `'${fontHeading}', var(--font-next-heading), sans-serif`;
+  const bodyStack = isBuiltinBody ? `var(--font-next-body), 'Lora', Georgia, serif` : `'${fontBody}', var(--font-next-body), sans-serif`;
+  const monoStack = isBuiltinMono ? `var(--font-next-mono), 'JetBrains Mono', monospace` : `'${fontMono}', var(--font-next-mono), monospace`;
 
   const customFamilies: string[] = [];
   if (!isBuiltinHeading) customFamilies.push(`family=${encodeURIComponent(fontHeading)}:wght@400;500;600;700;800`);
   if (!isBuiltinBody) customFamilies.push(`family=${encodeURIComponent(fontBody)}:wght@400;500;600;700`);
-  if (!isBuiltinMono) customFamilies.push(`family=${encodeURIComponent(fontMono)}:wght@400;600;700`);
+  if (!isBuiltinMono) customFamilies.push(`family=${encodeURIComponent(fontMono)}:wght@400;500;600;700`);
   const customFontUrl = customFamilies.length > 0
-    ? `https://fonts.googleapis.com/css2?${customFamilies.join('&')}&display=swap`
+    ? `https://fonts.googleapis.com/css2?${customFamilies.join('&')}&display=swap&subset=vietnamese`
     : null;
 
   const sameAs = extractSameAsUrls(socialLinks, [general.messengerLink, general.zaloLink]);
@@ -88,7 +89,7 @@ export default async function RootLayout({ children, modal }: { children: React.
     <html
       lang="vi"
       id="html-root"
-      className={`${montserrat.variable} ${lora.variable} ${firaCode.variable}`}
+      className={`${montserrat.variable} ${lora.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

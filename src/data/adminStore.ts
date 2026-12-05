@@ -790,7 +790,7 @@ export const defaultAdminData: FullAdminData = {
     heroPortraitFlipX: true,
     fontHeading: "Montserrat",
     fontBody: "Lora",
-    fontMono: "Fira Code",
+    fontMono: "JetBrains Mono",
     fontSizeScale: 100,
     marqueeDuration: 55,
     ogImage: "",

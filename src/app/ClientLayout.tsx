@@ -60,7 +60,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       applyTypography(
         data.general.fontHeading || 'Montserrat',
         data.general.fontBody || 'Lora',
-        data.general.fontMono || 'Fira Code',
+        data.general.fontMono || 'JetBrains Mono',
         data.general.fontSizeScale || 100
       );
       setIsDataLoaded(true);
@@ -76,7 +76,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       applyTypography(
         data.general.fontHeading || 'Montserrat',
         data.general.fontBody || 'Lora',
-        data.general.fontMono || 'Fira Code',
+        data.general.fontMono || 'JetBrains Mono',
         data.general.fontSizeScale || 100
       );
     };
