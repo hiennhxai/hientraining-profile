@@ -39,7 +39,7 @@ export const tiktokChannels: SocialMediaChannel[] = [
   },
   {
     id: 'hien-nguyen',
-    title: 'KÊNH OFFICIAL - MC XUÂN HIỂN',
+    title: 'KÊNH OFFICIAL - MC XUÂN HIẾN',
     handle: '@hiennguyen.mc',
     followers: '500K+ Followers',
         channelUrl: 'https://www.tiktok.com/@hiennguyen.mc',
@@ -110,7 +110,7 @@ export const projectCategoriesData: ProjectCategory[] = [
                       },
       {
         id: 'mc-xuan-hien-tk',
-        title: 'TikTok @hiennguyen.mc — MC Xuân Hiển',
+        title: 'TikTok @hiennguyen.mc — MC Xuân Hiến',
         role: '@hiennguyen.mc',
         description: 'Kênh chia sẻ kiến thức setup livestream, quản trị sự tự tin & kỹ năng giao tiếp.',
         url: 'https://www.tiktok.com/@hiennguyen.mc',

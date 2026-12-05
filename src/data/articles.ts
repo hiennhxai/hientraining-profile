@@ -5,7 +5,7 @@ export const articles: Record<string, Article> = {
     "slug": "nguoi-livestream-la-ai",
     "cat": "livestream",
     "date": "2026.07.28",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Livestream",
@@ -101,7 +101,7 @@ export const articles: Record<string, Article> = {
     "slug": "setup-anh-sang-livestream-30-phut",
     "cat": "lighting",
     "date": "2026.07.27",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Anhsang",
@@ -216,7 +216,7 @@ export const articles: Record<string, Article> = {
     "slug": "micro-livestream-3-trieu-xin-nhat",
     "cat": "audio",
     "date": "2026.07.26",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Micro",
@@ -336,7 +336,7 @@ export const articles: Record<string, Article> = {
     "slug": "bi-quyet-quan-tri-su-tu-tin",
     "cat": "mc",
     "date": "2026.07.25",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#TuTin",
@@ -448,7 +448,7 @@ export const articles: Record<string, Article> = {
     "slug": "goc-may-multi-cam-obs-pro",
     "cat": "setup",
     "date": "2026.07.24",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#OBS",
@@ -564,7 +564,7 @@ export const articles: Record<string, Article> = {
     "slug": "ky-nang-xay-dung-kich-ban-chot-don-tiktok",
     "cat": "livestream",
     "date": "2026.07.23",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#KichBan",
@@ -610,11 +610,11 @@ export const articles: Record<string, Article> = {
   {
     "t": "h",
     "sn": "02",
-    "c": "Nghệ thuật Gim/Ghim Sản Phẩm (Pinning)"
+    "c": "Nghệ thuật ghim sản phẩm (Pinning)"
   },
   {
     "t": "p",
-    "c": "Khi bạn nói đến bước Action, trợ lý (hoặc chính bạn) phải ngay lập tức Gim sản phẩm đó lên góc trái màn hình. Bạn phải lấy ngón tay <strong>chỉ thẳng vào vị trí giỏ hàng trên màn hình</strong>. Bạn phải hướng dẫn thao tác chi tiết: 'Bấm vào chữ MUA màu đỏ, chọn phân loại MÀU TRẮNG, và đừng quên bấm vào mục TIKTOK VOUCHER để lấy mã freeship nhé mọi người ơi!'."
+    "c": "Khi bạn nói đến bước Action, trợ lý (hoặc chính bạn) phải ngay lập tức ghim sản phẩm đó lên góc trái màn hình. Bạn phải lấy ngón tay <strong>chỉ thẳng vào vị trí giỏ hàng trên màn hình</strong>. Bạn phải hướng dẫn thao tác chi tiết: 'Bấm vào chữ MUA màu đỏ, chọn phân loại MÀU TRẮNG, và đừng quên bấm vào mục TIKTOK VOUCHER để lấy mã freeship nhé mọi người ơi!'."
   },
   {
     "t": "p",
@@ -683,7 +683,7 @@ export const articles: Record<string, Article> = {
     "slug": "giai-ma-thuat-toan-tiktok-shop-2026",
     "cat": "livestream",
     "date": "2026.07.22",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#ThuatToan",
@@ -801,7 +801,7 @@ export const articles: Record<string, Article> = {
     "slug": "cach-chon-den-key-light-hoan-hao",
     "cat": "lighting",
     "date": "2026.07.21",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#KeyLight",
@@ -912,7 +912,7 @@ export const articles: Record<string, Article> = {
     "slug": "loi-am-thanh-thuong-gap-khi-live",
     "cat": "audio",
     "date": "2026.07.20",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#LoiAmThanh",
@@ -1030,7 +1030,7 @@ export const articles: Record<string, Article> = {
     "slug": "xay-dung-thuong-hieu-ca-nhan-tu-con-so-0",
     "cat": "skills",
     "date": "2026.07.19",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#PersonalBrand",
@@ -1149,7 +1149,7 @@ export const articles: Record<string, Article> = {
     "slug": "bi-quyet-giu-chan-nguoi-xem-5-phut-dau",
     "cat": "livestream",
     "date": "2026.07.18",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#GiuChan",
@@ -1273,7 +1273,7 @@ export const articles: Record<string, Article> = {
     "slug": "huong-dan-dung-obs-studio-cho-nguoi-moi",
     "cat": "setup",
     "date": "2026.07.17",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#OBSStudio",
@@ -1397,7 +1397,7 @@ export const articles: Record<string, Article> = {
     "slug": "cach-trang-tri-background-livestream-hut-mat",
     "cat": "setup",
     "date": "2026.07.16",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Decor",
@@ -1504,7 +1504,7 @@ export const articles: Record<string, Article> = {
     "slug": "ky-nang-xu-ly-tinh-huong-khi-dang-live",
     "cat": "mc",
     "date": "2026.07.15",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#UngBien",
@@ -1618,7 +1618,7 @@ export const articles: Record<string, Article> = {
     "slug": "review-cac-loai-soundcard-livestream-tot-nhat",
     "cat": "audio",
     "date": "2026.07.14",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Review",
@@ -1740,7 +1740,7 @@ export const articles: Record<string, Article> = {
     "slug": "nghe-thuat-ke-chuyen-storytelling-trong-ban-hang",
     "cat": "skills",
     "date": "2026.07.13",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Storytelling",
@@ -1847,7 +1847,7 @@ export const articles: Record<string, Article> = {
     "slug": "cach-toi-uu-bang-thong-mang-khi-livestream",
     "cat": "setup",
     "date": "2026.07.12",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Network",
@@ -1957,7 +1957,7 @@ export const articles: Record<string, Article> = {
     "slug": "bi-quyet-chay-quang-cao-livestream-hieu-qua",
     "cat": "livestream",
     "date": "2026.07.11",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#TikTokAds",
@@ -2068,7 +2068,7 @@ export const articles: Record<string, Article> = {
     "slug": "nhung-dieu-cam-ky-khi-livestream-tren-tiktok",
     "cat": "livestream",
     "date": "2026.07.10",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#CamKy",
@@ -2188,7 +2188,7 @@ export const articles: Record<string, Article> = {
     "slug": "tu-duy-kinh-doanh-thuc-chien-tren-nen-tang-so",
     "cat": "kienthuc",
     "date": "2026.07.09",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#TuDuy",
@@ -2310,7 +2310,7 @@ export const articles: Record<string, Article> = {
     "slug": "chon-mua-camera-livestream-tu-a-toi-z",
     "cat": "setup",
     "date": "2026.07.08",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Camera",
@@ -2425,7 +2425,7 @@ export const articles: Record<string, Article> = {
     "slug": "tai-sao-can-setup-studio-bai-ban",
     "cat": "setup",
     "date": "2026.07.07",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#StudioSetup",
@@ -2540,7 +2540,7 @@ export const articles: Record<string, Article> = {
     "slug": "kich-ban-khai-truong-phien-live-dau-tien",
     "cat": "livestream",
     "date": "2026.07.06",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#KhaiTruong",
@@ -2647,7 +2647,7 @@ export const articles: Record<string, Article> = {
     "slug": "cac-nguyen-tac-phoi-mau-anh-sang",
     "cat": "lighting",
     "date": "2026.07.05",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#PhoiMauRGB",
@@ -2762,7 +2762,7 @@ export const articles: Record<string, Article> = {
     "slug": "giong-noi-quyen-luc-trong-livestream",
     "cat": "mc",
     "date": "2026.07.04",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#GiongNoi",
@@ -2880,7 +2880,7 @@ export const articles: Record<string, Article> = {
     "slug": "tam-quan-trong-cua-viec-hoc-livestream",
     "cat": "livestream",
     "date": "2026.08.18",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#Livestream",
@@ -2985,7 +2985,7 @@ export const articles: Record<string, Article> = {
     "slug": "tam-quan-trong-cua-viec-hoc-giong-noi",
     "cat": "mc",
     "date": "2026.08.18",
-    "author": "Xuân Hiển",
+    "author": "Xuân Hiến",
     "initials": "XH",
     "tags": [
       "#GiongNoi",
