@@ -11,9 +11,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: '5 đến 6 buổi (Tùy thực lực học viên)',
     badge: 'Kỹ thuật Studio & OBS/Vmix',
-    bgImage: '/images/covers/thumb_course_1.png',
-    bannerImage: '/images/covers/course_banner_1.png',
-    thumbnailUrl: '/images/covers/thumb_course_1.png',
+    bgImage: '/images/covers/thumb_course_1.webp',
+    bannerImage: '/images/covers/course_banner_1.webp',
+    thumbnailUrl: '/images/covers/thumb_course_1.webp',
                             lessons: [
       {
         lessonTitle: 'BÀI 1: Thiết bị & Kết nối cơ bản',
@@ -70,9 +70,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: '5 buổi thực chiến',
     badge: 'Kịch bản & Bán hàng',
-    bgImage: '/images/covers/thumb_course_2.png',
-    bannerImage: '/images/covers/course_banner_2.png',
-    thumbnailUrl: '/images/covers/thumb_course_2.png',
+    bgImage: '/images/covers/thumb_course_2.webp',
+    bannerImage: '/images/covers/course_banner_2.webp',
+    thumbnailUrl: '/images/covers/thumb_course_2.webp',
                             lessons: [
       {
         lessonTitle: 'BÀI 1: Tổng Quan & Tâm Lý Bán Hàng Online',
@@ -122,9 +122,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: '11 - 12 buổi',
     badge: 'Luyện Giọng & Voice Talent',
-    bgImage: '/images/covers/thumb_course_3.png',
-    bannerImage: '/images/covers/course_banner_3.png',
-    thumbnailUrl: '/images/covers/thumb_course_3.png',
+    bgImage: '/images/covers/thumb_course_3.webp',
+    bannerImage: '/images/covers/course_banner_3.webp',
+    thumbnailUrl: '/images/covers/thumb_course_3.webp',
                 lessons: [
       {
         lessonTitle: 'Bài 1: Khám Giọng & Định Hướng Phát Triển (1 buổi)',
@@ -167,9 +167,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: '15 - 18 buổi',
     badge: 'Nghề MC & Kỹ Năng Sân Khấu',
-    bgImage: '/images/covers/thumb_course_4.png',
-    bannerImage: '/images/covers/course_banner_4.png',
-    thumbnailUrl: '/images/covers/thumb_course_4.png',
+    bgImage: '/images/covers/thumb_course_4.webp',
+    bannerImage: '/images/covers/course_banner_4.webp',
+    thumbnailUrl: '/images/covers/thumb_course_4.webp',
                 lessons: [
       {
         lessonTitle: 'Bài 1: Tư Vấn & Định Hướng - Mind Map Cá Nhân (1 buổi)',
@@ -276,9 +276,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: '6 - 8 buổi (Cố vấn & Đào tạo thực chiến 1-1)',
     badge: 'Branding & Kinh Doanh Thực Chiến (O2O)',
-    bgImage: '/images/covers/thumb_course_6.png',
-    bannerImage: '/images/covers/course_banner_6.png',
-    thumbnailUrl: '/images/covers/thumb_course_6.png',
+    bgImage: '/images/covers/thumb_course_6.webp',
+    bannerImage: '/images/covers/course_banner_6.webp',
+    thumbnailUrl: '/images/covers/thumb_course_6.webp',
     lessons: [
       {
         lessonTitle: 'BÀI 1: Định Vị Mô Hình & Lập Kế Hoạch Kinh Doanh Thực Chiến',
@@ -355,9 +355,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: '7 - 8 buổi thực chiến (Huấn luyện theo dự án thực tế)',
     badge: 'Quy Trình Sản Xuất & Media Team Roles',
-    bgImage: '/images/covers/thumb_course_7.png',
-    bannerImage: '/images/covers/course_banner_7.png',
-    thumbnailUrl: '/images/covers/thumb_course_7.png',
+    bgImage: '/images/covers/thumb_course_7.webp',
+    bannerImage: '/images/covers/course_banner_7.webp',
+    thumbnailUrl: '/images/covers/thumb_course_7.webp',
     lessons: [
       {
         lessonTitle: 'BÀI 1: Tổng Quan Quy Trình Sản Xuất & Bản Đồ Vị Trí Nhân Sự',
@@ -442,9 +442,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: '6 - 8 buổi (Cố vấn & Đào tạo thực chiến 1-1)',
     badge: 'Kỹ Thuật Không Gian & Studio Builder',
-    bgImage: '/images/covers/thumb_course_8.png',
-    bannerImage: '/images/covers/course_banner_8.png',
-    thumbnailUrl: '/images/covers/thumb_course_8.png',
+    bgImage: '/images/covers/thumb_course_8.webp',
+    bannerImage: '/images/covers/course_banner_8.webp',
+    thumbnailUrl: '/images/covers/thumb_course_8.webp',
     lessons: [
       {
         lessonTitle: 'BÀI 1: Khảo Sát Nhu Cầu & Quy Hoạch Không Gian Phòng Tại Nhà',

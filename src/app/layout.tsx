@@ -81,7 +81,7 @@ export default async function RootLayout({ children, modal }: { children: React.
     ? `https://fonts.googleapis.com/css2?${customFamilies.join('&')}&display=swap&subset=vietnamese`
     : null;
 
-  const sameAs = extractSameAsUrls(socialLinks, [general.messengerLink, general.zaloLink]);
+  const sameAs = extractSameAsUrls(socialLinks);
   const hotline = (general.phoneHotline || '0813 13 13 85').trim();
   const email = (general.emailContact || 'admin@xuanhien.info').trim();
 
@@ -151,10 +151,25 @@ export default async function RootLayout({ children, modal }: { children: React.
             founder: { '@id': personId },
             address: {
               '@type': 'PostalAddress',
+              streetAddress: 'BILY STUDIO, Nhà Bè / Quận 7',
               addressLocality: 'Thành phố Hồ Chí Minh',
               addressRegion: 'TP.HCM',
               addressCountry: 'VN',
             },
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: 10.678356,
+              longitude: 106.749494,
+            },
+            hasMap: 'https://www.google.com/maps/search/?api=1&query=10.678356,106.749494',
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                opens: '08:30',
+                closes: '21:00',
+              },
+            ],
             areaServed: [
               { '@type': 'City', name: 'Thành phố Hồ Chí Minh' },
               { '@type': 'Country', name: 'Việt Nam' },

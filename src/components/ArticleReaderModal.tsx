@@ -8,6 +8,7 @@ import { articleDate, relatedArticles, topicForCategory } from '../data/blogTopi
 import { getArticleGeoData } from '../data/articleGeoEnrichments';
 import { sanitizeBasic, sanitizeHtml } from '../lib/sanitize';
 import { seoText } from '../lib/seo';
+import { SocialShareBar } from './SocialShareBar';
 
 interface ArticleReaderModalProps {
   slug: string | null;
@@ -38,8 +39,6 @@ export function ArticleReaderModal({ slug, lang, onClose, overrideArticle, stand
     || Object.values(adminData.articles).find(item => item.slug === slug) : null);
   const isVi = lang === 'vi';
   const d = article ? (article[lang] || article.vi || article.en) : null;
-  const [copiedSlug, setCopiedSlug] = useState<string>();
-  const [manualShareSlug, setManualShareSlug] = useState<string>();
 
   useEffect(() => {
     if (standalone || !d) return;
@@ -113,17 +112,6 @@ export function ArticleReaderModal({ slug, lang, onClose, overrideArticle, stand
   if (faqs.length > 0) {
     tocItems.push({ id: 'cau-hoi-thuong-gap', label: isVi ? 'Câu hỏi thường gặp' : 'Frequently Asked Questions' });
   }
-
-  const copyArticleLink = async () => {
-    if (!articleSlug) return;
-    try {
-      await navigator.clipboard.writeText(permalink);
-      setManualShareSlug(undefined);
-      setCopiedSlug(articleSlug);
-    } catch {
-      setManualShareSlug(articleSlug);
-    }
-  };
 
   return (
     <>
@@ -475,11 +463,7 @@ export function ArticleReaderModal({ slug, lang, onClose, overrideArticle, stand
               </section>
             )}
             {permalink && (
-              <div>
-                <button type="button" onClick={copyArticleLink} className="text-sm font-bold text-orange-800 underline underline-offset-4">{isVi ? 'Sao chép liên kết bài viết' : 'Copy article link'}</button>
-                {copiedSlug === articleSlug && <span role="status" className="ml-2 text-sm text-slate-700">{isVi ? 'Đã sao chép' : 'Copied'}</span>}
-                {manualShareSlug === articleSlug && <input readOnly value={permalink} aria-label={isVi ? 'Địa chỉ bài viết' : 'Article URL'} onFocus={event => event.currentTarget.select()} className="mt-2 block w-full rounded-lg border border-slate-300 p-2 text-sm" />}
-              </div>
+              <SocialShareBar url={permalink} title={seoText(d.title)} isVi={isVi} />
             )}
 
             <div className="reader-cta mt-12 p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col sm:flex-row items-center justify-between gap-4">

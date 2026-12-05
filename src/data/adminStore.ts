@@ -80,7 +80,7 @@ export const defaultServices: ServiceItem[] = [
     title: 'Tư Vấn & Setup Studio Livestream',
     description: 'Tư vấn cấu hình máy tính, góc máy camera 4K, sơ đồ 3 đèn studio và hệ thống âm thanh chống nhiễu.',
     tags: 'Góc Máy 4K · Setup Ánh Sáng 3 Điểm · Soundcard Soundcraft · Cấu Hình PC',
-    thumbnailUrl: '/images/covers/thumb_service_1.png',
+    thumbnailUrl: '/images/covers/thumb_service_1.webp',
   },
   {
     id: 'sv-2',
@@ -88,7 +88,7 @@ export const defaultServices: ServiceItem[] = [
     title: 'Vận Hành & Điều Phối Live Multi-Cam',
     description: 'Chuyển cảnh mượt mà với OBS/VMix, tích hợp khung graphics thương hiệu, overlay sản phẩm và khiển âm thanh.',
     tags: 'OBS Studio / VMix · Multi-Cam Switcher · Graphics Overlay · Đạo Diễn Kỹ Thuật',
-    thumbnailUrl: '/images/covers/thumb_service_2.png'
+    thumbnailUrl: '/images/covers/thumb_service_2.webp'
   },
   {
     id: 'sv-3',
@@ -96,7 +96,7 @@ export const defaultServices: ServiceItem[] = [
     title: 'Sản Xuất Livestream Bán Hàng Brand',
     description: 'Tối ưu phiên live bán hàng TikTok Shop, Shopee Live với kịch bản mạch lạc, thu hút và điều phối phòng live chỉn chu.',
     tags: 'TikTok Shop Live · Shopee Live · Kịch Bản Thu Hút · Vận Hành Phòng Live',
-    thumbnailUrl: '/images/covers/thumb_service_3.png'
+    thumbnailUrl: '/images/covers/thumb_service_3.webp'
   },
   {
     id: 'sv-4',
@@ -104,7 +104,7 @@ export const defaultServices: ServiceItem[] = [
     title: 'Đào Tạo Voice Talent & Lồng Tiếng Quảng Cáo',
     description: 'Huấn luyện kỹ thuật đọc TVC, viral video, kiểm soát tốc độ, khẩu hình và làm chủ chất giọng tròn vang.',
     tags: 'Kỹ Thuật Đọc TVC · Kiểm Soát Tốc Độ · Khẩu Hình Chuẩn · Làm Chủ Chất Giọng',
-    thumbnailUrl: '/images/covers/thumb_service_4.png'
+    thumbnailUrl: '/images/covers/thumb_service_4.webp'
   },
   {
     id: 'sv-5',
@@ -112,7 +112,7 @@ export const defaultServices: ServiceItem[] = [
     title: 'Đào Tạo Kỹ Năng MC & Thuyết Trình Sân Khấu',
     description: 'Xây dựng sự tự tin, thần thái trước camera, ngôn ngữ cơ thể và kỹ năng làm chủ các sự kiện trực tiếp một cách linh hoạt.',
     tags: 'Thuyết Trình Sân Khấu · Thần Thái Camera · Thấu Hiểu Tâm Lý · Kịch Bản',
-    thumbnailUrl: '/images/covers/thumb_course_4.png'
+    thumbnailUrl: '/images/covers/thumb_course_4.webp'
   }
 ];
 
@@ -743,11 +743,11 @@ export const defaultAdminData: FullAdminData = {
     messengerLink: "https://m.me/hiennguyen.mc",
     zaloLink: 'https://zalo.me/0813131385',
     aboutTrainingImages: [
-      "/images/covers/thumb_service_1.png",
-      "/images/covers/thumb_service_2.png",
-      "/images/covers/thumb_service_3.png",
-      "/images/covers/thumb_service_4.png",
-      "/images/covers/thumb_course_4.png"
+      "/images/covers/thumb_service_1.webp",
+      "/images/covers/thumb_service_2.webp",
+      "/images/covers/thumb_service_3.webp",
+      "/images/covers/thumb_service_4.webp",
+      "/images/covers/thumb_course_4.webp"
     ],
     aboutTrainingVideos: [],
     studioLocation: "TP. Hồ Chí Minh (Đào tạo Offline 1-1 & Online)",

@@ -8,40 +8,40 @@ export const personId = `${siteOrigin}/#xuan-hien`;
 
 export const publicPages = {
   '/': {
-    title: 'Đào Tạo MC, Luyện Giọng & Livestream 1 Kèm 1 — MC Xuân Hiến',
-    description: 'Đồng hành 1 kèm 1 thực hành MC dẫn chương trình, luyện giọng nói, quản trị sự tự tin và livestream bán hàng cùng MC Xuân Hiến. Tư vấn setup studio tại TP.HCM & Online.',
+    title: 'Đào Tạo MC, Luyện Giọng & Livestream 1-1 — MC Xuân Hiến',
+    description: 'Học MC, luyện giọng nói và livestream bán hàng 1 kèm 1 cùng MC Xuân Hiến. Tư vấn setup studio livestream chuẩn tại TP.HCM & Online.',
   },
   '/about': {
-    title: 'Giới Thiệu MC Nguyễn Hồng Xuân Hiến — Hành Trình & Triết Lý Đào Tạo',
-    description: 'Tìm hiểu hành trình hơn 10 năm dẫn chương trình truyền hình (Á quân TV Face 2017), đào tạo kỹ năng 1 kèm 1 và 8+ năm tư vấn setup studio livestream của MC Xuân Hiến.',
+    title: 'Giới Thiệu MC Nguyễn Hồng Xuân Hiến',
+    description: 'Hành trình 10+ năm MC truyền hình (Á quân TV Face 2017), đào tạo kỹ năng 1 kèm 1 và 8+ năm tư vấn setup studio livestream của MC Xuân Hiến.',
   },
   '/courses': {
-    title: 'Khóa Học MC, Luyện Giọng & Livestream 1 Kèm 1 tại TP.HCM & Online',
-    description: 'Lộ trình học kèm 1-1 cá nhân hóa: Luyện giọng nói truyền cảm, kỹ năng MC sự kiện, bán hàng livestream đa nền tảng và kỹ thuật setup studio thực tế cùng MC Xuân Hiến.',
+    title: 'Khóa Học MC, Luyện Giọng & Livestream 1 Kèm 1',
+    description: 'Lộ trình kèm 1-1: luyện giọng nói hay, kỹ năng MC, bán hàng livestream đa nền tảng và kỹ thuật setup studio tại TP.HCM & Online.',
   },
   '/resources': {
-    title: 'Kho Tài Liệu Luyện Giọng, Mẫu Kịch Bản & Checklist Livestream Miễn Phí',
-    description: 'Tải miễn phí biểu mẫu kịch bản livestream bán hàng, bài tập luyện hơi thở giọng nói và checklist thiết bị phòng studio thực hành do Hiến Training biên soạn.',
+    title: 'Kho Tài Liệu & Mẫu Kịch Bản Livestream Miễn Phí',
+    description: 'Tải miễn phí mẫu kịch bản livestream bán hàng, bài tập luyện hơi thở giọng nói và checklist thiết bị phòng studio từ Hiến Training.',
   },
   '/services': {
-    title: 'Dịch Vụ Tư Vấn Setup Phòng Studio & Sản Xuất Livestream tại TP.HCM',
-    description: 'Khảo sát, thiết kế ánh sáng, âm thanh, camera, cấu hình OBS Multi-cam cho phòng studio tại nhà hoặc doanh nghiệp ở TP.HCM và vận hành phiên livestream chỉn chu.',
+    title: 'Dịch Vụ Setup Studio & Sản Xuất Livestream TP.HCM',
+    description: 'Khảo sát, thiết kế ánh sáng, âm thanh, camera, cấu hình OBS Multi-cam cho phòng studio tại TP.HCM và vận hành phiên live chỉn chu.',
   },
   '/projects': {
-    title: 'Dự Án Dẫn Chương Trình, Đào Tạo & Setup Studio Thực Tế',
-    description: 'Tổng hợp các dự án truyền hình, sự kiện doanh nghiệp, khóa huấn luyện kỹ năng và không gian phòng studio livestream do MC Xuân Hiến trực tiếp thực hiện.',
+    title: 'Dự Án Dẫn Chương Trình & Setup Studio Thực Tế',
+    description: 'Tổng hợp dự án truyền hình, sự kiện doanh nghiệp, đào tạo kỹ năng và không gian studio livestream do MC Xuân Hiến thực hiện.',
   },
   '/blog': {
-    title: 'Cẩm Nang Luyện Giọng, Kỹ Năng MC & Kỹ Thuật Setup Livestream',
-    description: 'Chia sẻ kinh nghiệm thực tế về luyện giọng nói, giữ sự tự tin trước ống kính, xây dựng kịch bản TikTok Shop, chỉnh đèn ánh sáng, micro và OBS Studio.',
+    title: 'Cẩm Nang Luyện Giọng, MC & Setup Livestream',
+    description: 'Kinh nghiệm thực tế về luyện giọng nói, tự tin trước ống kính, viết kịch bản TikTok Shop, chỉnh đèn studio, micro và OBS Studio.',
   },
   '/contact': {
-    title: 'Đăng Ký Tư Vấn Lộ Trình Học 1 Kèm 1 & Khảo Sát Studio',
-    description: 'Kết nối trực tiếp cùng MC Xuân Hiến để được tư vấn lộ trình học MC, luyện giọng 1 kèm 1 hoặc khảo sát giải pháp lắp đặt phòng studio livestream tại TP.HCM và Online.',
+    title: 'Đăng Ký Tư Vấn Lộ Trình Học 1-1 & Setup Studio',
+    description: 'Liên hệ trực tiếp MC Xuân Hiến qua Zalo/Hotline 0813.13.13.85 để được tư vấn lộ trình học 1 kèm 1 hoặc khảo sát phòng studio.',
   },
   '/quyen-rieng-tu': {
-    title: 'Chính Sách Quyền Riêng Tư & Bảo Mật Thông Tin',
-    description: 'Cam kết bảo mật thông tin cá nhân khi đăng ký tư vấn khóa học, đặt lịch khảo sát studio và tải tài liệu học tập tại Hiến Training.',
+    title: 'Chính Sách Quyền Riêng Tư & Bảo Mật',
+    description: 'Cam kết bảo mật thông tin cá nhân khi đăng ký tư vấn khóa học, đặt lịch khảo sát studio và tải tài liệu tại Hiến Training.',
   },
 } as const;
 
@@ -90,6 +90,12 @@ export function seoImage(value?: string) {
   return new URL('/og-image.jpg', siteOrigin).href;
 }
 
+const PROFILE_NETWORK_HOSTS = [
+  'facebook.com', 'fb.com', 'tiktok.com', 'youtube.com', 'youtu.be', 'instagram.com',
+  'linkedin.com', 'x.com', 'twitter.com', 'threads.net', 'threads.com', 'pinterest.com',
+  'medium.com', 'github.com',
+];
+
 export function extractSameAsUrls(socialLinks?: SocialLinkItem[], extras?: (string | undefined)[]) {
   const candidates = [
     ...(socialLinks || []).map(item => item?.url),
@@ -103,10 +109,12 @@ export function extractSameAsUrls(socialLinks?: SocialLinkItem[], extras?: (stri
     try {
       const parsed = new URL(trimmed);
       const isHttp = parsed.protocol === 'https:' || parsed.protocol === 'http:';
-      const isOwnDomain = parsed.hostname === 'www.hientraining.com' || parsed.hostname === 'hientraining.com';
+      const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+      // Chi nhan trang ho so mang xa hoi that; bo Zalo/WhatsApp/Messenger/Telegram/Discord (kenh nhan tin, khong phai ho so cong khai)
+      const isProfileNetwork = PROFILE_NETWORK_HOSTS.some(h => host === h || host.endsWith('.' + h));
       const hasProfilePath = parsed.pathname.replace(/\//g, '').length > 0;
-      if (isHttp && !isOwnDomain && hasProfilePath) {
-        valid.add(parsed.href);
+      if (isHttp && isProfileNetwork && hasProfilePath) {
+        valid.add(`${parsed.origin}${parsed.pathname.replace(/\/$/, '')}`);
       }
     } catch {
       // Ignore invalid URLs
