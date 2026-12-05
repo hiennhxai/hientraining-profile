@@ -27,7 +27,7 @@ export function MarketingTags() {
     };
     const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
     events.forEach(evt => window.addEventListener(evt, activate, { once: true, passive: true }));
-    const timer = window.setTimeout(activate, 4500);
+    const timer = window.setTimeout(activate, 9000);
     return () => {
       events.forEach(evt => window.removeEventListener(evt, activate));
       window.clearTimeout(timer);

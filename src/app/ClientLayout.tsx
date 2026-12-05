@@ -53,23 +53,31 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       }
     });
     
-    // Fetch fresh data from Supabase on initial load (fixes F5 stale data issue)
-    import("../data/adminStore").then(({ loadAdminDataAsync, getAdminData }) => {
-      // 1. Release UI immediately with local/default data
-      const data = getAdminData();
+    // Release UI immediately without forcing an initial reflow when SSR defaults already match
+    const data = getAdminData();
+    const isDefaultFonts =
+      (data.general.fontHeading || 'Montserrat') === 'Montserrat' &&
+      (data.general.fontBody || 'Lora') === 'Lora' &&
+      (data.general.fontMono || 'JetBrains Mono') === 'JetBrains Mono' &&
+      (data.general.fontSizeScale || 100) === 100;
+    if (!isDefaultFonts) {
       applyTypography(
         data.general.fontHeading || 'Montserrat',
         data.general.fontBody || 'Lora',
         data.general.fontMono || 'JetBrains Mono',
         data.general.fontSizeScale || 100
       );
-      setIsDataLoaded(true);
+    }
+    setIsDataLoaded(true);
 
-      // 2. Fetch fresh data in the background silently
-      loadAdminDataAsync().catch(err => {
-        console.error("Failed to load admin data silently:", err);
+    // Fetch fresh Supabase updates during idle / after initial paint to protect Mobile LCP
+    const idleTimer = window.setTimeout(() => {
+      import("../data/adminStore").then(({ loadAdminDataAsync }) => {
+        loadAdminDataAsync().catch(err => {
+          console.error("Failed to load admin data silently:", err);
+        });
       });
-    });
+    }, 2500);
 
     const handleUpdate = () => {
       const data = getAdminData();
@@ -86,6 +94,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     
     return () => {
       active = false;
+      window.clearTimeout(idleTimer);
       subscription.unsubscribe();
       window.removeEventListener('admin_data_updated', handleUpdate);
       window.removeEventListener('supabase_realtime_update', handleUpdate);

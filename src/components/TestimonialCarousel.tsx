@@ -126,8 +126,8 @@ export function TestimonialCarousel({ lang, testimonials }: TestimonialCarouselP
                   className="p-2 cursor-pointer flex items-center justify-center"
                   aria-label={`Go to testimonial ${idx + 1}`}
                 >
-                  <div className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    idx === selectedIndex ? 'w-6 bg-orange-500' : 'bg-slate-700 hover:bg-slate-500'
+                  <div className={`w-2 h-2 rounded-full transition-transform duration-300 ${
+                    idx === selectedIndex ? 'scale-x-[2.2] bg-orange-500' : 'bg-slate-700 hover:bg-slate-500'
                   }`} />
                 </button>
               ))}
