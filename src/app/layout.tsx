@@ -95,6 +95,7 @@ export default async function RootLayout({ children, modal }: { children: React.
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="alternate" type="application/rss+xml" title={`${siteName} RSS Feed`} href={`${siteOrigin}/rss.xml`} />
+        <link rel="ard" href="/.well-known/ard.json" />
         {customFontUrl && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />

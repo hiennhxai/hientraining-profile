@@ -1,12 +1,14 @@
+import dynamic from 'next/dynamic';
 import { HeroSection } from '../components/HeroSection';
 import { BrandMarquee } from '../components/BrandMarquee';
 import { BlogTopicLinks } from '../components/BlogTopicLinks';
 import { StatsBar } from '../components/StatsBar';
-import { CoursesSection } from '../components/CoursesSection';
-import { TestimonialCarousel } from '../components/TestimonialCarousel';
 import { FaqSection } from '../components/FaqSection';
-import { ContactSection } from '../components/ContactSection';
 import { getSiteContent } from '../lib/siteContent';
+
+const CoursesSection = dynamic(() => import('../components/CoursesSection').then(m => m.CoursesSection));
+const TestimonialCarousel = dynamic(() => import('../components/TestimonialCarousel').then(m => m.TestimonialCarousel));
+const ContactSection = dynamic(() => import('../components/ContactSection').then(m => m.ContactSection));
 
 export default async function HomePage() {
   const { general, courses, brandLogos, testimonials } = await getSiteContent();

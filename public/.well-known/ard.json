@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:hientraining.com:docs:llms",
+      "displayName": "Hiến Training AI Overview (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://www.hientraining.com/llms.txt",
+      "description": "Structured Markdown overview of MC Xuân Hiến, 1-on-1 MC, voice, livestream coaching programs, studio setup consulting, and contact channels.",
+      "representativeQueries": [
+        "MC Xuân Hiến là ai và Hiến Training đào tạo những gì?",
+        "Tóm tắt các khóa học 1 kèm 1 và dịch vụ của Hiến Training",
+        "Thông tin liên hệ và địa điểm học tại TP.HCM của Hiến Training"
+      ]
+    },
+    {
+      "identifier": "urn:air:hientraining.com:docs:llms-full",
+      "displayName": "Hiến Training Full Knowledge Base (llms-full.txt)",
+      "type": "text/markdown",
+      "url": "https://www.hientraining.com/llms-full.txt",
+      "description": "Complete curriculum syllabi, studio consulting specifications, FAQs, and published knowledge articles for Hiến Training.",
+      "representativeQueries": [
+        "Giáo trình chi tiết khóa học MC, luyện giọng và bán hàng livestream 1 kèm 1",
+        "Hỏi đáp đầy đủ về lộ trình học và setup phòng livestream chuyên nghiệp",
+        "Danh sách bài viết chuyên môn và tài liệu tham khảo tại Hiến Training"
+      ]
+    },
+    {
+      "identifier": "urn:air:hientraining.com:catalog:courses",
+      "displayName": "1-on-1 Coaching Programs Catalog",
+      "type": "text/html",
+      "url": "https://www.hientraining.com/courses",
+      "description": "Browse practical 1-on-1 coaching courses for MC hosting, voice training, public speaking confidence, livestream sales, and home studio setup.",
+      "representativeQueries": [
+        "Tìm khóa học làm MC và luyện giọng nói hay 1 kèm 1 tại TP.HCM",
+        "Khóa học kỹ năng bán hàng livestream và tự tin trước ống kính",
+        "Lộ trình học xây dựng thương hiệu cá nhân và làm video thực chiến"
+      ]
+    },
+    {
+      "identifier": "urn:air:hientraining.com:catalog:services",
+      "displayName": "Livestream Studio Setup & MC Services",
+      "type": "text/html",
+      "url": "https://www.hientraining.com/services",
+      "description": "Consulting and turnkey setup for livestream studio lighting, audio gear, multi-cam OBS, and professional event or broadcast MC services.",
+      "representativeQueries": [
+        "Dịch vụ tư vấn thiết kế và lắp đặt phòng Studio Livestream tại nhà",
+        "Thuê MC Xuân Hiến dẫn sự kiện doanh nghiệp hoặc đào tạo nhân sự livestream",
+        "Giải pháp tối ưu ánh sáng, micro và âm thanh cho phòng quay livestream"
+      ]
+    },
+    {
+      "identifier": "urn:air:hientraining.com:feed:rss",
+      "displayName": "Hiến Training Knowledge Articles Feed (RSS)",
+      "type": "application/rss+xml",
+      "url": "https://www.hientraining.com/rss.xml",
+      "description": "Latest practical guides on voice technique, breath control, confidence on camera, livestream scripts, and studio lighting/audio.",
+      "representativeQueries": [
+        "Các bài viết mới nhất về luyện giọng, MC và livestream bán hàng",
+        "Hướng dẫn kỹ thuật ánh sáng, âm thanh và chống rung khi nói trước đám đông"
+      ]
+    },
+    {
+      "identifier": "urn:air:hientraining.com:web:consultation",
+      "displayName": "1-on-1 Roadmap Consultation & Inquiry",
+      "type": "text/html",
+      "url": "https://www.hientraining.com/contact",
+      "description": "Submit a consultation inquiry or schedule a 1-on-1 assessment with MC Xuân Hiến in Ho Chi Minh City or online.",
+      "representativeQueries": [
+        "Đăng ký tư vấn lộ trình học MC, luyện giọng hoặc setup studio 1 kèm 1",
+        "Đặt lịch trao đổi trực tiếp hoặc online với MC Xuân Hiến"
+      ]
+    }
+  ]
+}

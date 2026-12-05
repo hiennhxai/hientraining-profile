@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           'ClaudeBot',
           'Applebot-Extended',
         ],
-        allow: ['/', '/llms.txt', '/llms-full.txt', '/rss.xml'],
+        allow: ['/', '/llms.txt', '/llms-full.txt', '/rss.xml', '/.well-known/ard.json'],
         disallow: ['/api/'],
       },
     ],

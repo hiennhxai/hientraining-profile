@@ -3,17 +3,14 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { FloatingActionButtons } from "../components/FloatingActionButtons";
-import { getAdminData, saveAdminData } from "../data/adminStore";
-import { supabase } from '../lib/supabase';
-import { isSiteAdmin } from '../lib/adminRole';
+import { getAdminData } from "../data/adminStore";
 import { applyTypography } from "../utils/typographyEngine";
 import { Language } from "../types";
 import { usePathname, useRouter } from "next/navigation";
 import dynamic from 'next/dynamic';
 
 const AiAssistantWidget = dynamic(() => import('../components/AiAssistantWidget').then(mod => mod.AiAssistantWidget), { ssr: false });
-
+const FloatingActionButtons = dynamic(() => import('../components/FloatingActionButtons').then(mod => mod.FloatingActionButtons), { ssr: false });
 const AdminLoginModal = dynamic(() => import('../components/AdminLoginModal').then(mod => mod.AdminLoginModal), { ssr: false });
 const AdminPortalModal = dynamic(() => import('../components/AdminPortalModal').then(mod => mod.AdminPortalModal), { ssr: false });
 const InlineTextEditorModal = dynamic(() => import('../components/InlineTextEditorModal').then(mod => mod.InlineTextEditorModal), { ssr: false });
@@ -38,20 +35,42 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    void supabase.auth.getUser().then(({ data }) => {
-      if (!active) return;
-      const isAdmin = isSiteAdmin(data.user);
-      setIsAdminMode(isAdmin);
-      if (!isAdmin) sessionStorage.removeItem('xuanhien_admin_mode');
-    });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') {
-        setIsAdminMode(false);
-        setIsAdminOpen(false);
-        setActiveInlineField(null);
-        sessionStorage.removeItem('xuanhien_admin_mode');
+    let unsubscribeAuth: (() => void) | undefined;
+
+    const initSupabaseAuth = async () => {
+      try {
+        const [{ supabase }, { isSiteAdmin }] = await Promise.all([
+          import('../lib/supabase'),
+          import('../lib/adminRole'),
+        ]);
+        if (!active) return;
+        const { data } = await supabase.auth.getUser();
+        if (!active) return;
+        const isAdmin = isSiteAdmin(data.user);
+        setIsAdminMode(isAdmin);
+        if (!isAdmin) sessionStorage.removeItem('xuanhien_admin_mode');
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+          if (event === 'SIGNED_OUT') {
+            setIsAdminMode(false);
+            setIsAdminOpen(false);
+            setActiveInlineField(null);
+            sessionStorage.removeItem('xuanhien_admin_mode');
+          }
+        });
+        unsubscribeAuth = () => subscription.unsubscribe();
+      } catch (err) {
+        console.error('Auth check deferred error:', err);
       }
-    });
+    };
+
+    const hasLocalSession = typeof window !== 'undefined' && (
+      sessionStorage.getItem('xuanhien_admin_mode') === 'true' ||
+      Object.keys(localStorage).some(k => k.startsWith('sb-'))
+    );
+
+    if (hasLocalSession) {
+      void initSupabaseAuth();
+    }
     
     // Release UI immediately without forcing an initial reflow when SSR defaults already match
     const data = getAdminData();
@@ -72,6 +91,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
     // Fetch fresh Supabase updates during idle / after initial paint to protect Mobile LCP
     const idleTimer = window.setTimeout(() => {
+      if (!hasLocalSession) void initSupabaseAuth();
       import("../data/adminStore").then(({ loadAdminDataAsync }) => {
         loadAdminDataAsync().catch(err => {
           console.error("Failed to load admin data silently:", err);
@@ -95,7 +115,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
       window.clearTimeout(idleTimer);
-      subscription.unsubscribe();
+      unsubscribeAuth?.();
       window.removeEventListener('admin_data_updated', handleUpdate);
       window.removeEventListener('supabase_realtime_update', handleUpdate);
     };
@@ -110,7 +130,8 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   const handleSaveInlineField = async (newValue: string) => {
     if (!activeInlineField || !isAdminMode) return false;
     const key = activeInlineField.key;
-    const data = getAdminData();
+    const { getAdminData: readLatest, saveAdminData } = await import("../data/adminStore");
+    const data = readLatest();
     const saved = await saveAdminData({ ...data, general: { ...data.general, [key]: newValue } });
     if (saved) setActiveInlineField(null);
     return saved;

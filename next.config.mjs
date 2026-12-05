@@ -61,6 +61,32 @@ const nextConfig = {
         ],
       },
       {
+        source: '/.well-known/ard.json',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/json; charset=utf-8',
+          },
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600',
+          },
+        ],
+      },
+      {
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value: '</.well-known/ard.json>; rel="ard"',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           {
