@@ -811,7 +811,7 @@ export const defaultAdminData: FullAdminData = {
 const STORAGE_KEY = 'xuanhien_super_admin_v4';
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes cache for regular users
 
-import { supabase } from '../lib/supabase';
+import { getAccessToken, supabase } from '../lib/supabase';
 
 let currentAdminData: FullAdminData = defaultAdminData;
 
@@ -929,6 +929,7 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
 
 export async function saveAdminData(newData: FullAdminData): Promise<boolean> {
   try {
+    const previousArticles = currentAdminData.articles || {};
     const { data, error } = await supabase
       .from('site_config')
       .update({ data: newData })
@@ -948,6 +949,31 @@ export async function saveAdminData(newData: FullAdminData): Promise<boolean> {
     } catch(e) {}
     
     window.dispatchEvent(new Event('admin_data_updated'));
+
+    // Tự động làm mới cache SEO/GEO & ping IndexNow ở chế độ nền mỗi khi Admin lưu nội dung
+    if (typeof window !== 'undefined') {
+      const changedUrls: string[] = [];
+      for (const [slug, article] of Object.entries(newData.articles || {})) {
+        const prev = previousArticles[slug];
+        if (!prev || JSON.stringify(prev) !== JSON.stringify(article)) {
+          changedUrls.push(`/article/${encodeURIComponent(article.slug || slug)}`);
+        }
+      }
+      void getAccessToken()
+        .then((token) => {
+          if (!token) return;
+          return fetch('/api/seo/sync', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ changedUrls }),
+          });
+        })
+        .catch(() => {});
+    }
+
     return true;
   } catch (e: any) {
     console.error("Failed to save admin data to Supabase", e);

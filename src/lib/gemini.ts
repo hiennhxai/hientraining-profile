@@ -135,34 +135,53 @@ export async function generateArticleWithAI(token: string, prompt: string): Prom
   const schema: Schema = {
     type: Type.OBJECT,
     properties: {
-      slug: { type: Type.STRING, description: "URL friendly slug in kebab-case" },
-      cat: { type: Type.STRING, description: "Category, e.g. livestream, setup, tips" },
+      slug: { type: Type.STRING, description: "URL friendly slug in kebab-case, ASCII only without diacritics" },
+      cat: {
+        type: Type.STRING,
+        description: "Must be one of: livestream, lighting, audio, mc, skills, kienthuc, setup"
+      },
       tags: {
         type: Type.ARRAY,
         items: { type: Type.STRING },
-        description: "List of tags"
+        description: "3 to 5 Vietnamese hashtags starting with #"
       },
       vi: {
         type: Type.OBJECT,
         properties: {
-          title: { type: Type.STRING },
-          dek: { type: Type.STRING, description: "Short description/summary" },
-          readTime: { type: Type.STRING, description: "e.g. 5 phút đọc" },
-          body: {
+          title: { type: Type.STRING, description: "Clear, sincere, humble, non-clickbait SEO title in Vietnamese" },
+          dek: { type: Type.STRING, description: "Concise 1-2 sentence summary in Vietnamese" },
+          quickAnswer: {
+            type: Type.STRING,
+            description: "Direct 45-65 word factual answer to the title question for Google AI Overviews and AI search citation"
+          },
+          readTime: { type: Type.STRING, description: "e.g. Đọc 4 phút" },
+          faqs: {
             type: Type.ARRAY,
-            description: "Array of content blocks",
+            description: "2 to 3 practical reader questions and clear answers for FAQPage schema",
             items: {
               type: Type.OBJECT,
               properties: {
-                t: { type: Type.STRING, description: "Type: 'p' (paragraph) or 'h' (heading)" },
-                c: { type: Type.STRING, description: "Content text or HTML" },
+                question: { type: Type.STRING },
+                answer: { type: Type.STRING }
+              },
+              required: ["question", "answer"]
+            }
+          },
+          body: {
+            type: Type.ARRAY,
+            description: "Array of structured content blocks",
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                t: { type: Type.STRING, description: "Type: 'p' (paragraph), 'h' (heading), or 'quote'" },
+                c: { type: Type.STRING, description: "Content text or safe HTML (<strong>, <em>)" },
                 sn: { type: Type.STRING, description: "Optional section number for 'h' type, e.g. '01'" }
               },
               required: ["t", "c"]
             }
           }
         },
-        required: ["title", "dek", "readTime", "body"]
+        required: ["title", "dek", "quickAnswer", "readTime", "faqs", "body"]
       }
     },
     required: ["slug", "cat", "tags", "vi"]
@@ -171,12 +190,15 @@ export async function generateArticleWithAI(token: string, prompt: string): Prom
   const article = await generateJsonContent<Partial<Article>>(
     prompt,
     schema,
-    "You are an expert blog post writer. Generate a comprehensive, engaging article in Vietnamese. Format the body as an array of paragraphs (t: 'p') and headings (t: 'h')."
+    "You are writing for MC Nguyen Hong Xuan Hien (Hien Training), an MC and Livestream Studio Mentor in Ho Chi Minh City. Use a calm, humble, sincere, practical tone (avoid exaggeration, clickbait, or pushy sales language). Include a clear quickAnswer (45-65 words), structured body sections, and 2-3 practical FAQs."
   );
+
+  const allowedCats = new Set(['livestream', 'lighting', 'audio', 'mc', 'skills', 'kienthuc', 'setup']);
+  const safeCat = allowedCats.has(article.cat || '') ? article.cat! : 'kienthuc';
 
   return {
     slug: article.slug || `bai-viet-${Date.now()}`,
-    cat: article.cat || 'skills' as any,
+    cat: safeCat as Article['cat'],
     date: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
     author: 'Xuân Hiến',
     initials: 'XH',
@@ -184,15 +206,17 @@ export async function generateArticleWithAI(token: string, prompt: string): Prom
     vi: {
       title: article.vi?.title || 'Tiêu Đề Bài Viết',
       dek: article.vi?.dek || 'Tóm tắt bài viết',
+      quickAnswer: article.vi?.quickAnswer,
       role: 'MC & Specialist Trainer',
-      readTime: article.vi?.readTime || '5 phút đọc',
+      readTime: article.vi?.readTime || 'Đọc 4 phút',
+      faqs: Array.isArray(article.vi?.faqs) ? article.vi.faqs : [],
       body: article.vi?.body || [{ t: 'p', c: 'Nội dung bài viết' }]
     },
     en: {
       title: article.vi?.title || 'Article Title',
       dek: article.vi?.dek || 'Summary',
       role: 'MC & Trainer',
-      readTime: '5 mins read',
+      readTime: '4 min read',
       body: [{ t: 'p', c: 'Content' }]
     }
   };
