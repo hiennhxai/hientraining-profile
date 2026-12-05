@@ -1,15 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Hiến Training</title>
   <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ea580c"/>
-      <stop offset="100%" stop-color="#d97706"/>
+    <linearGradient id="xhRedGrad" x2="100%" y2="100%">
+      <stop stop-color="#EF3826"/>
+      <stop offset="100%" stop-color="#D31010"/>
+    </linearGradient>
+    <linearGradient id="xhOrangeGrad" x2="100%" y2="100%">
+      <stop stop-color="#F35A25"/>
+      <stop offset="100%" stop-color="#E64A19"/>
+    </linearGradient>
+    <linearGradient id="xhCenterGrad" x2="100%" y2="100%">
+      <stop stop-color="#F7801E"/>
+      <stop offset="100%" stop-color="#E66700"/>
+    </linearGradient>
+    <linearGradient id="xhAmberGrad" x2="100%" y2="100%">
+      <stop stop-color="#F9A01B"/>
+      <stop offset="100%" stop-color="#D97706"/>
     </linearGradient>
   </defs>
-  <rect x="5" y="5" width="90" height="90" rx="28" fill="url(#grad)"/>
-  <rect x="8" y="8" width="84" height="84" rx="25" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
-  <path d="M50 25 C43 25 38 30 38 37 L38 51 C38 58 43 63 50 63 C57 63 62 58 62 51 L62 37 C62 30 57 25 50 25 Z" fill="#ffffff"/>
-  <path d="M32 47 C32 57 40 65 50 65 C60 65 68 57 68 47" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M50 65 L50 75" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M40 75 L60 75" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-  <polygon points="72,24 74,29 79,29 75,32 77,37 72,34 67,37 69,32 65,29 70,29" fill="#fef08a"/>
+  <rect width="1024" height="1024" rx="192" fill="#fff"/>
+  <!-- Xuân Hiến emblem from the site's header logo. -->
+  <g transform="translate(84 221) scale(.95)">
+    <rect x="0" y="450" width="135" height="135" rx="6" fill="url(#xhRedGrad)"/>
+    <path d="M 0 90 H 135 V 270 H 315 V 585 H 180 V 405 H 135 V 405 H 0 Z" fill="url(#xhOrangeGrad)"/>
+    <rect x="360" y="90" width="135" height="315" rx="6" fill="url(#xhCenterGrad)"/>
+    <rect x="540" y="90" width="270" height="135" rx="6" fill="url(#xhAmberGrad)"/>
+    <rect x="540" y="270" width="270" height="135" rx="6" fill="url(#xhAmberGrad)"/>
+    <rect x="360" y="450" width="450" height="135" rx="6" fill="url(#xhAmberGrad)"/>
+    <circle cx="865" cy="65" r="32" stroke="url(#xhAmberGrad)" stroke-width="10" fill="none"/>
+    <path fill="#F59E0B" fill-rule="evenodd" d="M855 51h11a8.5 8.5 0 0 1 2.7 16.6l6.6 10.4h-7.4l-5.7-9.6h-1.5V78H855V51Zm5.7 5.4v6.8h5a3.4 3.4 0 0 0 0-6.8h-5Z"/>
+  </g>
 </svg>

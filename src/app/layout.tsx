@@ -52,6 +52,14 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
     }),
     metadataBase: new URL(siteOrigin),
+    icons: {
+      icon: [
+        { url: '/favicon-96.png', type: 'image/png', sizes: '96x96' },
+        { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: [{ url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
+    },
     ...(process.env.GOOGLE_SITE_VERIFICATION && {
       verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
     }),
@@ -93,7 +101,6 @@ export default async function RootLayout({ children, modal }: { children: React.
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="alternate" type="application/rss+xml" title={`${siteName} RSS Feed`} href={`${siteOrigin}/rss.xml`} />
         <link rel="ard" href="/.well-known/ard.json" />
         {customFontUrl && (
@@ -144,7 +151,7 @@ export default async function RootLayout({ children, modal }: { children: React.
             alternateName: 'Đào Tạo Kỹ Năng 1 Kèm 1 & Studio Livestream — MC Xuân Hiến',
             description: publicPages['/'].description,
             url: siteOrigin + '/',
-            logo: seoImage(general.logoImageUrl || '/favicon.svg'),
+            logo: seoImage(general.logoImageUrl || '/icon-512.png'),
             image: seoImage(general.ogImage),
             telephone: hotline,
             email,
