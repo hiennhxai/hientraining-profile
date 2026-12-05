@@ -9,6 +9,7 @@ export default function CoursePageClient({ course }: { course: any }) {
   return (
     <CourseModal 
       course={course}
+      standalone
       lang="vi"
       onClose={() => router.push("/courses")}
     />

@@ -175,7 +175,7 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
                 <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
               </span>
 
-              <button aria-label="Action button" type="button"
+              <button type="button"
                 onClick={() => setSortOrder('newest')}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                   sortOrder === 'newest'
@@ -187,7 +187,7 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
                 <span>Mới Nhất</span>
               </button>
 
-              <button aria-label="Action button" type="button"
+              <button type="button"
                 onClick={() => setSortOrder('oldest')}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                   sortOrder === 'oldest'
@@ -211,7 +211,7 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
             </span>
 
             {selectedCategory !== 'all' && (
-              <button aria-label="Action button" type="button"
+              <button type="button"
                 onClick={() => setSelectedCategory('all')}
                 className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 cursor-pointer shrink-0"
               >
@@ -228,7 +228,7 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
               const label = getCategoryLabel(catId);
 
               return (
-                <button aria-label="Action button" key={catId}
+                <button key={catId}
                   type="button"
                   onClick={() => setSelectedCategory(catId)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 border shrink-0 ${
@@ -301,7 +301,7 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
                       </h3>
 
                       {/* Prominent Action Button — Full width on mobile for easy thumb tap, shrink-0 on desktop */}
-                      <button aria-label="Action button" onClick={(e) => {
+                      <button type="button" aria-label={`Tải tài liệu: ${res.title}`} onClick={(e) => {
                           e.preventDefault();
                           setSelectedResource(res);
                           setIsLeadModalOpen(true);
@@ -353,7 +353,7 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
           <div className="p-8 bg-white rounded-2xl border-2 border-slate-900 text-center space-y-2">
             <FolderDown className="w-8 h-8 text-slate-400 mx-auto animate-bounce" />
             <h4 className="text-base font-extrabold text-slate-800">Chưa tìm thấy tài liệu phù hợp!</h4>
-            <button aria-label="Action button" type="button"
+            <button type="button"
               onClick={() => {
                 setSelectedCategory('all');
                 setSearchQuery('');

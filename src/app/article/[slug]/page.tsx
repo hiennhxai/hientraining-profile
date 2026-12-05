@@ -1,60 +1,55 @@
-import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { JsonLd } from '../../../components/JsonLd';
+import { breadcrumb, organizationId, pageMetadata, personId, seoImage, seoText } from '../../../lib/seo';
 import { findArticle, siteOrigin } from '../../../lib/siteContent';
 import ArticlePageClient from './ArticlePageClient';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const article = await findArticle(slug);
-  
-  if (!article) return { title: 'Không tìm thấy bài viết' };
+type ArticlePageProps = { params: Promise<{ slug: string }> };
 
-  const translation = article.vi ?? article.en!;
-  return {
-    title: `${translation.title} | Blog Xuân Hiến`,
-    description: translation.dek || article.excerpt || translation.title,
-    alternates: { canonical: `/article/${encodeURIComponent(article.slug || slug)}` },
-    openGraph: {
-      url: `/article/${encodeURIComponent(article.slug || slug)}`,
-      images: [translation.coverImage || article.coverImage || '/og-image.jpg'],
-    }
-  };
-}
-
-export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+async function getArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = await findArticle(slug);
   if (!article) notFound();
   const translation = article.vi ?? article.en!;
-  
+  const path = `/article/${encodeURIComponent(article.slug || slug)}`;
+  const title = seoText(translation.title);
+  const description = seoText(translation.dek || article.excerpt) || title;
+  const image = seoImage(translation.coverImage || article.coverImage);
+  const rawDate = article.date?.replace(/\./g, '-');
+  const date = rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && Number.isFinite(Date.parse(rawDate)) ? rawDate : undefined;
+
+  return { article, slug, path, title, description, image, date };
+}
+
+export async function generateMetadata(props: ArticlePageProps) {
+  const { path, title, description, image, date } = await getArticlePage(props);
+  return pageMetadata({ path, title, description, image, article: { publishedTime: date } });
+}
+
+export default async function ArticlePage(props: ArticlePageProps) {
+  const { article, slug, path, title, description, image, date } = await getArticlePage(props);
+  if (article.slug && article.slug !== slug) permanentRedirect(path);
+  const url = new URL(path, siteOrigin).href;
+  const author = seoText(article.author);
+
   return (
     <div className="min-h-screen bg-slate-50 pt-20">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              "headline": translation.title,
-              "image": new URL(translation.coverImage || article.coverImage || '/og-image.jpg', siteOrigin).href,
-              "description": translation.dek || article.excerpt || translation.title,
-              "author": {
-                "@type": "Person",
-                "name": "MC Xuân Hiến",
-                "url": siteOrigin
-              },
-              "publisher": {
-                "@type": "Organization",
-                "name": "MC Nguyễn Hồng Xuân Hiến — Media & Training Studio",
-                "logo": {
-                  "@type": "ImageObject",
-                  "url": `${siteOrigin}/og-image.jpg`
-                }
-              },
-              "datePublished": article.date?.replace(/\./g, '-'),
-            }).replace(/</g, '\\u003c')
-          }}
-        />
+      <JsonLd nodes={[
+        {
+          '@type': 'BlogPosting',
+          '@id': `${url}#article`,
+          url,
+          mainEntityOfPage: url,
+          headline: title,
+          description,
+          image,
+          inLanguage: article.vi ? 'vi' : 'en',
+          datePublished: date,
+          author: !author || /xuân hiến/i.test(author) ? { '@id': personId } : { '@type': 'Person', name: author },
+          publisher: { '@id': organizationId },
+        },
+        breadcrumb('/blog', title, path),
+      ]} />
       <ArticlePageClient article={article} />
     </div>
   );

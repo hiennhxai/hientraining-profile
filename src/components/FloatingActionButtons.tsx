@@ -186,7 +186,7 @@ export function FloatingActionButtons({ lang, onToggleLang, isEditActive, onEdit
           </EditableWrapper>
         </div>
 
-        <button aria-label="Action button" onClick={() => setIsMessageOpen(!isMessageOpen)}
+        <button type="button" aria-label={isMessageOpen ? "Đóng các kênh liên hệ" : "Mở các kênh liên hệ"} aria-expanded={isMessageOpen} onClick={() => setIsMessageOpen(!isMessageOpen)}
           className={`relative flex items-center justify-center w-12 h-12 text-white rounded-full shadow-lg hover:scale-110 transition-transform duration-300 animate-float group overflow-hidden ${isMessageOpen ? 'bg-slate-700' : 'bg-slate-800'}`}
           style={{ animationDelay: '0.2s' }}
         >
@@ -196,7 +196,7 @@ export function FloatingActionButtons({ lang, onToggleLang, isEditActive, onEdit
       </div>
 
       {/* Language Switch */}
-      <button aria-label="Action button" onClick={handleLanguageSwitch}
+      <button type="button" aria-label={currentFlag === "vi" ? "Switch to English" : "Đổi sang Tiếng Việt"} onClick={handleLanguageSwitch}
         className="relative flex items-center justify-center w-12 h-12 bg-white text-xl rounded-full shadow-lg border border-slate-200 hover:scale-110 transition-transform duration-300 animate-float group overflow-hidden"
         style={{ animationDelay: '0.4s' }}
         title={currentFlag === 'vi' ? 'Switch to English' : 'Đổi sang Tiếng Việt'}

@@ -4,11 +4,9 @@ import { SubPageHeader } from "../../components/SubPageHeader";
 import { ResourceLibrarySection } from "../../components/ResourceLibrarySection";
 import { SubPageBottomCta } from "../../components/SubPageBottomCta";
 import { Language } from "../../types";
-import { useRouter } from "next/navigation";
 
 export default function ResourcesPage() {
   const [lang] = useState<Language>("vi");
-  const router = useRouter();
   const isAdminMode = false;
   const isEditActive = false;
 
@@ -17,7 +15,6 @@ export default function ResourcesPage() {
       <SubPageHeader 
         title="Kho Tài Liệu & Biểu Mẫu Thực Chiến"
         lang={lang}
-        onBackToHome={() => router.push("/")}
       />
       <ResourceLibrarySection 
         lang={lang}
@@ -27,7 +24,6 @@ export default function ResourcesPage() {
       />
       <SubPageBottomCta 
         lang={lang} 
-        onNavigatePage={(page) => router.push(page === "home" ? "/" : `/${page}`)} 
         isEditActive={isAdminMode && isEditActive}
         onEditField={() => {}}
       />

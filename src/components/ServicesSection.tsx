@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { ServiceItem, Language } from '../types';
 import { getAdminData } from '../data/adminStore';
@@ -8,7 +9,6 @@ import { Headphones, Video, Tv, Mic, Award, ArrowRight, ImageIcon, Sparkles } fr
 
 interface ServicesSectionProps {
   lang: Language;
-  onOpenService?: (service: any) => void;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   isSubpage?: boolean;
@@ -22,7 +22,7 @@ const iconMap: Record<string, any> = {
   Award,
 };
 
-export function ServicesSection({ lang, onOpenService, isEditActive = false, onEditField, isSubpage = false }: ServicesSectionProps) {
+export function ServicesSection({ lang, isEditActive = false, onEditField, isSubpage = false }: ServicesSectionProps) {
   const [services, setServices] = useState<ServiceItem[]>(getAdminData().services);
   const t = translations[lang];
   const isVi = lang === 'vi';
@@ -82,10 +82,7 @@ export function ServicesSection({ lang, onOpenService, isEditActive = false, onE
             return (
               <div 
                 key={s.id || idx}
-                onClick={() => onOpenService?.(s)}
-                className="group rounded-2xl bg-white border border-slate-200 hover:border-orange-400 overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between cursor-pointer"
-                role="button"
-                tabIndex={0}
+                className="group relative rounded-2xl bg-white border border-slate-200 hover:border-orange-400 overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between cursor-pointer"
               >
                 {/* 16:9 Landscape Service Thumbnail Banner */}
                 <EditableWrapper
@@ -120,7 +117,10 @@ export function ServicesSection({ lang, onOpenService, isEditActive = false, onE
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div>
                     <h3 className="text-xl font-extrabold text-slate-900 group-hover:text-orange-600 transition-colors mb-2">
-                      {s.title}
+                      <Link href={`/service/${encodeURIComponent(s.id)}`} prefetch={false}
+                        className={isEditActive ? undefined : "after:absolute after:inset-0 after:rounded-2xl"}>
+                        {s.title}
+                      </Link>
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium line-clamp-3">
                       {s.description}

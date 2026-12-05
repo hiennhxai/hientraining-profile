@@ -6,7 +6,8 @@ import type { Article } from '../types';
 export const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hientraining.com').origin;
 
 export const getSiteContent = cache(async () => {
-  const { data, error } = await supabase.from('site_config').select('*').eq('id', 1).single();
+  const { data, error } = await supabase.from('site_config').select('*').eq('id', 1)
+    .abortSignal(AbortSignal.timeout(8000)).single();
   let config: Partial<FullAdminData> = {};
   if (!error && data) {
     const value = data.data_json ?? data.data;
@@ -26,6 +27,7 @@ export const getSiteContent = cache(async () => {
     : Object.entries(articles);
 
   return {
+    general: { ...defaultAdminData.general, ...config.general },
     courses,
     services: Array.isArray(config.services) ? config.services : defaultAdminData.services,
     articleEntries: articleEntries.filter(([, article]) => Boolean(article?.vi || article?.en)),

@@ -8,13 +8,15 @@ interface CourseModalProps {
   course: CourseItem | null;
   onClose: () => void;
   lang?: Language;
+  standalone?: boolean;
 }
 
-export function CourseModal({ course, onClose, lang = 'vi' }: CourseModalProps) {
+export function CourseModal({ course, onClose, lang = 'vi', standalone = false }: CourseModalProps) {
   useEffect(() => {
+    const previousTitle = document.title;
     if (course) {
       document.body.style.overflow = 'hidden';
-      document.title = `${course.title} — Khóa học MC Xuân Hiến`;
+      if (!standalone) document.title = `${course.title} | Hiến Training`;
     } else {
       document.body.style.overflow = '';
     }
@@ -28,16 +30,16 @@ export function CourseModal({ course, onClose, lang = 'vi' }: CourseModalProps) 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = '';
+      if (!standalone && course) document.title = previousTitle;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [course, onClose]);
+  }, [course, onClose, standalone]);
 
   if (!course) return null;
   const isVi = lang === 'vi';
   
   return (
     <>
-      {/* SEO Title Handled via useEffect */}
       <div 
       className="fixed inset-0 z-[150] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn"
       id="course-modal-overlay"

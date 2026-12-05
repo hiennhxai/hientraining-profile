@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useState, useEffect, useCallback } from 'react';
 import { CourseItem, Language } from '../types';
 import { getAdminData } from '../data/adminStore';
@@ -11,14 +12,13 @@ import AutoScroll from 'embla-carousel-auto-scroll';
 
 interface CoursesSectionProps {
   lang: Language;
-  onOpenCourse?: (course: CourseItem) => void;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   layout?: 'carousel' | 'grid';
   isSubpage?: boolean;
 }
 
-export function CoursesSection({ lang, onOpenCourse, isEditActive = false, onEditField, layout = 'carousel', isSubpage = false }: CoursesSectionProps) {
+export function CoursesSection({ lang, isEditActive = false, onEditField, layout = 'carousel', isSubpage = false }: CoursesSectionProps) {
   const [courses, setCourses] = useState<CourseItem[]>(getAdminData().courses);
   const t = translations[lang];
   const isVi = lang === 'vi';
@@ -99,16 +99,7 @@ export function CoursesSection({ lang, onOpenCourse, isEditActive = false, onEdi
                 return (
                 <div 
                   key={course.id}
-                  onClick={() => onOpenCourse?.(course)}
-                  onKeyDown={(event) => {
-                    if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-                      event.preventDefault();
-                      onOpenCourse?.(course);
-                    }
-                  }}
-                  className="group w-full rounded-2xl bg-white border border-slate-200 hover:border-orange-400 overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between cursor-pointer"
-                  role="button"
-                  tabIndex={0}
+                  className="group relative w-full rounded-2xl bg-white border border-slate-200 hover:border-orange-400 overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between cursor-pointer"
                 >
                   
                   {/* 16:9 Aspect Ratio Thumbnail Banner */}
@@ -182,13 +173,14 @@ export function CoursesSection({ lang, onOpenCourse, isEditActive = false, onEdi
                       </div>
                     </div>
 
-                    <button aria-label="Action button" onClick={() => onOpenCourse?.(course)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3"
+                    <Link href={`/course/${encodeURIComponent(course.id)}`} prefetch={false}
+                      aria-label={`${isVi ? 'Xem chi tiết khóa học' : 'View syllabus'}: ${course.title}`}
+                      className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3 after:absolute after:inset-0 after:rounded-2xl"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>{isVi ? 'Xem chi tiết khóa học' : 'View Syllabus Details'}</span>
                       <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
+                    </Link>
                   </div>
 
                 </div>
@@ -208,10 +200,7 @@ export function CoursesSection({ lang, onOpenCourse, isEditActive = false, onEdi
                         className="flex-[0_0_85vw] sm:flex-[0_0_380px] lg:flex-[0_0_380px] min-w-0 pl-4 md:pl-6 flex"
                       >
                         <div 
-                          onClick={() => onOpenCourse?.(course)}
-                          className="group w-full rounded-2xl bg-white border border-slate-200 hover:border-orange-400 overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between cursor-pointer"
-                          role="button"
-                          tabIndex={0}
+                          className="group relative w-full rounded-2xl bg-white border border-slate-200 hover:border-orange-400 overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between cursor-pointer"
                         >
                           
                           {/* 16:9 Aspect Ratio Thumbnail Banner */}
@@ -285,13 +274,14 @@ export function CoursesSection({ lang, onOpenCourse, isEditActive = false, onEdi
                               </div>
                             </div>
 
-                            <button aria-label="Action button" onClick={() => onOpenCourse?.(course)}
-                              className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3"
+                            <Link href={`/course/${encodeURIComponent(course.id)}`} prefetch={false}
+                      aria-label={`${isVi ? 'Xem chi tiết khóa học' : 'View syllabus'}: ${course.title}`}
+                              className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3 after:absolute after:inset-0 after:rounded-2xl"
                             >
                               <BookOpen className="w-3.5 h-3.5" />
                               <span>{isVi ? 'Xem chi tiết khóa học' : 'View Syllabus Details'}</span>
                               <ChevronRight className="w-3.5 h-3.5" />
-                            </button>
+                            </Link>
                           </div>
 
                         </div>
@@ -302,10 +292,10 @@ export function CoursesSection({ lang, onOpenCourse, isEditActive = false, onEdi
               </div>
               
               {/* Controls */}
-              <button onClick={scrollPrev} className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 md:-translate-x-4 p-3 rounded-full bg-white shadow-xl border border-slate-200 text-slate-700 hover:text-orange-600 hover:border-orange-200 transition-all z-10 hidden sm:flex">
+              <button type="button" aria-label={isVi ? "Khóa học trước" : "Previous course"} onClick={scrollPrev} className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 md:-translate-x-4 p-3 rounded-full bg-white shadow-xl border border-slate-200 text-slate-700 hover:text-orange-600 hover:border-orange-200 transition-all z-10 hidden sm:flex">
                 <ChevronLeft className="w-6 h-6" />
               </button>
-              <button onClick={scrollNext} className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 md:translate-x-4 p-3 rounded-full bg-white shadow-xl border border-slate-200 text-slate-700 hover:text-orange-600 hover:border-orange-200 transition-all z-10 hidden sm:flex">
+              <button type="button" aria-label={isVi ? "Khóa học tiếp theo" : "Next course"} onClick={scrollNext} className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 md:translate-x-4 p-3 rounded-full bg-white shadow-xl border border-slate-200 text-slate-700 hover:text-orange-600 hover:border-orange-200 transition-all z-10 hidden sm:flex">
                 <ChevronRight className="w-6 h-6" />
               </button>
             </>

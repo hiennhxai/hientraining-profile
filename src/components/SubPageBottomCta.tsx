@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Language } from '../types';
 import { ArrowRight, PhoneCall, MessageSquare } from 'lucide-react';
@@ -6,12 +7,11 @@ import { EditableWrapper } from './EditableWrapper';
 
 interface SubPageBottomCtaProps {
   lang: Language;
-  onNavigatePage: (page: string) => void;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
 }
 
-export function SubPageBottomCta({ lang, onNavigatePage, isEditActive = false, onEditField }: SubPageBottomCtaProps) {
+export function SubPageBottomCta({ lang, isEditActive = false, onEditField }: SubPageBottomCtaProps) {
   const isVi = lang === 'vi';
   const [gen, setGen] = useState(getAdminData().general);
 
@@ -67,13 +67,13 @@ export function SubPageBottomCta({ lang, onNavigatePage, isEditActive = false, o
           </EditableWrapper>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <button aria-label="Action button" onClick={() => onNavigatePage('contact')}
+            <Link href="/contact#contact"
               className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 transition-all shadow-md flex items-center gap-2 cursor-pointer"
             >
               <MessageSquare className="w-4 h-4" />
               <span>{isVi ? 'Đăng Ký Tư Vấn Trực Tiếp' : 'Book Direct Consultation'}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </Link>
             <a
               href={`tel:${(gen.phoneHotline || '0813131385').replace(/\s+/g, '')}`}
               className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-800 bg-slate-100 border border-slate-200 hover:bg-white hover:text-orange-600 transition-all flex items-center gap-2"

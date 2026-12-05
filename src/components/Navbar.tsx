@@ -143,7 +143,9 @@ export function Navbar({ lang, onToggleLang, isDetecting, activePage, onSelectPa
             </a>
 
             {/* Mobile Menu Trigger Button */}
-            <button aria-label="Action button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            <button type="button" aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={mobileMenuOpen} aria-controls={mobileMenuOpen ? 'mobile-navigation' : undefined}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-lg text-slate-700 hover:text-orange-600 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-6 h-6 text-orange-600" /> : <Menu className="w-6 h-6" />}
@@ -162,7 +164,7 @@ export function Navbar({ lang, onToggleLang, isDetecting, activePage, onSelectPa
           />
 
           {/* Drawer Menu Panel */}
-          <div className="fixed inset-x-0 top-[64px] bg-white border-b border-slate-200 p-5 shadow-2xl max-h-[calc(100vh-68px)] overflow-y-auto z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div id="mobile-navigation" className="fixed inset-x-0 top-[64px] bg-white border-b border-slate-200 p-5 shadow-2xl max-h-[calc(100vh-68px)] overflow-y-auto z-50 animate-in fade-in slide-in-from-top-2 duration-200">
             <div className="space-y-1.5">
               {navItems.map((item) => {
                 const isActive = activePage === item.id;

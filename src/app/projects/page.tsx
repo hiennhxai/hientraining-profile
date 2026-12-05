@@ -17,7 +17,6 @@ export default function ProjectsPage() {
       <SubPageHeader 
         title="Dự Án & Showcase Thực Tế"
         lang={lang}
-        onBackToHome={() => router.push("/")}
       />
       <ProductsSection 
         lang={lang}
@@ -28,7 +27,6 @@ export default function ProjectsPage() {
       />
       <SubPageBottomCta 
         lang={lang} 
-        onNavigatePage={(page) => router.push(page === "home" ? "/" : `/${page}`)} 
         isEditActive={isAdminMode && isEditActive}
         onEditField={() => {}}
       />

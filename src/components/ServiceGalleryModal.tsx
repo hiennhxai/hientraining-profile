@@ -6,6 +6,7 @@ interface ServiceGalleryModalProps {
   service: ServiceItem | null;
   onClose: () => void;
   lang?: Language;
+  standalone?: boolean;
 }
 
 // Custom curated showcase photo album gallery for each service category
@@ -36,16 +37,16 @@ const SERVICE_SHOWCASE_PHOTOS: Record<string, { url: string; title: string; capt
   ]
 };
 
-export function ServiceGalleryModal({ service, onClose, lang = 'vi' }: ServiceGalleryModalProps) {
+export function ServiceGalleryModal({ service, onClose, lang = 'vi', standalone = false }: ServiceGalleryModalProps) {
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
 
   useEffect(() => {
+    const previousTitle = document.title;
     if (service) {
       document.body.style.overflow = 'hidden';
-      document.title = `${service.title} — Dịch Vụ MC Xuân Hiến`;
+      if (!standalone) document.title = `${service.title} | Hiến Training`;
     } else {
       document.body.style.overflow = '';
-      document.title = 'Dịch Vụ MC Xuân Hiến';
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -61,11 +62,13 @@ export function ServiceGalleryModal({ service, onClose, lang = 'vi' }: ServiceGa
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = '';
+      if (!standalone && service) document.title = previousTitle;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [service, onClose, selectedPhoto]);
+  }, [service, onClose, selectedPhoto, standalone]);
 
   if (!service) return null;
+  const Heading = standalone ? 'h1' : 'h2';
   const isVi = lang === 'vi';
   
   // Get photos for this specific service ID, fallback to general photos if not found
@@ -110,9 +113,9 @@ export function ServiceGalleryModal({ service, onClose, lang = 'vi' }: ServiceGa
             
             {/* Service Header Info */}
             <div className="border-b border-slate-100 pb-5">
-              <h2 className="text-3xl font-extrabold text-slate-900 leading-tight">
+              <Heading className="text-3xl font-extrabold text-slate-900 leading-tight">
                 {service.title}
-              </h2>
+              </Heading>
               <p className="mt-3 text-base text-slate-600 font-medium max-w-2xl">
                 {service.description}
               </p>

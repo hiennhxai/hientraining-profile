@@ -10,13 +10,12 @@ import { Phone, Mail, Award, CheckCircle2, ChevronRight, Mic, Video, Sparkles, H
 
 interface HeroSectionProps {
   lang: Language;
-  onNavigatePage?: (page: string) => void;
   onSelectCourse?: (course: any) => void;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
 }
 
-export function HeroSection({ lang, onNavigatePage, onSelectCourse, isEditActive = false, onEditField }: HeroSectionProps) {
+export function HeroSection({ lang, onSelectCourse, isEditActive = false, onEditField }: HeroSectionProps) {
   const t = translations[lang];
   const isVi = lang === 'vi';
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -192,13 +191,13 @@ export function HeroSection({ lang, onNavigatePage, onSelectCourse, isEditActive
               </EditableWrapper>
 
               <div className="flex flex-wrap items-center gap-4 mb-8">
-                <button aria-label="Action button" onClick={() => onNavigatePage ? onNavigatePage('courses') : window.location.href = '#courses'} 
+                <Link href="/courses"
                   className="relative overflow-hidden px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 transition-all duration-300 shadow-lg hover:shadow-orange-500/30 flex items-center gap-2 group cursor-pointer hover:-translate-y-1"
                 >
                   <div className="absolute inset-0 bg-white/20 -skew-x-12 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
                   <span className="relative z-10">{t.hero_btn1}</span>
                   <ChevronRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </Link>
                 <Link
                   href="/services"
                   className="px-6 py-3.5 rounded-xl text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 transition-all duration-300 shadow-md border border-slate-200 flex items-center gap-2 group cursor-pointer hover:-translate-y-1 hover:shadow-lg"

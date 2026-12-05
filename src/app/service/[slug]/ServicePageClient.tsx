@@ -9,6 +9,7 @@ export default function ServicePageClient({ service }: { service: any }) {
   return (
     <ServiceGalleryModal 
       service={service}
+      standalone
       lang="vi"
       onClose={() => router.push("/services")}
     />

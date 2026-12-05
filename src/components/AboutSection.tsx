@@ -513,7 +513,7 @@ export function AboutSection({ lang, isEditActive = false, onEditField }: AboutS
             <span className="text-white font-mono text-xs font-bold bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full shadow-lg pointer-events-auto">
               {lightboxIndex + 1} / {trainingImages.length}
             </span>
-            <button aria-label="Action button" onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
+            <button type="button" aria-label="Đóng bộ ảnh" onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
               className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/20 transition-all shadow-lg pointer-events-auto hover:scale-105 cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -521,12 +521,12 @@ export function AboutSection({ lang, isEditActive = false, onEditField }: AboutS
           </div>
 
           {/* Nav Buttons */}
-          <button aria-label="Action button" onClick={(e) => { e.stopPropagation(); prevSlide(); }}
+          <button type="button" aria-label="Ảnh trước" onClick={(e) => { e.stopPropagation(); prevSlide(); }}
             className="absolute left-2 sm:left-8 p-2 sm:p-3 bg-white/10 hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/20 transition-all z-50 hover:scale-110 shadow-lg cursor-pointer pointer-events-auto"
           >
             <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
           </button>
-          <button aria-label="Action button" onClick={(e) => { e.stopPropagation(); nextSlide(); }}
+          <button type="button" aria-label="Ảnh tiếp theo" onClick={(e) => { e.stopPropagation(); nextSlide(); }}
             className="absolute right-2 sm:right-8 p-2 sm:p-3 bg-white/10 hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/20 transition-all z-50 hover:scale-110 shadow-lg cursor-pointer pointer-events-auto"
           >
             <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -558,7 +558,7 @@ export function AboutSection({ lang, isEditActive = false, onEditField }: AboutS
             <span className="text-white font-mono text-xs font-bold bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full shadow-lg pointer-events-auto">
               Video {videoLightboxIndex + 1} / {trainingVideos.length}
             </span>
-            <button aria-label="Action button" onClick={(e) => { e.stopPropagation(); setVideoLightboxIndex(null); }}
+            <button type="button" aria-label="Đóng video" onClick={(e) => { e.stopPropagation(); setVideoLightboxIndex(null); }}
               className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/20 transition-all shadow-lg pointer-events-auto hover:scale-105 cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -566,12 +566,12 @@ export function AboutSection({ lang, isEditActive = false, onEditField }: AboutS
           </div>
 
           {/* Nav Buttons */}
-          <button aria-label="Action button" onClick={(e) => { e.stopPropagation(); setVideoLightboxIndex((prev) => prev !== null ? (prev === 0 ? trainingVideos.length - 1 : prev - 1) : null); }}
+          <button type="button" aria-label="Video trước" onClick={(e) => { e.stopPropagation(); setVideoLightboxIndex((prev) => prev !== null ? (prev === 0 ? trainingVideos.length - 1 : prev - 1) : null); }}
             className="absolute left-2 sm:left-8 p-2 sm:p-3 bg-white/10 hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/20 transition-all z-50 hover:scale-110 shadow-lg cursor-pointer pointer-events-auto"
           >
             <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
           </button>
-          <button aria-label="Action button" onClick={(e) => { e.stopPropagation(); setVideoLightboxIndex((prev) => prev !== null ? (prev + 1) % trainingVideos.length : null); }}
+          <button type="button" aria-label="Video tiếp theo" onClick={(e) => { e.stopPropagation(); setVideoLightboxIndex((prev) => prev !== null ? (prev + 1) % trainingVideos.length : null); }}
             className="absolute right-2 sm:right-8 p-2 sm:p-3 bg-white/10 hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/20 transition-all z-50 hover:scale-110 shadow-lg cursor-pointer pointer-events-auto"
           >
             <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />

@@ -631,9 +631,9 @@ export interface FullAdminData {
 
 export const defaultSocialLinks: SocialLinkItem[] = [
   { id: 's-zalo', platform: 'Zalo', label: 'Zalo Official', url: 'https://zalo.me/0813131385', iconName: 'MessageCircle' },
-  { id: 's-fb', platform: 'Facebook', label: 'Facebook MC', url: 'https://facebook.com', iconName: 'Share2' },
-  { id: 's-tiktok', platform: 'TikTok', label: 'TikTok', url: 'https://tiktok.com', iconName: 'Video' },
-  { id: 's-yt', platform: 'YouTube', label: 'YouTube', url: 'https://youtube.com', iconName: 'Youtube' },
+  { id: 's-fb', platform: 'Facebook', label: 'Facebook MC', url: '', iconName: 'Share2' },
+  { id: 's-tiktok', platform: 'TikTok', label: 'TikTok', url: '', iconName: 'Video' },
+  { id: 's-yt', platform: 'YouTube', label: 'YouTube', url: '', iconName: 'Youtube' },
   { id: 's-tele', platform: 'Telegram', label: 'Telegram', url: 'https://t.me/mcxuanhien', iconName: 'Send' },
   { id: 's-wa', platform: 'WhatsApp', label: 'WhatsApp', url: 'https://wa.me/84813131385', iconName: 'PhoneCall' },
   { id: 's-discord', platform: 'Discord', label: 'Discord', url: 'https://discord.gg/xuanhien', iconName: 'Gamepad2' },
@@ -753,7 +753,7 @@ export const defaultAdminData: FullAdminData = {
     stat2Label: "Năm Setup Livestream",
     stat3Value: "14+",
     stat3Label: "Đài TV Đã Từng Dẫn",
-    stat4Value: "04",
+    stat4Value: "08",
     stat4Label: "Khóa Học 1-1 Thực Chiến",
     stat5Value: "500+",
     stat5Label: "Học Viên & Đơn Vị Đồng Hành",

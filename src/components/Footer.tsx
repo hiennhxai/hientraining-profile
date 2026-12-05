@@ -95,16 +95,28 @@ function getSocialBrandStyles(platform: string, iconName?: string) {
   };
 }
 
+function isSocialProfile({ url }: SocialLinkItem) {
+  try {
+    const link = new URL(url);
+    const hostname = link.hostname.replace(/^www\./, '');
+    const isPlaceholder = ['youtube.com', 'facebook.com', 'tiktok.com'].includes(hostname)
+      && link.pathname === '/' && !link.search;
+    return ['https:', 'http:'].includes(link.protocol) && !isPlaceholder;
+  } catch {
+    return false;
+  }
+}
+
 export function Footer({ lang, onNavigatePage, onOpenAdminLogin, isEditActive = false, onEditField }: FooterProps) {
   const t = translations[lang];
   const isVi = lang === 'vi';
 
-  const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>(getAdminData().socialLinks || []);
+  const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>(() => (getAdminData().socialLinks || []).filter(isSocialProfile));
   const [gen, setGen] = useState(getAdminData().general);
 
   useEffect(() => {
     const handleUpdate = () => {
-      setSocialLinks(getAdminData().socialLinks || []);
+      setSocialLinks((getAdminData().socialLinks || []).filter(isSocialProfile));
       setGen(getAdminData().general);
     };
     window.addEventListener('admin_data_updated', handleUpdate);
@@ -219,7 +231,7 @@ export function Footer({ lang, onNavigatePage, onOpenAdminLogin, isEditActive = 
             {gen.footerCopyright || `© 2026 ${gen.brandName || 'Xuân Hiến'} ${gen.subBrandName || 'Media & Training'}. All rights reserved.`}
           </div>
           {onOpenAdminLogin && (
-            <button aria-label="Action button" onClick={onOpenAdminLogin}
+            <button onClick={onOpenAdminLogin}
               className="text-slate-400 hover:text-slate-600 opacity-50 hover:opacity-100 transition-all flex items-center gap-1 cursor-pointer font-medium text-[10px]"
               title="Truy cập giao diện Quản trị"
             >

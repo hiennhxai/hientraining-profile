@@ -24,7 +24,6 @@ export default function HomePage() {
     <>
       <HeroSection 
         lang={lang} 
-        onNavigatePage={(page) => router.push(`/${page}`)} 
         onSelectCourse={(c) => router.push(`/course/${c.id}`)}
         isEditActive={isAdminMode && isEditActive}
         onEditField={() => {}}
@@ -37,7 +36,6 @@ export default function HomePage() {
       />
       <CoursesSection 
         lang={lang}
-        onOpenCourse={(c) => router.push(`/course/${c.id}`)}
       />
       <TestimonialCarousel 
         lang={lang}

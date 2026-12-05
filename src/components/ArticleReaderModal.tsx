@@ -38,7 +38,7 @@ export function ArticleReaderModal({ slug, lang, onClose, overrideArticle, stand
     const previousTitle = document.title;
     if (article && d) {
       document.body.classList.add('reader-lock');
-      document.title = `${d.title} — MC Xuân Hiến Blog`;
+      document.title = `${d.title} | Hiến Training`;
     } else {
       document.body.classList.remove('reader-lock');
     }

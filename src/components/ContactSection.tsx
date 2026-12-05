@@ -6,6 +6,7 @@ import { EditableWrapper } from './EditableWrapper';
 import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { getAdminData } from '../data/adminStore';
 import Script from 'next/script';
+import { trackConsultationLead } from './MarketingTags';
 
 interface ContactSectionProps {
   lang: Language;
@@ -81,6 +82,11 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
       }
 
       setSubmitted(true);
+      try {
+        trackConsultationLead();
+      } catch (error) {
+        console.warn('Could not report the consultation conversion', error);
+      }
       // We do not clear the formData immediately so that the user can optionally book a meeting in Step 2.
     } catch (error: any) {
       console.error('Submit error:', error);
@@ -128,7 +134,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
   };
 
   return (
-    <section id="contact" className="py-6 sm:py-8 bg-slate-50 relative border-b border-slate-200">
+    <section id="contact" className="scroll-mt-24 py-6 sm:py-8 bg-slate-50 relative border-b border-slate-200">
       {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && (
         <Script src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`} strategy="lazyOnload" />
       )}

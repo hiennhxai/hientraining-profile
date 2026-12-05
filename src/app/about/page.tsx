@@ -4,11 +4,9 @@ import { SubPageHeader } from "../../components/SubPageHeader";
 import { AboutSection } from "../../components/AboutSection";
 import { SubPageBottomCta } from "../../components/SubPageBottomCta";
 import { Language } from "../../types";
-import { useRouter } from "next/navigation";
 
 export default function AboutPage() {
   const [lang] = useState<Language>("vi");
-  const router = useRouter();
   const isAdminMode = false;
   const isEditActive = false;
 
@@ -17,7 +15,6 @@ export default function AboutPage() {
       <SubPageHeader 
         title="Câu Chuyện Của Xuân Hiến"
         lang={lang}
-        onBackToHome={() => router.push("/")}
       />
       <AboutSection 
         lang={lang}
@@ -29,7 +26,6 @@ export default function AboutPage() {
       />
       <SubPageBottomCta 
         lang={lang} 
-        onNavigatePage={(page) => router.push(page === "home" ? "/" : `/${page}`)} 
         isEditActive={isAdminMode && isEditActive}
         onEditField={() => {}}
       />

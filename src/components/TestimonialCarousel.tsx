@@ -108,7 +108,7 @@ export function TestimonialCarousel({ lang, testimonials }: TestimonialCarouselP
 
           {/* Navigation Buttons */}
           <div className="flex items-center justify-center gap-4 mt-10">
-            <button onClick={scrollPrev}
+            <button type="button" aria-label="Nhận xét trước" onClick={scrollPrev}
               disabled={!prevBtnEnabled}
               className="p-3 rounded-full bg-slate-800 text-white hover:bg-orange-600 disabled:opacity-50 disabled:hover:bg-slate-800 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
             >
@@ -129,7 +129,7 @@ export function TestimonialCarousel({ lang, testimonials }: TestimonialCarouselP
               ))}
             </div>
 
-            <button onClick={scrollNext}
+            <button type="button" aria-label="Nhận xét tiếp theo" onClick={scrollNext}
               disabled={!nextBtnEnabled}
               className="p-3 rounded-full bg-slate-800 text-white hover:bg-orange-600 disabled:opacity-50 disabled:hover:bg-slate-800 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
             >

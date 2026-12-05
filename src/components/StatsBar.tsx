@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
-import { getAdminData } from '../data/adminStore';
+import { defaultAdminData } from '../data/adminStore';
+import { useAdminData } from '../hooks/useAdminData';
 import { EditableWrapper } from './EditableWrapper';
 
 interface StatsBarProps {
@@ -12,17 +12,10 @@ interface StatsBarProps {
 
 export function StatsBar({ lang, isEditActive = false, onEditField }: StatsBarProps) {
   const t = translations[lang];
-  const [gen, setGen] = useState(getAdminData().general);
-
-  useEffect(() => {
-    const handleUpdate = () => setGen(getAdminData().general);
-    window.addEventListener('admin_data_updated', handleUpdate);
-    window.addEventListener('supabase_realtime_update', handleUpdate);
-    return () => {
-      window.removeEventListener('admin_data_updated', handleUpdate);
-      window.removeEventListener('supabase_realtime_update', handleUpdate);
-    };
-  }, []);
+  const { general: gen, courses } = useAdminData();
+  const isCourseCount = !gen.stat4Label || gen.stat4Label === defaultAdminData.general.stat4Label || gen.stat4Label === t.s4;
+  const courseCount = courses.filter(course => /\b1\s*[-:–]\s*1\b/.test(`${course.formatOffline} ${course.formatOnline}`)).length;
+  const stat4Value = isCourseCount ? String(courseCount).padStart(2, '0') : gen.stat4Value;
 
   const triggerEdit = (key: string, label: string, currentVal: string) => {
     if (onEditField) onEditField(key, label, currentVal);
@@ -104,12 +97,12 @@ export function StatsBar({ lang, isEditActive = false, onEditField }: StatsBarPr
         {/* Stat 4 */}
         <div className="stat p-4 rounded-xl hover:bg-red-50/50 transition-colors">
           <EditableWrapper
-            isEditActive={isEditActive}
+            isEditActive={isEditActive && !isCourseCount}
             label="Sửa Số Liệu 4"
-            onEdit={() => triggerEdit('stat4Value', 'Số Liệu 4', gen.stat4Value || '04')}
+            onEdit={() => triggerEdit('stat4Value', 'Số Liệu 4', stat4Value)}
           >
             <b className="text-3xl sm:text-4xl font-black font-mono text-red-600">
-              {gen.stat4Value || '04'}
+              {stat4Value}
             </b>
           </EditableWrapper>
 

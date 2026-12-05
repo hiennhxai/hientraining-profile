@@ -35,7 +35,7 @@ export const Logo: React.FC<LogoProps> = ({
       <div className={`inline-flex items-center gap-3 shrink-0 ${className}`}>
         <div className="flex items-center justify-center h-full w-auto max-h-12 overflow-hidden">
           <img loading="lazy" decoding="async" src={customLogoUrl} 
-            alt={brandName}
+            alt={showText ? '' : brandName}
             className="object-contain object-center max-h-12 w-auto mx-auto my-auto block"
           />
         </div>
@@ -61,7 +61,9 @@ export const Logo: React.FC<LogoProps> = ({
         className="h-full w-auto aspect-[95/62] shrink-0"
         fill="none" 
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="Action button" >
+        role={showText ? undefined : 'img'}
+        aria-label={showText ? undefined : brandName}
+        aria-hidden={showText || undefined}>
         <defs>
           <linearGradient id="xhRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#EF3826" />

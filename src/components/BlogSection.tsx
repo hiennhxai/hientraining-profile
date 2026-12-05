@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useState, useEffect, useMemo } from 'react';
 import { Language, ArticleCategory, Article } from '../types';
 import { getAdminData } from '../data/adminStore';
@@ -7,7 +8,6 @@ import { ArrowUpRight, Filter, ArrowUpDown, Clock, Sparkles, X } from 'lucide-re
 
 interface BlogSectionProps {
   lang: Language;
-  onOpenArticle?: (slug: string) => void;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   isSubpage?: boolean;
@@ -37,7 +37,7 @@ const getCategoryBadgeClass = (cat: ArticleCategory) => {
   return map[cat] || 'bg-slate-100 text-slate-700 border-slate-200';
 };
 
-export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditField, isSubpage = false }: BlogSectionProps) {
+export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage = false }: BlogSectionProps) {
   const [articlesRecord, setArticlesRecord] = useState<Record<string, Article>>(getAdminData().articles);
   const [selectedCategory, setSelectedCategory] = useState<'all' | ArticleCategory>('all');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
@@ -139,7 +139,7 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
               <span>Sắp xếp:</span>
             </span>
 
-            <button aria-label="Action button" type="button"
+            <button type="button"
               onClick={() => setSortOrder('newest')}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
                 sortOrder === 'newest'
@@ -151,7 +151,7 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
               <span>Mới Nhất</span>
             </button>
 
-            <button aria-label="Action button" type="button"
+            <button type="button"
               onClick={() => setSortOrder('oldest')}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
                 sortOrder === 'oldest'
@@ -174,7 +174,7 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
             </span>
 
             {selectedCategory !== 'all' && (
-              <button aria-label="Action button" type="button"
+              <button type="button"
                 onClick={() => setSelectedCategory('all')}
                 className="text-[11px] font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 cursor-pointer"
               >
@@ -190,7 +190,7 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
               const isActive = selectedCategory === cat.id;
 
               return (
-                <button aria-label="Action button" key={cat.id}
+                <button key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center gap-0.5 border ${
@@ -221,18 +221,12 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
               const coverImg = articleData.coverImage || a.coverImage;
 
               return (
-                <div
+                <Link
                   key={a.slug}
+                  href={`/article/${encodeURIComponent(a.slug)}`}
+                  prefetch={false}
+                  aria-label={articleData.title}
                   className="group rounded-2xl bg-white border border-slate-200 hover:border-orange-400 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-0.5"
-                  onClick={() => onOpenArticle(a.slug)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onOpenArticle(a.slug);
-                    }
-                  }}
                 >
                   {/* Slim Horizontal Banner Thumbnail Image (1/2 Height of 16:9 = aspect-[32/9]) */}
                   <div className="relative aspect-[32/9] sm:aspect-[3.2/1] w-full overflow-hidden bg-slate-950">
@@ -286,7 +280,7 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
                       </span>
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -295,7 +289,7 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
           <div className="p-8 bg-white rounded-2xl border border-slate-200 text-center space-y-2">
             <Filter className="w-8 h-8 text-slate-300 mx-auto animate-bounce" />
             <h4 className="text-sm font-extrabold text-slate-800">Chưa có bài viết cho chủ đề này!</h4>
-            <button aria-label="Action button" type="button"
+            <button type="button"
               onClick={() => setSelectedCategory('all')}
               className="px-3.5 py-1.5 rounded-xl bg-orange-600 text-white font-bold text-xs shadow-xs cursor-pointer hover:bg-orange-500 transition-all inline-block"
             >

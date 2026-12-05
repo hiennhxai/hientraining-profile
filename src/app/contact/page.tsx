@@ -4,11 +4,9 @@ import { SubPageHeader } from "../../components/SubPageHeader";
 import { ContactSection } from "../../components/ContactSection";
 import { SubPageBottomCta } from "../../components/SubPageBottomCta";
 import { Language } from "../../types";
-import { useRouter } from "next/navigation";
 
 export default function ContactPage() {
   const [lang] = useState<Language>("vi");
-  const router = useRouter();
   const isAdminMode = false;
   const isEditActive = false;
 
@@ -17,7 +15,6 @@ export default function ContactPage() {
       <SubPageHeader 
         title="Đăng Ký Tư Vấn"
         lang={lang}
-        onBackToHome={() => router.push("/")}
       />
       <ContactSection 
         lang={lang}
@@ -29,7 +26,6 @@ export default function ContactPage() {
       />
       <SubPageBottomCta 
         lang={lang} 
-        onNavigatePage={(page) => router.push(page === "home" ? "/" : `/${page}`)} 
         isEditActive={isAdminMode && isEditActive}
         onEditField={() => {}}
       />

@@ -1,51 +1,48 @@
-import { Metadata } from 'next';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { JsonLd } from '../../../components/JsonLd';
+import { breadcrumb, organizationId, pageMetadata, seoImage, seoText } from '../../../lib/seo';
 import { findService, siteOrigin } from '../../../lib/siteContent';
-import { redirect } from 'next/navigation';
 import ServicePageClient from './ServicePageClient';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const service = await findService(slug);
-  
-  if (!service) return { title: 'Không tìm thấy dịch vụ' };
+type ServicePageProps = { params: Promise<{ slug: string }> };
 
-  return {
-    title: `${service.title} | Dịch Vụ Xuân Hiến`,
-    description: service.description || service.title,
-    openGraph: {
-      images: [service.thumbnailUrl || service.galleryPhotos?.[0] || '/og-image.jpg'],
-    }
-  };
+async function getServicePage({ params }: ServicePageProps) {
+  const { slug } = await params;
+  const item = await findService(slug);
+  if (!item) notFound();
+  const path = `/service/${encodeURIComponent(item.id)}`;
+  const title = seoText(item.title);
+  const description = seoText(item.description) || title;
+  const image = seoImage(item.thumbnailUrl || item.galleryPhotos?.[0]);
+  return { item, slug, path, title, description, image };
 }
 
-export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const service = await findService(slug);
+export async function generateMetadata(props: ServicePageProps) {
+  const { path, title, description, image } = await getServicePage(props);
+  return pageMetadata({ path, title, description, image });
+}
 
-  if (!service) {
-    redirect('/services');
-  }
+export default async function ServicePage(props: ServicePageProps) {
+  const { item, slug, path, title, description, image } = await getServicePage(props);
+  if (item.id !== slug) permanentRedirect(path);
+  const url = new URL(path, siteOrigin).href;
 
   return (
     <div className="min-h-screen bg-slate-50 pt-20">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "name": service.title,
-            "description": service.description || service.title,
-            "provider": {
-              "@type": "Organization",
-              "name": "MC Nguyễn Hồng Xuân Hiến — Media & Training Studio",
-              "sameAs": siteOrigin
-            },
-            "image": service.thumbnailUrl || service.galleryPhotos?.[0] || '/og-image.jpg'
-          }).replace(/</g, '\\u003c')
-        }}
-      />
-      <ServicePageClient service={service} />
+      <JsonLd nodes={[
+        {
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          url,
+          name: title,
+          description,
+          image,
+          provider: { '@id': organizationId },
+          areaServed: { '@type': 'City', name: 'Thành phố Hồ Chí Minh' },
+        },
+        breadcrumb('/services', title, path),
+      ]} />
+      <ServicePageClient service={item} />
     </div>
   );
 }
