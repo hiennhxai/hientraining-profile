@@ -1,253 +1,153 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { createClient } from '@supabase/supabase-js';
+import { bookingStart, createBookingClient, escapeHtml, telegram } from '../../../lib/bookingServer';
 
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-);
-
-// In-memory store for rate limiting (reset when server restarts, but sufficient for short-window Vercel serverless functions)
 const rateLimitMap = new Map<string, number[]>();
+const rateLimitWindow = 120_000;
+
+const readText = (value: unknown, max: number) => typeof value === 'string' ? value.trim().slice(0, max) : '';
+const calendarText = (value: string) => value.replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\r?\n|\r/g, '\\n');
+const calendarDate = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
 export async function POST(request: Request) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip');
+  if (ip) {
+    const now = Date.now();
+    if (rateLimitMap.size > 500) {
+      for (const [key, timestamps] of rateLimitMap) {
+        if (now - timestamps[timestamps.length - 1] >= rateLimitWindow) rateLimitMap.delete(key);
+      }
+    }
+    const recent = (rateLimitMap.get(ip) ?? []).filter(time => now - time < rateLimitWindow);
+    if (recent.length >= 3) {
+      return NextResponse.json({ error: 'Vui lòng đợi 2 phút trước khi gửi lại.' }, { status: 429 });
+    }
+    rateLimitMap.set(ip, [...recent, now]);
+  }
+
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ error: 'Dữ liệu gửi lên không hợp lệ.' }, { status: 400 });
+  }
+  const name = readText(body.name, 100);
+  const phone = readText(body.phone, 32);
+  const email = readText(body.email, 254);
+  const service = readText(body.service, 200);
+  const note = readText(body.note, 1200);
+  const isBooking = body.isBookingUpdate === true;
+  const date = readText(body.bookingDate, 10);
+  const time = readText(body.bookingTime, 5);
+  const meetingType = body.meetingType === 'Offline' ? 'Offline' : 'Online';
+  const location = meetingType === 'Offline' ? readText(body.meetingLocation, 200) : '';
+  const start = bookingStart(date, time);
+  if (!name || !/^\+?[\d ().-]{7,24}$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: 'Vui lòng kiểm tra họ tên, số điện thoại và email.' }, { status: 400 });
+  }
+  if (isBooking && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)
+    || !Number.isFinite(start.getTime()) || start.getTime() <= Date.now()
+    || new Date(start.getTime() + 7 * 3_600_000).toISOString().slice(0, 16) !== date + 'T' + time
+    || (meetingType === 'Offline' && !location))) {
+    return NextResponse.json({ error: 'Vui lòng chọn thời gian hẹn hợp lệ và điền địa điểm nếu gặp trực tiếp.' }, { status: 400 });
+  }
+
   try {
-    // 1. IP-based Rate Limiting (3 requests per 2 minutes)
-    const ip = request.headers.get('x-forwarded-for')?.split(',')[0] || request.headers.get('x-real-ip') || 'unknown-ip';
-    
-    if (ip !== 'unknown-ip') {
-      const now = Date.now();
-      const windowMs = 2 * 60 * 1000; // 2 minutes
-      const maxRequests = 3;
-
-      const timestamps = rateLimitMap.get(ip) || [];
-      const recentTimestamps = timestamps.filter(ts => now - ts < windowMs);
-      
-      if (recentTimestamps.length >= maxRequests) {
-        return NextResponse.json(
-          { error: 'Bạn thao tác quá nhanh. Hệ thống tạm thời chặn gửi Form. Vui lòng thử lại sau 2 phút.' },
-          { status: 429 }
-        );
-      }
-      
-      recentTimestamps.push(now);
-      rateLimitMap.set(ip, recentTimestamps);
-    }
-
-    // 2. Parse request body
-    const body = await request.json();
-    const { name, phone, email, service, note, recaptchaToken, bookingDate, bookingTime, meetingType, meetingLocation, isBookingUpdate } = body;
-
-    const secretKey = process.env.RECAPTCHA_SECRET_KEY;
-    let emailErrorMsg = '';
-
-    // Verify reCAPTCHA if secret key is configured and a token was provided
-    if (secretKey && recaptchaToken) {
-      const verifyUrl = `https://www.google.com/recaptcha/api/siteverify`;
-      const verifyResponse = await fetch(verifyUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: `secret=${secretKey}&response=${recaptchaToken}`,
-      });
-
-      const verifyData = await verifyResponse.json();
-      
-      if (!verifyData.success || verifyData.score < 0.5) {
-        console.warn('reCAPTCHA failed or low score:', verifyData);
-        emailErrorMsg += '\n\n⚠️ <i>Hệ thống reCAPTCHA cảnh báo: Khách này có thể là Spam (Điểm số thấp hoặc Token không hợp lệ).</i>';
+    const secret = process.env.RECAPTCHA_SECRET_KEY;
+    const token = readText(body.recaptchaToken, 4096);
+    let captchaWarning = '';
+    if (secret && token) {
+      try {
+        const verification = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+          method: 'POST',
+          body: new URLSearchParams({ secret, response: token }),
+          signal: AbortSignal.timeout(3500),
+        });
+        const result = await verification.json();
+        if (!verification.ok || !result.success || result.score < 0.5) captchaWarning = '\n⚠️ reCAPTCHA chưa xác minh được yêu cầu.';
+      } catch {
+        captchaWarning = '\n⚠️ Không kết nối được reCAPTCHA.';
       }
     }
 
-    // Send emails using Nodemailer if SMTP configured
+    const db = createBookingClient();
+    const requestData = { name, phone, email, service: service || null };
+    const { data: booking, error } = isBooking
+      ? await db.from('bookings').insert({
+          ...requestData, booking_date: date, booking_time: time,
+          meeting_type: meetingType, meeting_location: location || null, status: 'pending',
+        }).select('id').single()
+      : await db.from('contact_submissions').insert({ ...requestData, note: note || null });
+
+    if (error || (isBooking && !booking?.id)) throw error ?? new Error('No booking ID returned');
+
+    const [safeName, safePhone, safeEmail, safeService, safeNote, safeLocation] =
+      [name, phone, email, service, note, location].map(escapeHtml);
+    const chatId = process.env.TELEGRAM_CHAT_ID;
     const smtpEmail = process.env.SMTP_EMAIL;
     const smtpPassword = process.env.SMTP_PASSWORD;
+    const notifications: Promise<unknown>[] = [];
+
+    if (chatId && process.env.TELEGRAM_BOT_TOKEN) {
+      const details = '👤 ' + safeName + '\n📱 ' + safePhone + '\n✉️ ' + safeEmail;
+      if (isBooking) {
+        const id = String(booking.id);
+        const form = new FormData();
+        form.append('chat_id', chatId);
+        form.append('caption', '🚨 <b>YÊU CẦU ĐẶT LỊCH</b>\n\n' + details +
+          '\n📅 ' + date + ' lúc ' + time + '\n📍 ' + meetingType + (safeLocation ? ' — ' + safeLocation : ''));
+        form.append('parse_mode', 'HTML');
+        form.append('reply_markup', JSON.stringify({ inline_keyboard: [[
+          { text: '✅ Phê duyệt lịch', callback_data: 'booking:approve:' + id },
+          { text: '❌ Từ chối lịch', callback_data: 'booking:reject:' + id },
+        ]] }));
+        const calendar = [
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HienTraining//VN', 'BEGIN:VEVENT',
+          'UID:' + id + '@hientraining.com', 'DTSTAMP:' + calendarDate(new Date()),
+          'DTSTART:' + calendarDate(start), 'DTEND:' + calendarDate(new Date(start.getTime() + 3_600_000)),
+          'SUMMARY:' + calendarText('Hiến Training — Tư vấn ' + name),
+          'DESCRIPTION:' + calendarText('SĐT: ' + phone + '\nEmail: ' + email),
+          'LOCATION:' + calendarText(location || 'Online'), 'END:VEVENT', 'END:VCALENDAR', '',
+        ].join('\r\n');
+        form.append('document', new Blob([calendar], { type: 'text/calendar' }), 'LichHen.ics');
+        notifications.push(telegram('sendDocument', form));
+      } else {
+        notifications.push(telegram('sendMessage', {
+          chat_id: chatId,
+          text: '🚨 <b>CÓ KHÁCH ĐĂNG KÝ MỚI</b>\n\n' + details + '\n📚 ' + (safeService || '—') + '\n📝 ' + (safeNote || '—') + captchaWarning,
+          parse_mode: 'HTML',
+          reply_markup: { inline_keyboard: [
+            [{ text: '📞 Đã gọi điện', callback_data: 'called_' + phone }],
+            [{ text: '✅ Khách xác nhận học', callback_data: 'accept1_' + phone }, { text: '❌ Khách từ chối', callback_data: 'reject1_' + phone }],
+          ] },
+        }));
+      }
+    }
 
     if (smtpEmail && smtpPassword) {
-      try {
-        const transporter = nodemailer.createTransport({
-          service: 'gmail',
-          auth: {
-            user: smtpEmail,
-            pass: smtpPassword,
-          },
-        });
-
-        // 1. Send confirmation email to the client
-        if (email) {
-          await transporter.sendMail({
-            from: `"Hiến Training" <${smtpEmail}>`,
-            to: email,
-            subject: 'Xác nhận Đăng ký Tư vấn / Khóa học - Hiến Training',
-            html: `
-              <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-                <h2 style="color: #ea580c;">Chào ${name || 'bạn'},</h2>
-                <p>Cảm ơn bạn đã quan tâm và đăng ký tư vấn tại <strong>hientraining.com</strong>.</p>
-                <p>Hệ thống đã ghi nhận thông tin của bạn như sau:</p>
-                <ul>
-                  <li><strong>Họ tên:</strong> ${name || 'Không có'}</li>
-                  <li><strong>Số điện thoại:</strong> ${phone || 'Không có'}</li>
-                  <li><strong>Dịch vụ quan tâm:</strong> ${service || 'Không có'}</li>
-                  <li><strong>Ghi chú:</strong> ${note || 'Không có'}</li>
-                </ul>
-                <p>Đội ngũ Hiến Training sẽ liên hệ với bạn trong thời gian sớm nhất qua số điện thoại bạn đã cung cấp để trao đổi chi tiết.</p>
-                <p>Trân trọng,<br/><strong>Hiến Training</strong></p>
-              </div>
-            `,
-          });
-        }
-
-        // 2. Send notification email to Admin
-        await transporter.sendMail({
-          from: `"Hệ Thống Website" <${smtpEmail}>`,
-          to: smtpEmail,
-          subject: `[Web Lead Mới] Đăng ký: ${service}`,
-          html: `
-            <div style="font-family: sans-serif; color: #333;">
-              <h3>Có khách hàng mới đăng ký qua website</h3>
-              <ul>
-                <li><strong>Họ tên:</strong> ${name}</li>
-                <li><strong>Số điện thoại:</strong> ${phone}</li>
-                <li><strong>Email:</strong> ${email || 'Không cung cấp'}</li>
-                <li><strong>Dịch vụ quan tâm:</strong> ${service}</li>
-                <li><strong>Ghi chú:</strong> ${note}</li>
-              </ul>
-            </div>
-          `,
-        });
-      } catch (emailError) {
-        console.error('Email sending failed:', emailError);
-        emailErrorMsg = '\n\n⚠️ <i>Lỗi: Không thể gửi email cho khách (có thể do sai mật khẩu SMTP).</i>';
+      const smtp = nodemailer.createTransport({
+        service: 'gmail', auth: { user: smtpEmail, pass: smtpPassword },
+        connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000,
+      });
+      if (!isBooking) {
+        notifications.push(smtp.sendMail({
+          from: smtpEmail, to: email,
+          subject: 'Xác nhận đăng ký tư vấn — Hiến Training',
+          text: 'Chào ' + name + ',\n\nHiến Training đã nhận được yêu cầu tư vấn của bạn. Đội ngũ sẽ liên hệ qua ' + phone + '.',
+        }));
       }
-    } else {
-      emailErrorMsg = '\n\n⚠️ <i>Chưa cấu hình Email SMTP.</i>';
+      notifications.push(smtp.sendMail({
+        from: smtpEmail, to: smtpEmail,
+        subject: isBooking ? 'Có yêu cầu đặt lịch mới — Hiến Training' : 'Có yêu cầu tư vấn mới — Hiến Training',
+        text: [name, phone, email, service, note, isBooking ? [date, time, meetingType, location].filter(Boolean).join(' ') : ''].filter(Boolean).join('\n'),
+      }));
     }
 
-    // 3. Send notification to Telegram Command Center
-    const telegramBotToken = process.env.TELEGRAM_BOT_TOKEN;
-    const telegramChatId = process.env.TELEGRAM_CHAT_ID;
-
-    if (telegramBotToken && telegramChatId) {
-      let telegramMessage = '';
-      if (isBookingUpdate) {
-        telegramMessage = `🚨 <b>KHÁCH BỔ SUNG LỊCH HẸN!</b>\n\n` +
-          `👤 <b>Khách hàng:</b> ${name || 'N/A'}\n` +
-          `📱 <b>SĐT / Zalo:</b> ${phone || 'N/A'}\n` +
-          `✉️ <b>Email:</b> ${email || 'N/A'}\n` +
-          `📅 <b>Lịch hẹn:</b> ${bookingDate} lúc ${bookingTime}\n📍 <b>Hình thức:</b> ${meetingType} ${meetingType === 'Offline' ? '(' + meetingLocation + ')' : ''}`;
-      } else {
-        telegramMessage = `🚨 <b>CÓ KHÁCH ĐĂNG KÝ MỚI!</b>\n\n` +
-          `👤 <b>Khách hàng:</b> ${name || 'N/A'}\n` +
-          `📱 <b>SĐT / Zalo:</b> ${phone || 'N/A'}\n` +
-          `✉️ <b>Email:</b> ${email || 'N/A'}\n` +
-          `📚 <b>Dịch vụ quan tâm:</b> ${service || 'N/A'}\n` +
-          `📝 <b>Ghi chú:</b> ${note || 'N/A'}` + emailErrorMsg;
-      }
-
-      try {
-        const replyMarkup = {
-          inline_keyboard: isBookingUpdate 
-            ? [
-                [
-                  { text: '✅ Phê duyệt lịch', callback_data: `approve_${phone}` },
-                  { text: '❌ Từ chối lịch', callback_data: `reject_${phone}` }
-                ]
-              ]
-            : [
-                [
-                  { text: '📞 Đã gọi điện', callback_data: `called_${phone}` }
-                ],
-                [
-                  { text: '✅ Khách xác nhận học', callback_data: `accept1_${phone}` },
-                  { text: '❌ Khách từ chối', callback_data: `reject1_${phone}` }
-                ]
-              ]
-        };
-
-        if (isBookingUpdate && bookingDate && bookingTime) {
-          const startDateTime = new Date(`${bookingDate}T${bookingTime}:00+07:00`);
-          const endDateTime = new Date(startDateTime.getTime() + 60 * 60 * 1000);
-          const formatDate = (date: Date) => date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-          
-          const ics = `BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//HienTraining//VN
-BEGIN:VEVENT
-UID:${Date.now()}@hientraining.com
-DTSTAMP:${formatDate(new Date())}
-DTSTART:${formatDate(startDateTime)}
-DTEND:${formatDate(endDateTime)}
-SUMMARY:[Hiến Training] Tư vấn - ${name || 'Khách'}
-DESCRIPTION:SĐT: ${phone}\\nEmail: ${email || ''}\\n
-LOCATION:${meetingType === 'Offline' ? meetingLocation : 'Online'}
-END:VEVENT
-END:VCALENDAR`;
-
-          const formData = new FormData();
-          formData.append('chat_id', telegramChatId);
-          formData.append('caption', telegramMessage);
-          formData.append('parse_mode', 'HTML');
-          formData.append('reply_markup', JSON.stringify(replyMarkup));
-          formData.append('document', new Blob([ics], { type: 'text/calendar' }), 'LichHen.ics');
-
-          await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendDocument`, {
-            method: 'POST',
-            body: formData,
-          });
-        } else {
-          await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              chat_id: telegramChatId,
-              text: telegramMessage,
-              parse_mode: 'HTML',
-              reply_markup: replyMarkup
-            }),
-          });
-        }
-      } catch (teleError) {
-        console.error('Telegram notification failed:', teleError);
-      }
+    const results = await Promise.allSettled(notifications);
+    for (const result of results) {
+      if (result.status === 'rejected') console.error('Could not send a notification for a saved request', result.reason);
     }
-
-
-    // 4. Lưu vào Supabase (silent — không block response)
-    try {
-      if (isBookingUpdate) {
-        await supabaseAdmin.from('bookings').insert([{
-          name: name || '',
-          phone: phone || '',
-          email: email || null,
-          service: service || null,
-          booking_date: bookingDate || null,
-          booking_time: bookingTime || null,
-          meeting_type: meetingType || 'Online',
-          meeting_location: meetingLocation || null,
-          status: 'pending',
-        }]);
-      } else {
-        await supabaseAdmin.from('contact_submissions').insert([{
-          name: name || '',
-          phone: phone || '',
-          email: email || null,
-          service: service || null,
-          note: note || null,
-        }]);
-      }
-    } catch (dbError) {
-      console.error('DB save failed (non-critical):', dbError);
-    }
-
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    console.error('Contact API Error:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error: ' + (error.message || 'Unknown error') },
-      { status: 500 }
-    );
+  } catch (error) {
+    console.error('Could not save contact request', error);
+    return NextResponse.json({ error: 'Chưa lưu được yêu cầu. Vui lòng thử lại sau.' }, { status: 503 });
   }
 }

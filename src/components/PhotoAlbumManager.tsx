@@ -661,7 +661,7 @@ export const PhotoAlbumManager: React.FC<PhotoAlbumManagerProps> = ({
       {filteredPhotos.length === 0 ? (
         <div className="py-16 text-center text-slate-400 text-xs bg-white rounded-2xl border border-slate-200">
           <ImageIcon className="w-10 h-10 text-slate-200 mx-auto mb-3" />
-          Không tìm thấy hình ảnh nào trong thư mục này. Hãy bấm "Tải Ảnh Mới" để thêm hình vào Album.
+          Không tìm thấy hình ảnh nào trong thư mục này. Hãy bấm &quot;Tải Ảnh Mới&quot; để thêm hình vào Album.
         </div>
       ) : (
         <div className={`grid ${

@@ -1,24 +1,11 @@
 import { Metadata } from 'next';
-import { createClient } from '@supabase/supabase-js';
+import { findCourse, siteOrigin } from '../../../lib/siteContent';
 import { redirect } from 'next/navigation';
 import CoursePageClient from './CoursePageClient';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-
-async function fetchCourse(slug: string) {
-  if (!supabaseUrl || !supabaseKey) return null;
-  const supabase = createClient(supabaseUrl, supabaseKey);
-  const { data } = await supabase.from('site_config').select('data').eq('id', 1).single();
-  if (data?.data?.courses) {
-    return data.data.courses.find((c: any) => c.slug === slug || c.id === slug);
-  }
-  return null;
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const course = await fetchCourse(slug);
+  const course = await findCourse(slug);
   
   if (!course) return { title: 'Không tìm thấy khóa học' };
 
@@ -26,14 +13,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${course.title} | Khóa Học Xuân Hiến`,
     description: course.subtitle || course.title,
     openGraph: {
-      images: [course.bannerImage || course.thumbnailUrl || 'https://hientraining.com/og-image.jpg'],
+      images: [course.bannerImage || course.thumbnailUrl || '/og-image.jpg'],
     }
   };
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const course = await fetchCourse(slug);
+  const course = await findCourse(slug);
 
   if (!course) {
     redirect('/courses');
@@ -52,16 +39,16 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             "provider": {
               "@type": "Organization",
               "name": "MC Nguyễn Hồng Xuân Hiến — Media & Training Studio",
-              "sameAs": "https://hientraining.com/"
+              "sameAs": siteOrigin
             },
-            "image": course.bannerImage || course.thumbnailUrl || 'https://hientraining.com/og-image.jpg',
+            "image": course.bannerImage || course.thumbnailUrl || '/og-image.jpg',
             "offers": {
               "@type": "Offer",
               "category": course.price > 0 ? "Paid" : "Free",
               "priceCurrency": "VND",
               "price": course.price || 0
             }
-          })
+          }).replace(/</g, '\\u003c')
         }}
       />
       <CoursePageClient course={course} />

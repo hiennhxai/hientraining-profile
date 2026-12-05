@@ -278,7 +278,7 @@ export function BlogSection({ lang, onOpenArticle, isEditActive = false, onEditF
 
                     {/* Card Footer */}
                     <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-slate-500 font-semibold">{a.author || 'Xuân Hiển'} · {articleData.readTime}</span>
+                      <span className="text-slate-500 font-semibold">{a.author || 'Xuân Hiến'} · {articleData.readTime}</span>
                       
                       <span className="text-orange-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex items-center gap-0.5 font-extrabold">
                         <span>{t.bl_read || 'Đọc Bài'}</span>

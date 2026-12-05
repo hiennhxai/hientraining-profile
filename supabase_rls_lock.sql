@@ -1,54 +1,69 @@
--- ========================================================
--- LỆNH BẢO MẬT TỐI CAO: KHÓA CHẶT DATABASE BẰNG RLS
--- Hướng dẫn: Copy toàn bộ đoạn code này dán vào Supabase > SQL Editor > Run
--- ========================================================
+-- Before applying, set app_metadata.role = 'admin' for the existing site
+-- administrators through Supabase Auth Admin. Refresh their sessions afterward.
+-- Contact and booking writes use the server-only SUPABASE_SERVICE_ROLE_KEY.
+BEGIN;
 
--- 1. Bật tính năng Row Level Security (RLS) cho 2 bảng quan trọng
-ALTER TABLE site_config ENABLE ROW LEVEL SECURITY;
-ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
+CREATE OR REPLACE FUNCTION public.is_site_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SET search_path = ''
+AS $$
+  SELECT COALESCE(auth.jwt() -> 'app_metadata' ->> 'role' = 'admin', false)
+$$;
 
--- 2. Xóa các policy cũ (nếu có) để làm sạch
-DROP POLICY IF EXISTS "Cho phép khách xem cấu hình" ON site_config;
-DROP POLICY IF EXISTS "Cho phép Admin lưu cấu hình" ON site_config;
-DROP POLICY IF EXISTS "Cho phép khách gửi Form" ON leads;
-DROP POLICY IF EXISTS "Chỉ Admin xem Form" ON leads;
+ALTER TABLE public.site_config ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.leads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.contact_submissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.bookings ENABLE ROW LEVEL SECURITY;
 
--- ==========================================
--- BẢNG SITE_CONFIG (Cấu Hình Web)
--- ==========================================
+DROP POLICY IF EXISTS "Cho phép khách xem cấu hình" ON public.site_config;
+DROP POLICY IF EXISTS "Cho phép Admin lưu cấu hình" ON public.site_config;
+DROP POLICY IF EXISTS "Cho phép Admin thêm cấu hình" ON public.site_config;
+DROP POLICY IF EXISTS "Cho phép khách gửi Form" ON public.leads;
+DROP POLICY IF EXISTS "Chỉ Admin xem Form" ON public.leads;
+DROP POLICY IF EXISTS "Chỉ Admin quản lý Form" ON public.leads;
 
--- Ai cũng có thể ĐỌC (SELECT) cấu hình web để xem giao diện
-CREATE POLICY "Cho phép khách xem cấu hình"
-ON site_config FOR SELECT
-USING (true);
+CREATE POLICY "Cho phép khách xem cấu hình" ON public.site_config FOR SELECT USING (true);
+CREATE POLICY "Cho phép Admin lưu cấu hình" ON public.site_config FOR UPDATE TO authenticated
+  USING (public.is_site_admin()) WITH CHECK (public.is_site_admin());
+CREATE POLICY "Cho phép Admin thêm cấu hình" ON public.site_config FOR INSERT TO authenticated
+  WITH CHECK (public.is_site_admin());
 
--- CHỈ CÓ NGƯỜI ĐÃ ĐĂNG NHẬP (authenticated) mới được phép SỬA (UPDATE)
-CREATE POLICY "Cho phép Admin lưu cấu hình"
-ON site_config FOR UPDATE
-TO authenticated
-USING (true)
-WITH CHECK (true);
+CREATE POLICY "Cho phép khách gửi Form" ON public.leads FOR INSERT WITH CHECK (true);
+CREATE POLICY "Chỉ Admin quản lý Form" ON public.leads FOR ALL TO authenticated
+  USING (public.is_site_admin()) WITH CHECK (public.is_site_admin());
 
--- CHỈ CÓ NGƯỜI ĐÃ ĐĂNG NHẬP mới được phép THÊM MỚI (INSERT)
-CREATE POLICY "Cho phép Admin thêm cấu hình"
-ON site_config FOR INSERT
-TO authenticated
-WITH CHECK (true);
+-- Restrictive policies also protect projects that have additional permissive policies.
+DROP POLICY IF EXISTS site_config_guard_insert ON public.site_config;
+DROP POLICY IF EXISTS site_config_guard_update ON public.site_config;
+DROP POLICY IF EXISTS site_config_guard_delete ON public.site_config;
+CREATE POLICY site_config_guard_insert ON public.site_config AS RESTRICTIVE FOR INSERT
+  WITH CHECK (public.is_site_admin());
+CREATE POLICY site_config_guard_update ON public.site_config AS RESTRICTIVE FOR UPDATE
+  USING (public.is_site_admin()) WITH CHECK (public.is_site_admin());
+CREATE POLICY site_config_guard_delete ON public.site_config AS RESTRICTIVE FOR DELETE
+  USING (public.is_site_admin());
 
--- ==========================================
--- BẢNG LEADS (Khách hàng đăng ký)
--- ==========================================
+DROP POLICY IF EXISTS leads_guard_select ON public.leads;
+DROP POLICY IF EXISTS leads_guard_update ON public.leads;
+DROP POLICY IF EXISTS leads_guard_delete ON public.leads;
+CREATE POLICY leads_guard_select ON public.leads AS RESTRICTIVE FOR SELECT USING (public.is_site_admin());
+CREATE POLICY leads_guard_update ON public.leads AS RESTRICTIVE FOR UPDATE
+  USING (public.is_site_admin()) WITH CHECK (public.is_site_admin());
+CREATE POLICY leads_guard_delete ON public.leads AS RESTRICTIVE FOR DELETE USING (public.is_site_admin());
 
--- Ai cũng có thể THÊM (INSERT) form đăng ký (Khách lạ)
-CREATE POLICY "Cho phép khách gửi Form"
-ON leads FOR INSERT
-WITH CHECK (true);
+DROP POLICY IF EXISTS contact_submissions_admin_read ON public.contact_submissions;
+DROP POLICY IF EXISTS contact_submissions_guard ON public.contact_submissions;
+CREATE POLICY contact_submissions_admin_read ON public.contact_submissions FOR SELECT TO authenticated
+  USING (public.is_site_admin());
+CREATE POLICY contact_submissions_guard ON public.contact_submissions AS RESTRICTIVE FOR ALL
+  USING (public.is_site_admin()) WITH CHECK (public.is_site_admin());
 
--- CHỈ CÓ NGƯỜI ĐÃ ĐĂNG NHẬP mới được phép ĐỌC (SELECT), SỬA (UPDATE), XÓA (DELETE)
-CREATE POLICY "Chỉ Admin quản lý Form"
-ON leads
-TO authenticated
-USING (true)
-WITH CHECK (true);
+DROP POLICY IF EXISTS bookings_admin_read ON public.bookings;
+DROP POLICY IF EXISTS bookings_guard ON public.bookings;
+CREATE POLICY bookings_admin_read ON public.bookings FOR SELECT TO authenticated USING (public.is_site_admin());
+CREATE POLICY bookings_guard ON public.bookings AS RESTRICTIVE FOR ALL
+  USING (public.is_site_admin()) WITH CHECK (public.is_site_admin());
 
--- Chúc mừng Sếp! Hệ thống đã được khóa trái cửa an toàn 100%!
+COMMIT;

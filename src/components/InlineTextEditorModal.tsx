@@ -2,13 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import { X, Check, Bold, Italic, AlignLeft, AlignCenter, AlignRight, Link, Type, Image as ImageIcon, Upload, Loader } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { compressAndOptimizeImage } from '../utils/imageOptimizer';
+import { sanitizeHtml } from '../lib/sanitize';
 
 interface InlineTextEditorModalProps {
   isOpen: boolean;
   title: string;
   initialValue: string;
   onClose: () => void;
-  onSave: (newValue: string) => void;
+  onSave: (newValue: string) => Promise<boolean>;
 }
 
 export const InlineTextEditorModal: React.FC<InlineTextEditorModalProps> = ({
@@ -25,6 +26,8 @@ export const InlineTextEditorModal: React.FC<InlineTextEditorModalProps> = ({
   const [linkUrl, setLinkUrl] = useState('');
   const [showLinkInput, setShowLinkInput] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isImageField = title.toLowerCase().includes('ảnh') || title.toLowerCase().includes('url') || initialValue.startsWith('http');
@@ -90,9 +93,14 @@ export const InlineTextEditorModal: React.FC<InlineTextEditorModalProps> = ({
     }
   };
 
-  const handleConfirmSave = () => {
-    onSave(content);
-    onClose();
+  const handleConfirmSave = async () => {
+    setIsSaving(true);
+    setSaveError('');
+    try {
+      if (!await onSave(content)) setSaveError('Không thể lưu thay đổi. Vui lòng kiểm tra quyền quản trị và thử lại.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -254,20 +262,21 @@ export const InlineTextEditorModal: React.FC<InlineTextEditorModalProps> = ({
               <span className="text-[10px] font-mono text-slate-500 font-bold uppercase block">Xem trước trực tiếp:</span>
               <div
                 className={`text-sm text-slate-900 font-medium text-${textAlign}`}
-                dangerouslySetInnerHTML={{ __html: content }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
               />
             </div>
           )}
         </div>
 
         {/* Footer Actions */}
+        {saveError && <p role="alert" className="px-4 pb-2 text-sm text-red-700">{saveError}</p>}
         <div className="bg-slate-50 p-4 border-t border-slate-200 flex items-center justify-end gap-3">
           <button aria-label="Action button" onClick={onClose}
             className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
           >
             Hủy
           </button>
-          <button aria-label="Action button" onClick={handleConfirmSave}
+          <button onClick={handleConfirmSave} disabled={isSaving || isUploading}
             className="px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <Check className="w-4 h-4" />

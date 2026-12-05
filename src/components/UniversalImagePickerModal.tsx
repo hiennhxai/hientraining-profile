@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { PhotoAlbumItem } from '../types';
 import { compressAndOptimizeImage } from '../utils/imageOptimizer';
 import { generateImagePromptWithAI } from '../lib/gemini';
-import { supabase } from '../lib/supabase';
+import { supabase, getAccessToken } from '../lib/supabase';
 import { 
   X, Upload, Image as ImageIcon, Link as LinkIcon, Check, Sparkles, 
   Camera, Crop, ZoomIn, ZoomOut, Move, RotateCcw, Sliders, Layers, FolderPlus 
@@ -475,7 +475,7 @@ export const UniversalImagePickerModal: React.FC<UniversalImagePickerModalProps>
             <div className="space-y-4">
               {photos.filter(p => !!p.url).length === 0 ? (
                 <div className="py-10 text-center text-slate-400 text-xs">
-                  Kho Album chưa có ảnh. Vui lòng chuyển sang tab <strong>"Tải Ảnh Mới"</strong> để tải ảnh lên.
+                  Kho Album chưa có ảnh. Vui lòng chuyển sang tab <strong>&quot;Tải Ảnh Mới&quot;</strong> để tải ảnh lên.
                 </div>
               ) : (
                 <>
@@ -763,7 +763,7 @@ export const UniversalImagePickerModal: React.FC<UniversalImagePickerModalProps>
                   <option value="illustration">🎨 Hoạt họa minh họa (Vẽ tranh kỹ thuật số)</option>
                 </select>
                 <p className="text-[10px] text-purple-600 mt-1.5 font-medium">
-                  Mẹo: Chọn phong cách để AI tự động tối ưu câu lệnh, bạn chỉ cần miêu tả chủ thể (VD: "a beautiful girl").
+                  Mẹo: Chọn phong cách để AI tự động tối ưu câu lệnh, bạn chỉ cần miêu tả chủ thể (VD: &quot;a beautiful girl&quot;).
                 </p>
               </div>
 
@@ -779,7 +779,7 @@ export const UniversalImagePickerModal: React.FC<UniversalImagePickerModalProps>
                       onClick={async () => {
                         setIsGeneratingPrompt(true);
                         try {
-                          const prompt = await generateImagePromptWithAI(aiContext, selectedStyle);
+                          const prompt = await generateImagePromptWithAI(await getAccessToken(), aiContext, selectedStyle);
                           setAiPrompt(prompt);
                         } catch (err: any) {
                           console.error("Gemini Error:", err);

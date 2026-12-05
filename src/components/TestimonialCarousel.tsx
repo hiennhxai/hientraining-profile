@@ -80,7 +80,7 @@ export function TestimonialCarousel({ lang, testimonials }: TestimonialCarouselP
                     <Quote className="w-10 h-10 text-orange-500/20 mb-4" />
                     
                     <p className="text-slate-300 text-base lg:text-lg italic font-medium leading-relaxed flex-grow mb-8">
-                      "{item.content}"
+                      &quot;{item.content}&quot;
                     </p>
                     
                     <div className="flex items-center gap-4 mt-auto">

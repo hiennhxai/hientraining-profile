@@ -217,9 +217,9 @@ export const coursesData: CourseItem[] = [
     feeNotice: 'Liên hệ tư vấn & báo phí qua SĐT: 0813.13.13.85',
     duration: 'Linh hoạt theo tốc độ tiếp thu (Dự kiến 16-20 tiếng)',
     badge: 'Ứng dụng AI & No-Code',
-    bgImage: '/images/covers/thumb_course_5.png',
-    bannerImage: '/images/covers/course_banner_5.png',
-    thumbnailUrl: '/images/covers/thumb_course_5.png',
+    bgImage: '/og-image.jpg',
+    bannerImage: '/og-image.jpg',
+    thumbnailUrl: '/og-image.jpg',
     lessons: [
       {
         lessonTitle: 'Định Vị Chiến Lược & Xây Dựng Cấu Trúc (Sitemap) Bằng AI',

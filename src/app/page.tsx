@@ -1,32 +1,27 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { HeroSection } from "../components/HeroSection";
 import { BrandMarquee } from "../components/BrandMarquee";
 import { StatsBar } from "../components/StatsBar";
 import { CoursesSection } from "../components/CoursesSection";
 import { TestimonialCarousel } from "../components/TestimonialCarousel";
 import { ContactSection } from "../components/ContactSection";
-import { getAdminData, defaultAdminData } from "../data/adminStore";
+import { useAdminData } from "../hooks/useAdminData";
 import { Language } from "../types";
 import { useRouter } from "next/navigation";
 
 export default function HomePage() {
   const [lang, setLang] = useState<Language>("vi");
-  const [isDataLoaded, setIsDataLoaded] = useState(false);
+  const { testimonials } = useAdminData();
   const router = useRouter();
   
   // Note: Admin Mode and Inline Edit logic will be handled later
   const isAdminMode = false;
   const isEditActive = false;
 
-  useEffect(() => {
-    // Trigger any client-side only logic here
-    setIsDataLoaded(true);
-  }, []);
-
   return (
-    <main suppressHydrationWarning>
+    <>
       <HeroSection 
         lang={lang} 
         onNavigatePage={(page) => router.push(`/${page}`)} 
@@ -46,13 +41,13 @@ export default function HomePage() {
       />
       <TestimonialCarousel 
         lang={lang}
-        testimonials={getAdminData()?.testimonials?.length ? getAdminData().testimonials : defaultAdminData.testimonials}
+        testimonials={testimonials}
       />
       <ContactSection 
         lang={lang}
         isEditActive={isAdminMode && isEditActive}
         onEditField={() => {}}
       />
-    </main>
+    </>
   );
 }

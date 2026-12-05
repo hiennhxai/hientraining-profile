@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect, useId, FormEvent } from 'react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import { Logo } from './Logo';
@@ -14,6 +14,7 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ lang, isEditActive = false, onEditField }: ContactSectionProps) {
+  const fieldId = useId();
   const t = translations[lang];
   const isVi = lang === 'vi';
   const [submitted, setSubmitted] = useState(false);
@@ -21,7 +22,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
   const [showBookingForm, setShowBookingForm] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
   const [formData, setFormData] = useState({ 
-    name: '', phone: '', email: '', service: 'Khóa học Setup Livestream', note: '',
+    name: '', phone: '', email: '', service: '', note: '',
     bookingDate: '', bookingTime: '', meetingType: 'Online', meetingLocation: ''
   });
   const [adminData, setAdminData] = useState(getAdminData());
@@ -69,6 +70,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
         },
         body: JSON.stringify({
           ...formData,
+          service: formData.service || adminData.courses?.[0]?.title || 'Khác',
           recaptchaToken
         }),
       });
@@ -100,6 +102,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
         },
         body: JSON.stringify({
           ...formData,
+          service: formData.service || adminData.courses?.[0]?.title || 'Khác',
           isBookingUpdate: true
         }),
       });
@@ -114,7 +117,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
         setSubmitted(false);
         setBookingSuccess(false);
         setShowBookingForm(false);
-        setFormData({ name: '', phone: '', email: '', service: 'Khóa học Setup Livestream', note: '', bookingDate: '', bookingTime: '', meetingType: 'Online', meetingLocation: '' });
+        setFormData({ name: '', phone: '', email: '', service: '', note: '', bookingDate: '', bookingTime: '', meetingType: 'Online', meetingLocation: '' });
       }, 5000);
     } catch (error: any) {
       console.error('Booking submit error:', error);
@@ -298,6 +301,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                         📅 {isVi ? 'Xem lịch trống của Hiến Training' : 'Check Hien Training Availability'}
                       </p>
                       <iframe
+                        title={isVi ? "Lịch tư vấn" : "Consultation calendar"}
                         src="https://calendar.google.com/calendar/embed?src=xuanhien.info%40gmail.com&ctz=Asia%2FHo_Chi_Minh&mode=WEEK&showPrint=0&showTabs=0&showCalendars=0&showTz=0&showNav=1&showTitle=0"
                         style={{ border: 0 }}
                         width="100%"
@@ -309,10 +313,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                     
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label htmlFor={fieldId + "-bookingDate"} className="block text-xs font-bold text-slate-700 mb-1">
                           {isVi ? 'Ngày hẹn' : 'Date'}
                         </label>
-                        <input
+                        <input id={fieldId + "-bookingDate"}
                           type="date"
                           required
                           value={formData.bookingDate}
@@ -321,10 +325,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label htmlFor={fieldId + "-bookingTime"} className="block text-xs font-bold text-slate-700 mb-1">
                           {isVi ? 'Giờ hẹn' : 'Time'}
                         </label>
-                        <input
+                        <input id={fieldId + "-bookingTime"}
                           type="time"
                           required
                           value={formData.bookingTime}
@@ -334,10 +338,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label htmlFor={fieldId + "-meetingType"} className="block text-xs font-bold text-slate-700 mb-1">
                         {isVi ? 'Hình thức gặp' : 'Meeting Type'}
                       </label>
-                      <select
+                      <select id={fieldId + "-meetingType"}
                         value={formData.meetingType}
                         onChange={(e) => setFormData({ ...formData, meetingType: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:border-orange-500"
@@ -348,10 +352,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                     </div>
                     {formData.meetingType === 'Offline' && (
                       <div className="animate-fadeIn">
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label htmlFor={fieldId + "-meetingLocation"} className="block text-xs font-bold text-slate-700 mb-1">
                           {isVi ? 'Địa điểm đề xuất' : 'Suggested Location'}
                         </label>
-                        <input
+                        <input id={fieldId + "-meetingLocation"}
                           type="text"
                           required
                           placeholder={isVi ? "Ví dụ: BILY Studio..." : "e.g., BILY Studio..."}
@@ -376,10 +380,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor={fieldId + "-name"} className="block text-xs font-bold text-slate-700 mb-1">
                     {isVi ? 'Họ và tên của bạn' : 'Your Full Name'}
                   </label>
-                  <input
+                  <input id={fieldId + "-name"}
                     type="text"
                     required
                     placeholder={isVi ? "Nguyễn Văn A" : "John Doe"}
@@ -390,10 +394,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor={fieldId + "-phone"} className="block text-xs font-bold text-slate-700 mb-1">
                     {isVi ? 'Số điện thoại / Zalo' : 'Phone / Zalo Number'}
                   </label>
-                  <input
+                  <input id={fieldId + "-phone"}
                     type="tel"
                     required
                     placeholder="0813131385"
@@ -404,10 +408,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor={fieldId + "-email"} className="block text-xs font-bold text-slate-700 mb-1">
                     {isVi ? 'Email của bạn' : 'Your Email'}
                   </label>
-                  <input
+                  <input id={fieldId + "-email"}
                     type="email"
                     required
                     placeholder="email@example.com"
@@ -420,11 +424,11 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
 
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor={fieldId + "-service"} className="block text-xs font-bold text-slate-700 mb-1">
                     {isVi ? 'Dịch vụ hoặc Khóa học quan tâm' : 'Interested Course or Service'}
                   </label>
-                  <select
-                    value={formData.service}
+                  <select id={fieldId + "-service"}
+                    value={formData.service || adminData.courses?.[0]?.title || 'Khác'}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-orange-500 focus:bg-white font-medium transition-all"
                   >
@@ -451,10 +455,10 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label htmlFor={fieldId + "-note"} className="block text-xs font-bold text-slate-700 mb-1">
                     {isVi ? 'Ghi chú hoặc câu hỏi thêm (không bắt buộc)' : 'Additional Notes / Questions (Optional)'}
                   </label>
-                  <textarea
+                  <textarea id={fieldId + "-note"}
                     rows={2}
                     placeholder={isVi ? "Ví dụ: Tôi muốn học offline vào buổi tối..." : "e.g., I would like evening offline sessions..."}
                     value={formData.note}
@@ -463,7 +467,7 @@ export function ContactSection({ lang, isEditActive = false, onEditField }: Cont
                   />
                 </div>
 
-                <button aria-label="Action button" type="submit"
+                <button type="submit"
                   disabled={isSubmitting}
                   className="w-full py-3.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
                 >

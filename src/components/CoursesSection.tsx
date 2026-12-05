@@ -98,7 +98,14 @@ export function CoursesSection({ lang, onOpenCourse, isEditActive = false, onEdi
 
                 return (
                 <div 
+                  key={course.id}
                   onClick={() => onOpenCourse?.(course)}
+                  onKeyDown={(event) => {
+                    if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+                      event.preventDefault();
+                      onOpenCourse?.(course);
+                    }
+                  }}
                   className="group w-full rounded-2xl bg-white border border-slate-200 hover:border-orange-400 overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between cursor-pointer"
                   role="button"
                   tabIndex={0}

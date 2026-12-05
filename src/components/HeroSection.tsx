@@ -4,6 +4,7 @@ import { translations } from '../data/translations';
 import { HeroPortraitShowcase } from './HeroPortraitShowcase';
 import { EditableWrapper } from './EditableWrapper';
 import { getAdminData } from '../data/adminStore';
+import Link from 'next/link';
 import { sanitizeHtml } from '../lib/sanitize';
 import { Phone, Mail, Award, CheckCircle2, ChevronRight, Mic, Video, Sparkles, History, Users, Tv } from 'lucide-react';
 
@@ -198,12 +199,12 @@ export function HeroSection({ lang, onNavigatePage, onSelectCourse, isEditActive
                   <span className="relative z-10">{t.hero_btn1}</span>
                   <ChevronRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <a 
-                  href="#contact"
+                <Link
+                  href="/services"
                   className="px-6 py-3.5 rounded-xl text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 transition-all duration-300 shadow-md border border-slate-200 flex items-center gap-2 group cursor-pointer hover:-translate-y-1 hover:shadow-lg"
                 >
                   <span>{t.hero_btn2}</span>
-                </a>
+                </Link>
               </div>
 
               {/* Direct Contact Info Box */}

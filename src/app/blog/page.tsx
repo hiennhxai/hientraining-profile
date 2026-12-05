@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { SubPageHeader } from "../../components/SubPageHeader";
 import { BlogSection } from "../../components/BlogSection";
 import { SubPageBottomCta } from "../../components/SubPageBottomCta";
@@ -8,13 +8,9 @@ import { useRouter } from "next/navigation";
 
 export default function BlogPage() {
   const [lang] = useState<Language>("vi");
-  const [isDataLoaded, setIsDataLoaded] = useState(false);
   const router = useRouter();
   const isAdminMode = false;
   const isEditActive = false;
-
-  useEffect(() => setIsDataLoaded(true), []);
-  if (!isDataLoaded) return null;
 
   return (
     <>

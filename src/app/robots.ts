@@ -1,14 +1,13 @@
 import { MetadataRoute } from 'next';
+import { siteOrigin } from '../lib/siteContent';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hientraining.com';
-
   return {
     rules: {
       userAgent: '*',
       allow: '/',
       disallow: ['/api/'], // Chặn Bot crawl API nội bộ để tiết kiệm băng thông
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${siteOrigin}/sitemap.xml`,
   };
 }

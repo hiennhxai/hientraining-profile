@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "../index.css"; // Ensure this path is correct
 import { ClientLayout } from "./ClientLayout";
+import Script from 'next/script';
+import { siteOrigin } from '../lib/siteContent';
 
 import { createClient } from "@supabase/supabase-js";
 
@@ -29,12 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description: desc,
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://hientraining.com'),
+    metadataBase: new URL(siteOrigin),
     keywords: "MC Xuân Hiến, Đào tạo MC, Media Training Studio, Livestream chuyên nghiệp, Kỹ năng giao tiếp",
     openGraph: {
       title,
       description: desc,
-      url: "https://hientraining.com/",
+      url: siteOrigin,
       images: [{ url: ogImage }],
       locale: "vi_VN",
       type: "website",
@@ -232,7 +234,7 @@ export default async function RootLayout({
           }
           `
         }} />
-        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        <Script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" strategy="afterInteractive" />
 
         <ClientLayout>
           {children}

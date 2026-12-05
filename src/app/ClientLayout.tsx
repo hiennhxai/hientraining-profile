@@ -6,7 +6,9 @@ import { Footer } from "../components/Footer";
 import { LiveSocialProof } from "../components/LiveSocialProof";
 import { AiAssistantWidget } from "../components/AiAssistantWidget";
 import { FloatingActionButtons } from "../components/FloatingActionButtons";
-import { getAdminData } from "../data/adminStore";
+import { getAdminData, saveAdminData } from "../data/adminStore";
+import { supabase } from '../lib/supabase';
+import { isSiteAdmin } from '../lib/adminRole';
 import { applyTypography } from "../utils/typographyEngine";
 import { Language } from "../types";
 import { usePathname, useRouter } from "next/navigation";
@@ -35,11 +37,21 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   const activePage = pathname === "/" ? "home" : pathname.split("/")[1] || "home";
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem('xuanhien_admin_mode') === 'true') {
-        setIsAdminMode(true);
+    let active = true;
+    void supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      const isAdmin = isSiteAdmin(data.user);
+      setIsAdminMode(isAdmin);
+      if (!isAdmin) sessionStorage.removeItem('xuanhien_admin_mode');
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') {
+        setIsAdminMode(false);
+        setIsAdminOpen(false);
+        setActiveInlineField(null);
+        sessionStorage.removeItem('xuanhien_admin_mode');
       }
-    } catch (e) {}
+    });
     
     // Fetch fresh data from Supabase on initial load (fixes F5 stale data issue)
     import("../data/adminStore").then(({ loadAdminDataAsync, getAdminData }) => {
@@ -73,6 +85,8 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     window.addEventListener('supabase_realtime_update', handleUpdate);
     
     return () => {
+      active = false;
+      subscription.unsubscribe();
       window.removeEventListener('admin_data_updated', handleUpdate);
       window.removeEventListener('supabase_realtime_update', handleUpdate);
     };
@@ -84,9 +98,13 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     setActiveInlineField({ key, label, initialValue: currentValue });
   };
 
-  const handleSaveInlineField = (newValue: string) => {
-    // ... logic for saving inline field, adapted from App.tsx
-    setActiveInlineField(null);
+  const handleSaveInlineField = async (newValue: string) => {
+    if (!activeInlineField || !isAdminMode) return false;
+    const key = activeInlineField.key;
+    const data = getAdminData();
+    const saved = await saveAdminData({ ...data, general: { ...data.general, [key]: newValue } });
+    if (saved) setActiveInlineField(null);
+    return saved;
   };
 
   // Bỏ return null để Googlebot đọc được HTML (SEO)

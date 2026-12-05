@@ -2,13 +2,16 @@
 
 import { ArticleReaderModal } from "../../../components/ArticleReaderModal";
 import { useRouter } from "next/navigation";
+import type { Article } from "../../../types";
 
-export default function ArticlePageClient({ slug }: { slug: string }) {
+export default function ArticlePageClient({ article }: { article: Article }) {
   const router = useRouter();
   
   return (
     <ArticleReaderModal 
-      slug={slug}
+      slug={article.slug}
+      overrideArticle={article}
+      standalone
       lang="vi"
       onClose={() => router.push("/blog")}
     />

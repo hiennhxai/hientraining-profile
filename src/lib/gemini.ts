@@ -1,18 +1,23 @@
+'use server';
+
 import { GoogleGenAI, Type, Schema } from '@google/genai';
 import { CourseItem, ServiceItem, Article } from '../types';
+import { supabase } from './supabase';
+import { isSiteAdmin } from './adminRole';
+
+async function requireAdmin(token: string) {
+  if (!token) throw new Error('Vui lòng đăng nhập.');
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !isSiteAdmin(data.user)) throw new Error('Cần quyền quản trị để sử dụng tính năng này.');
+}
 
 let aiInstance: GoogleGenAI | null = null;
 
 const getAI = () => {
   if (!aiInstance) {
-    const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || "";
-    if (!apiKey) {
-      console.warn("Missing GEMINI_API_KEY. AI features will fail if used.");
-      // Provide a dummy key to prevent constructor crash, but API calls will fail
-      aiInstance = new GoogleGenAI({ apiKey: "MISSING_KEY" });
-    } else {
-      aiInstance = new GoogleGenAI({ apiKey });
-    }
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) throw new Error('Dịch vụ AI chưa được cấu hình.');
+    aiInstance = new GoogleGenAI({ apiKey });
   }
   return aiInstance;
 };
@@ -41,7 +46,7 @@ async function generateJsonContent<T>(prompt: string, schema: Schema, systemInst
   try {
     return JSON.parse(text) as T;
   } catch (error) {
-    console.error("Failed to parse Gemini response as JSON:", text);
+    console.error("Failed to parse Gemini response as JSON", error);
     throw new Error("Invalid JSON response from AI");
   }
 }
@@ -49,7 +54,8 @@ async function generateJsonContent<T>(prompt: string, schema: Schema, systemInst
 /**
  * Generate a new Course
  */
-export async function generateCourseWithAI(prompt: string): Promise<CourseItem> {
+export async function generateCourseWithAI(token: string, prompt: string): Promise<CourseItem> {
+  await requireAdmin(token);
   const schema: Schema = {
     type: Type.OBJECT,
     properties: {
@@ -95,7 +101,8 @@ export async function generateCourseWithAI(prompt: string): Promise<CourseItem> 
 /**
  * Generate a new Service
  */
-export async function generateServiceWithAI(prompt: string): Promise<ServiceItem> {
+export async function generateServiceWithAI(token: string, prompt: string): Promise<ServiceItem> {
+  await requireAdmin(token);
   const schema: Schema = {
     type: Type.OBJECT,
     properties: {
@@ -123,7 +130,8 @@ export async function generateServiceWithAI(prompt: string): Promise<ServiceItem
 /**
  * Generate a new Article
  */
-export async function generateArticleWithAI(prompt: string): Promise<Article> {
+export async function generateArticleWithAI(token: string, prompt: string): Promise<Article> {
+  await requireAdmin(token);
   const schema: Schema = {
     type: Type.OBJECT,
     properties: {
@@ -193,7 +201,8 @@ export async function generateArticleWithAI(prompt: string): Promise<Article> {
 /**
  * Rewrite existing text/HTML content
  */
-export async function rewriteContentWithAI(content: string, instructions?: string): Promise<string> {
+export async function rewriteContentWithAI(token: string, content: string, instructions?: string): Promise<string> {
+  await requireAdmin(token);
   const prompt = `
 Please rewrite and improve the following text/HTML content.
 Keep the existing HTML tags intact if there are any.
@@ -215,7 +224,8 @@ ${content}
 /**
  * Generate a detailed image prompt based on context
  */
-export async function generateImagePromptWithAI(context: string, style?: string): Promise<string> {
+export async function generateImagePromptWithAI(token: string, context: string, style?: string): Promise<string> {
+  await requireAdmin(token);
   const prompt = `
 You are an expert AI image prompt engineer. Based on the following article context, write a highly detailed, descriptive, and visually stunning image generation prompt in ENGLISH.
 

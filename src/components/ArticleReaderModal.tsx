@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Language, ArticleCategory, Article } from '../types';
 import { translations } from '../data/translations';
-import { getAdminData } from '../data/adminStore';
+import { useAdminData } from '../hooks/useAdminData';
 import { sanitizeHtml } from '../lib/sanitize';
 
 interface ArticleReaderModalProps {
@@ -9,6 +9,7 @@ interface ArticleReaderModalProps {
   lang: Language;
   onClose: () => void;
   overrideArticle?: Article | null;
+  standalone?: boolean;
 }
 
 const getCategoryInfo = (cat: ArticleCategory, isVi: boolean) => {
@@ -24,20 +25,22 @@ const getCategoryInfo = (cat: ArticleCategory, isVi: boolean) => {
   return map[cat];
 };
 
-export function ArticleReaderModal({ slug, lang, onClose, overrideArticle }: ArticleReaderModalProps) {
+export function ArticleReaderModal({ slug, lang, onClose, overrideArticle, standalone = false }: ArticleReaderModalProps) {
   const t = translations[lang];
-  const adminData = getAdminData();
-  const article = overrideArticle || (slug ? adminData.articles[slug] : null);
+  const adminData = useAdminData();
+  const article = overrideArticle || (slug ? adminData.articles[slug]
+    || Object.values(adminData.articles).find(item => item.slug === slug) : null);
   const isVi = lang === 'vi';
   const d = article ? (article[lang] || article.vi || article.en) : null;
 
   useEffect(() => {
+    if (standalone || !d) return;
+    const previousTitle = document.title;
     if (article && d) {
       document.body.classList.add('reader-lock');
       document.title = `${d.title} — MC Xuân Hiến Blog`;
     } else {
       document.body.classList.remove('reader-lock');
-      document.title = 'MC Xuân Hiến Blog';
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -49,10 +52,10 @@ export function ArticleReaderModal({ slug, lang, onClose, overrideArticle }: Art
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.classList.remove('reader-lock');
-      document.title = 'MC Xuân Hiến Blog';
+      document.title = previousTitle;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [slug, overrideArticle, onClose, article, d]);
+  }, [slug, overrideArticle, onClose, article, d, standalone]);
 
   if (!article || !d) return null;
 
@@ -62,16 +65,16 @@ export function ArticleReaderModal({ slug, lang, onClose, overrideArticle }: Art
     <>
       {/* SEO Title Handled via useEffect */}
       <div
-      className="fixed inset-0 z-[150] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn"
+      className={standalone ? 'flex justify-center p-3 sm:p-6' : 'fixed inset-0 z-[150] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn'}
       id="reader"
       onClick={(e) => {
-        if ((e.target as HTMLElement).id === 'reader') {
+        if (!standalone && e.target === e.currentTarget) {
           onClose();
         }
       }}
     >
       <div 
-        className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden relative animate-scaleUp text-slate-800"
+        className={`bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl flex flex-col overflow-hidden relative text-slate-800 ${standalone ? '' : 'max-h-[90vh] animate-scaleUp'}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Sticky Header */}
@@ -126,7 +129,7 @@ export function ArticleReaderModal({ slug, lang, onClose, overrideArticle }: Art
                 return <p key={bIdx} className="text-slate-700 leading-relaxed font-medium whitespace-pre-line">{block.content}</p>;
               }
               if (block.type === 'quote') {
-                return <div key={bIdx} className="border-l-4 border-orange-500 pl-4 py-2 my-6 text-slate-900 font-semibold italic bg-orange-50/40 rounded-r-lg">"{block.content}"</div>;
+                return <div key={bIdx} className="border-l-4 border-orange-500 pl-4 py-2 my-6 text-slate-900 font-semibold italic bg-orange-50/40 rounded-r-lg">&quot;{block.content}&quot;</div>;
               }
               if (block.type === 'image') {
                 return (

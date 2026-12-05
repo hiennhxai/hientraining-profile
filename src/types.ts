@@ -63,6 +63,8 @@ export interface CourseLesson {
 
 export interface CourseItem {
   id: string;
+  slug?: string;
+  price?: number;
   code: string;
   title: string;
   subtitle: string;
@@ -105,6 +107,7 @@ export interface SocialLinkItem {
 
 export interface ServiceItem {
   id: string;
+  slug?: string;
   iconName: string;
   title: string;
   description: string;

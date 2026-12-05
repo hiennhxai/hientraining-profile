@@ -802,31 +802,7 @@ const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes cache for regular users
 
 import { supabase } from '../lib/supabase';
 
-// Đồng bộ từ localStorage ngay khi nạp script để tránh F5 bị nạp font mặc định
-let currentAdminData: FullAdminData = (() => {
-  try {
-    const saved = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      return {
-        ...defaultAdminData,
-        ...parsed,
-        general: { ...defaultAdminData.general, ...(parsed.general || {}) },
-        courses: Array.isArray(parsed.courses) && parsed.courses.length > 0
-          ? [
-              ...parsed.courses,
-              ...defaultAdminData.courses.filter(dc => !parsed.courses.some((pc: any) => pc.id === dc.id))
-            ]
-          : defaultAdminData.courses,
-        resources: (parsed.resources && parsed.resources.length > 0) ? parsed.resources : defaultResources,
-        testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials : defaultTestimonials,
-      };
-    }
-  } catch (e) {
-    console.warn("Failed to load initial adminData from localStorage", e);
-  }
-  return defaultAdminData;
-})();
+let currentAdminData: FullAdminData = defaultAdminData;
 
 export function getAdminData(): FullAdminData {
   if (!currentAdminData.resources || currentAdminData.resources.length === 0) {
@@ -844,8 +820,12 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
       const isAdmin = sessionStorage.getItem('xuanhien_admin_mode') === 'true';
       if (!isAdmin && lastFetch && Date.now() - parseInt(lastFetch) < CACHE_TTL_MS) {
         // Cache is fresh, skip Supabase query to prevent DB overload
-        console.log("Using cached admin data (TTL 15m)");
-        return currentAdminData;
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          currentAdminData = { ...defaultAdminData, ...JSON.parse(saved) };
+          window.dispatchEvent(new Event('admin_data_updated'));
+          return currentAdminData;
+        }
       }
     }
 
@@ -862,7 +842,8 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
         currentAdminData = { ...defaultAdminData, ...JSON.parse(saved) };
       }
     } else if (data) {
-      let parsed = (data as any).data_json || data.data as Partial<FullAdminData>;
+      const value = data.data_json ?? data.data;
+      const parsed: Partial<FullAdminData> = (typeof value === 'string' ? JSON.parse(value) : value) ?? {};
       // LUẬT SẮT: Supabase là nguồn sự thật duy nhất. KHÔNG BAO GIỜ ghi đè dữ liệu Supabase bằng defaultAdminData.
       currentAdminData = {
         general: { ...defaultAdminData.general, ...(parsed.general || {}) },
@@ -937,12 +918,14 @@ export async function loadAdminDataAsync(subscribe: boolean = false, forceReload
 
 export async function saveAdminData(newData: FullAdminData): Promise<boolean> {
   try {
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('site_config')
       .update({ data: newData })
-      .eq('id', 1);
+      .eq('id', 1)
+      .select('id')
+      .maybeSingle();
 
-    if (error) {
+    if (error || !data) {
       console.error("Lỗi khi lưu lên Supabase:", error);
       return false;
     }
@@ -957,13 +940,6 @@ export async function saveAdminData(newData: FullAdminData): Promise<boolean> {
     return true;
   } catch (e: any) {
     console.error("Failed to save admin data to Supabase", e);
-    if (typeof window !== 'undefined') {
-      if (e?.code === '42501' || (e?.message && e.message.includes('row-level security'))) {
-          alert("🚨 LỖI BẢO MẬT SUPABASE (RLS): Dữ liệu CỦA BẠN CHƯA ĐƯỢC LƯU LÊN DATABASE!\n\nLý do: Row Level Security (RLS) của Supabase đang chặn quyền Ghi dữ liệu.\n\nCách xử lý:\n1. Vào trang quản trị Supabase của dự án này.\n2. Chọn phần Authentication -> Policies hoặc Table Editor -> site_config.\n3. Nhấn 'Disable RLS' cho bảng `site_config` hoặc thêm Policy cho phép UPDATE/INSERT.");
-      } else {
-          alert(`❌ LỖI LƯU DỮ LIỆU LÊN SUPABASE:\n${e?.message || 'Vui lòng kiểm tra tab Console (F12) để biết thêm chi tiết.'}\n\nDữ liệu của bạn chưa được lưu thành công!`);
-      }
-    }
     return false;
   }
 }

@@ -1,39 +1,26 @@
 import { Metadata } from 'next';
-import { createClient } from '@supabase/supabase-js';
+import { findService, siteOrigin } from '../../../lib/siteContent';
 import { redirect } from 'next/navigation';
 import ServicePageClient from './ServicePageClient';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-
-async function fetchService(slug: string) {
-  if (!supabaseUrl || !supabaseKey) return null;
-  const supabase = createClient(supabaseUrl, supabaseKey);
-  const { data } = await supabase.from('site_config').select('data').eq('id', 1).single();
-  if (data?.data?.services) {
-    return data.data.services.find((s: any) => s.slug === slug || s.id === slug);
-  }
-  return null;
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const service = await fetchService(slug);
+  const service = await findService(slug);
   
   if (!service) return { title: 'Không tìm thấy dịch vụ' };
 
   return {
     title: `${service.title} | Dịch Vụ Xuân Hiến`,
-    description: service.subtitle || service.title,
+    description: service.description || service.title,
     openGraph: {
-      images: [service.photos?.[0]?.url || 'https://hientraining.com/og-image.jpg'],
+      images: [service.thumbnailUrl || service.galleryPhotos?.[0] || '/og-image.jpg'],
     }
   };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = await fetchService(slug);
+  const service = await findService(slug);
 
   if (!service) {
     redirect('/services');
@@ -48,14 +35,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             "@context": "https://schema.org",
             "@type": "Service",
             "name": service.title,
-            "description": service.subtitle || service.title,
+            "description": service.description || service.title,
             "provider": {
               "@type": "Organization",
               "name": "MC Nguyễn Hồng Xuân Hiến — Media & Training Studio",
-              "sameAs": "https://hientraining.com/"
+              "sameAs": siteOrigin
             },
-            "image": service.photos?.[0]?.url || 'https://hientraining.com/og-image.jpg'
-          })
+            "image": service.thumbnailUrl || service.galleryPhotos?.[0] || '/og-image.jpg'
+          }).replace(/</g, '\\u003c')
         }}
       />
       <ServicePageClient service={service} />

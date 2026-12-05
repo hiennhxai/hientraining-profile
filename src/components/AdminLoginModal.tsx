@@ -2,6 +2,7 @@ import React, { useState, FormEvent } from 'react';
 import { Language } from '../types';
 import { Lock, ShieldCheck, X, KeyRound, UserCheck, AlertCircle, Loader } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { isSiteAdmin } from '../lib/adminRole';
 
 interface AdminLoginModalProps {
   isOpen: boolean;
@@ -34,8 +35,13 @@ export function AdminLoginModal({ isOpen, lang, onClose, onSuccess }: AdminLogin
       });
 
       if (error) throw error;
+
+      if (!isSiteAdmin(data.user)) {
+        await supabase.auth.signOut();
+        throw new Error('Tài khoản chưa được cấp quyền quản trị website.');
+      }
       
-      if (data.session || data.user) {
+      if (data.session) {
         setUsername('');
         setPassword('');
         onSuccess();

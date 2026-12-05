@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Article, CourseItem, ServiceItem, PhotoAlbumItem, BrandLogoItem, ArticleCategory, ResourceItem, ResourceCategory, ResourceFileType, LeadItem } from '../types';
 import { getAdminData, saveAdminData, resetAdminData, FullAdminData } from '../data/adminStore';
-import { supabase } from '../lib/supabase';
+import { supabase, getAccessToken } from '../lib/supabase';
 import { PhotoAlbumManager } from './PhotoAlbumManager';
 import { RichArticleBlockEditor } from './RichArticleBlockEditor';
 import { UniversalImagePickerModal } from './UniversalImagePickerModal';
@@ -250,7 +250,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
     if (!prompt) return;
     setIsAiLoading(true);
     try {
-      const newCourse = await generateCourseWithAI(prompt);
+      const newCourse = await generateCourseWithAI(await getAccessToken(), prompt);
       setData(prev => ({ ...prev, courses: [...prev.courses, newCourse] }));
       showNotification("Đã tạo khóa học bằng AI thành công!");
     } catch (err) {
@@ -264,7 +264,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
     if (!prompt) return;
     setIsAiLoading(true);
     try {
-      const newService = await generateServiceWithAI(prompt);
+      const newService = await generateServiceWithAI(await getAccessToken(), prompt);
       setData(prev => ({ ...prev, services: [...prev.services, newService] }));
       showNotification("Đã tạo dịch vụ bằng AI thành công!");
     } catch (err) {
@@ -278,7 +278,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
     if (!prompt) return;
     setIsAiLoading(true);
     try {
-      const newArticle = await generateArticleWithAI(prompt);
+      const newArticle = await generateArticleWithAI(await getAccessToken(), prompt);
       setData(prev => ({
         ...prev,
         articles: {
@@ -837,7 +837,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">Tiêu Đề Khối Đồng Hành (Default: "Hãy để tôi đồng hành...")</label>
+                    <label className="block font-bold text-slate-700 mb-1">Tiêu Đề Khối Đồng Hành (Default: &quot;Hãy để tôi đồng hành...&quot;)</label>
                     <input 
                       type="text" 
                       value={data.general.heroCtaText || ''} 
@@ -2290,7 +2290,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                           </div>
                         ) : (
                           <div className="text-[11px] text-slate-400 italic text-center py-2 bg-slate-50 rounded-lg border border-slate-200 font-medium">
-                            Chưa có ảnh nào trong album. Bấm "+ Thêm Ảnh" để tải thêm.
+                            Chưa có ảnh nào trong album. Bấm &quot;+ Thêm Ảnh&quot; để tải thêm.
                           </div>
                         )}
                       </div>
@@ -3396,7 +3396,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({ isOpen, onCl
                 <div className="text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
                   <Sparkles className="w-10 h-10 text-slate-300 mx-auto mb-3" />
                   <h4 className="text-slate-500 font-bold">Chưa có lời chứng thực nào</h4>
-                  <p className="text-slate-400 text-xs mt-1">Bấm "Thêm Đánh Giá Mới" để bắt đầu cập nhật Feedback.</p>
+                  <p className="text-slate-400 text-xs mt-1">Bấm &quot;Thêm Đánh Giá Mới&quot; để bắt đầu cập nhật Feedback.</p>
                 </div>
               )}
             </div>

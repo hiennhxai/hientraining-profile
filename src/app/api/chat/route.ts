@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
 
     // SECURITY FIX: Ưu tiên GEMINI_API_KEY (server-only, không có NEXT_PUBLIC_)
     // Biến NEXT_PUBLIC_ bị nhúng vào JS client → bị lộ cho người dùng
-    const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY || "";
+    const apiKey = process.env.GEMINI_API_KEY || "";
     if (!apiKey) {
       return NextResponse.json({ error: 'Chat service unavailable.' }, { status: 500 });
     }

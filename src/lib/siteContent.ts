@@ -1,0 +1,48 @@
+import { cache } from 'react';
+import { supabase } from './supabase';
+import { defaultAdminData, type FullAdminData } from '../data/adminStore';
+import type { Article } from '../types';
+
+export const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hientraining.com').origin;
+
+export const getSiteContent = cache(async () => {
+  const { data, error } = await supabase.from('site_config').select('*').eq('id', 1).single();
+  let config: Partial<FullAdminData> = {};
+  if (!error && data) {
+    const value = data.data_json ?? data.data;
+    try {
+      config = (typeof value === 'string' ? JSON.parse(value) : value) ?? {};
+    } catch (error) {
+      console.error('Could not read site configuration', error);
+    }
+  }
+
+  const savedCourses = Array.isArray(config.courses) ? config.courses : [];
+  const courses = [...savedCourses, ...defaultAdminData.courses.filter(course => !savedCourses.some(saved => saved.id === course.id))];
+  const savedArticles = config.articles;
+  const articles = savedArticles && Object.keys(savedArticles).length ? savedArticles : defaultAdminData.articles;
+  const articleEntries: [string, Article][] = Array.isArray(articles)
+    ? articles.filter(article => typeof article?.slug === 'string').map(article => [article.slug, article])
+    : Object.entries(articles);
+
+  return {
+    courses,
+    services: Array.isArray(config.services) ? config.services : defaultAdminData.services,
+    articleEntries: articleEntries.filter(([, article]) => Boolean(article?.vi || article?.en)),
+  };
+});
+
+export const findCourse = cache(async (slug: string) => {
+  const { courses } = await getSiteContent();
+  return courses.find(course => course.id === slug || course.slug === slug);
+});
+
+export const findService = cache(async (slug: string) => {
+  const { services } = await getSiteContent();
+  return services.find(service => service.id === slug || service.slug === slug);
+});
+
+export const findArticle = cache(async (slug: string) => {
+  const { articleEntries } = await getSiteContent();
+  return articleEntries.find(([key, article]) => key === slug || article.slug === slug)?.[1];
+});
