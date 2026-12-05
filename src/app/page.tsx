@@ -1,52 +1,45 @@
-"use client";
+import { HeroSection } from '../components/HeroSection';
+import { BrandMarquee } from '../components/BrandMarquee';
+import { BlogTopicLinks } from '../components/BlogTopicLinks';
+import { StatsBar } from '../components/StatsBar';
+import { CoursesSection } from '../components/CoursesSection';
+import { TestimonialCarousel } from '../components/TestimonialCarousel';
+import { FaqSection } from '../components/FaqSection';
+import { ContactSection } from '../components/ContactSection';
+import { getSiteContent } from '../lib/siteContent';
 
-import { useState } from "react";
-import { HeroSection } from "../components/HeroSection";
-import { BrandMarquee } from "../components/BrandMarquee";
-import { BlogTopicLinks } from "../components/BlogTopicLinks";
-import { StatsBar } from "../components/StatsBar";
-import { CoursesSection } from "../components/CoursesSection";
-import { TestimonialCarousel } from "../components/TestimonialCarousel";
-import { ContactSection } from "../components/ContactSection";
-import { useAdminData } from "../hooks/useAdminData";
-import { Language } from "../types";
-import { useRouter } from "next/navigation";
-
-export default function HomePage() {
-  const [lang, setLang] = useState<Language>("vi");
-  const { testimonials } = useAdminData();
-  const router = useRouter();
-  
-  // Note: Admin Mode and Inline Edit logic will be handled later
-  const isAdminMode = false;
-  const isEditActive = false;
+export default async function HomePage() {
+  const { general, courses, brandLogos, testimonials } = await getSiteContent();
 
   return (
     <>
-      <HeroSection 
-        lang={lang} 
-        onSelectCourse={(c) => router.push(`/course/${c.id}`)}
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
+      <HeroSection
+        lang="vi"
+        initialGeneral={general}
       />
-      <BrandMarquee lang={lang} />
-      <StatsBar 
-        lang={lang}
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
+      <BrandMarquee
+        lang="vi"
+        initialLogos={brandLogos}
+        initialDuration={general.marqueeDuration}
       />
-      <CoursesSection 
-        lang={lang}
+      <StatsBar
+        lang="vi"
+        initialGeneral={general}
+        initialCourses={courses}
+      />
+      <CoursesSection
+        lang="vi"
+        initialCourses={courses}
       />
       <BlogTopicLinks />
-      <TestimonialCarousel 
-        lang={lang}
+      <TestimonialCarousel
+        lang="vi"
         testimonials={testimonials}
       />
-      <ContactSection 
-        lang={lang}
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
+      <FaqSection pagePath="/" />
+      <ContactSection
+        lang="vi"
+        initialGeneral={general}
       />
     </>
   );

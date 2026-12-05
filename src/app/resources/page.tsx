@@ -1,32 +1,23 @@
-"use client";
-import { useState } from "react";
-import { SubPageHeader } from "../../components/SubPageHeader";
-import { ResourceLibrarySection } from "../../components/ResourceLibrarySection";
-import { SubPageBottomCta } from "../../components/SubPageBottomCta";
-import { Language } from "../../types";
+import { SubPageHeader } from '../../components/SubPageHeader';
+import { ResourceLibrarySection } from '../../components/ResourceLibrarySection';
+import { SubPageBottomCta } from '../../components/SubPageBottomCta';
+import { getSiteContent } from '../../lib/siteContent';
 
-export default function ResourcesPage() {
-  const [lang] = useState<Language>("vi");
-  const isAdminMode = false;
-  const isEditActive = false;
+export default async function ResourcesPage() {
+  const { resources } = await getSiteContent();
 
   return (
     <>
-      <SubPageHeader 
+      <SubPageHeader
         title="Kho Tài Liệu & Biểu Mẫu Thực Chiến"
-        lang={lang}
+        lang="vi"
       />
-      <ResourceLibrarySection 
-        lang={lang}
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
+      <ResourceLibrarySection
+        lang="vi"
+        initialResources={resources}
         isSubpage={true}
       />
-      <SubPageBottomCta 
-        lang={lang} 
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
-      />
+      <SubPageBottomCta lang="vi" />
     </>
   );
 }

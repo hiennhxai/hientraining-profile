@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
@@ -10,16 +12,17 @@ import { Phone, Mail, Award, CheckCircle2, ChevronRight, Mic, Video, Sparkles, H
 
 interface HeroSectionProps {
   lang: Language;
+  initialGeneral?: any;
   onSelectCourse?: (course: any) => void;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
 }
 
-export function HeroSection({ lang, onSelectCourse, isEditActive = false, onEditField }: HeroSectionProps) {
+export function HeroSection({ lang, initialGeneral, onSelectCourse, isEditActive = false, onEditField }: HeroSectionProps) {
   const t = translations[lang];
   const isVi = lang === 'vi';
   const [showVideo, setShowVideo] = useState(false);
-  const [gen, setGen] = useState(getAdminData().general);
+  const [gen, setGen] = useState(() => initialGeneral || getAdminData().general);
 
   useEffect(() => {
     const handleUpdate = () => setGen(getAdminData().general);

@@ -17,7 +17,7 @@ export const articles: Record<string, Article> = {
       "dek": "Phân tích tâm lý người xem khi vào phòng live: Họ nhìn bạn như một người bán hàng, chuyên gia, hay một người giải trí?",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/nguoi-livestream-la-ai.jpg",
+      "coverImage": "/images/blog/nguoi-livestream-la-ai.webp",
       "body": [
         { "t": "p", "c": "Khi phiên live bắt đầu, bạn chỉ có đúng 3 giây vàng ngọc để giữ chân khán giả trước khi ngón tay cái của họ lướt qua màn hình một cách vô tình. Trong 3 giây sinh tử đó, câu hỏi đặt ra không phải là 'Bạn đang bán sản phẩm gì?', mà là: <strong>'Trong mắt họ, bạn là ai?'</strong>. Nếu bạn xuất hiện với một vẻ mặt mệt mỏi, kịch bản gào thét báo giá như một chiếc máy bán hàng tự động vô hồn, 99% khách hàng sẽ rời đi ngay lập tức. Khách hàng ngày nay bị 'bội thực' quảng cáo, họ mua hàng bằng cảm xúc, bằng sự đồng điệu và bằng niềm tin, chứ không chỉ vì sản phẩm rẻ hơn vài nghìn đồng." },
         { "t": "h", "sn": "01", "c": "Bản chất của Livestream: Không phải là Bán, mà là 'Trình diễn và Giải quyết vấn đề'" },
@@ -54,7 +54,7 @@ export const articles: Record<string, Article> = {
       "dek": "Analyzing audience psychology: Do they see you as a seller, an expert, or an entertainer?",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/nguoi-livestream-la-ai.jpg",
+      "coverImage": "/images/blog/nguoi-livestream-la-ai.webp",
       "body": [
         {
           "t": "p",
@@ -113,7 +113,7 @@ export const articles: Record<string, Article> = {
       "dek": "Hướng dẫn công thức 3 điểm sáng (Key, Fill, Backlight) chuẩn Studio chuyên nghiệp chỉ trong 30 phút thao tác.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/setup-anh-sang-livestream-30-phut.jpg",
+      "coverImage": "/images/blog/setup-anh-sang-livestream-30-phut.webp",
       "body": [
         {
           "t": "p",
@@ -189,7 +189,7 @@ export const articles: Record<string, Article> = {
       "dek": "Step-by-step guide to the classic 3-point lighting formula (Key, Fill, Backlight) for professional studio results.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/setup-anh-sang-livestream-30-phut.jpg",
+      "coverImage": "/images/blog/setup-anh-sang-livestream-30-phut.webp",
       "body": [
         {
           "t": "p",
@@ -244,7 +244,7 @@ export const articles: Record<string, Article> = {
       "dek": "Top micro thu âm dưới 3 triệu đồng hỗ trợ cắm trực tiếp Type-C/Lightning cho điện thoại lọc ồn cực nét.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/micro-livestream-3-trieu-xin-nhat.jpg",
+      "coverImage": "/images/blog/micro-livestream-3-trieu-xin-nhat.webp",
       "body": [
   {
     "t": "p",
@@ -309,7 +309,7 @@ export const articles: Record<string, Article> = {
       "dek": "Top wireless mics under $130 with direct Type-C/Lightning plug-and-play and active noise cancellation.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/micro-livestream-3-trieu-xin-nhat.jpg",
+      "coverImage": "/images/blog/micro-livestream-3-trieu-xin-nhat.webp",
       "body": [
         {
           "t": "p",
@@ -364,7 +364,7 @@ export const articles: Record<string, Article> = {
       "dek": "Làm chủ nỗi sợ ống kính, loại bỏ hiện tượng đơ lưỡi, hoảng sợ khi đối diện với hàng ngàn mắt xem trực tiếp.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/bi-quyet-quan-tri-su-tu-tin.jpg",
+      "coverImage": "/images/blog/bi-quyet-quan-tri-su-tu-tin.webp",
       "body": [
   {
     "t": "p",
@@ -421,7 +421,7 @@ export const articles: Record<string, Article> = {
       "dek": "Conquer camera anxiety, eliminate mumbling, and stay composed in front of thousands of live viewers.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/bi-quyet-quan-tri-su-tu-tin.jpg",
+      "coverImage": "/images/blog/bi-quyet-quan-tri-su-tu-tin.webp",
       "body": [
         {
           "t": "p",
@@ -476,7 +476,7 @@ export const articles: Record<string, Article> = {
       "dek": "Cách thiết lập hệ thống 2 đến 3 camera quay cận/quay rộng kết nối CamLink 4K qua OBS Studio để chuyển cảnh mượt như TV.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/goc-may-multi-cam-obs-pro.jpg",
+      "coverImage": "/images/blog/goc-may-multi-cam-obs-pro.webp",
       "body": [
   {
     "t": "p",
@@ -537,7 +537,7 @@ export const articles: Record<string, Article> = {
       "dek": "Connect multiple cameras for wide and close-up angles smoothly switched via OBS Studio like broadcast TV.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/goc-may-multi-cam-obs-pro.jpg",
+      "coverImage": "/images/blog/goc-may-multi-cam-obs-pro.webp",
       "body": [
         {
           "t": "p",
@@ -592,7 +592,7 @@ export const articles: Record<string, Article> = {
       "dek": "Công thức kịch bản 60 phút bao gồm: Mở màn tạo tương tác -> Giới thiệu ưu đãi -> Phân tích tính năng -> Hướng dẫn đặt hàng.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/kich-ban-livestream-tiktok.jpg",
+      "coverImage": "/images/blog/kich-ban-livestream-tiktok.webp",
       "body": [
   {
     "t": "p",
@@ -656,7 +656,7 @@ export const articles: Record<string, Article> = {
       "dek": "Master the 60-minute live script formula: Engagement Hook -> Flash Deal -> Product Demo -> Urgency Push.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/kich-ban-livestream-tiktok.jpg",
+      "coverImage": "/images/blog/kich-ban-livestream-tiktok.webp",
       "body": [
         {
           "t": "p",
@@ -711,7 +711,7 @@ export const articles: Record<string, Article> = {
       "dek": "Phân tích 4 chỉ số cốt lõi quyết định việc TikTok đổ traffic mắt xem vào phòng live của bạn.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/giai-ma-thuat-toan-tiktok-shop-2026.jpg",
+      "coverImage": "/images/blog/giai-ma-thuat-toan-tiktok-shop-2026.webp",
       "body": [
   {
     "t": "p",
@@ -770,7 +770,7 @@ export const articles: Record<string, Article> = {
       "dek": "Understand the 4 key metrics TikTok uses to feed massive traffic into your live room.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/giai-ma-thuat-toan-tiktok-shop-2026.jpg",
+      "coverImage": "/images/blog/giai-ma-thuat-toan-tiktok-shop-2026.webp",
       "body": [
         {
           "t": "p",
@@ -829,7 +829,7 @@ export const articles: Record<string, Article> = {
       "dek": "Bí quyết lựa chọn công suất Watt, chỉ số CRI > 95 và dạng Softbox phù hợp với từng khuôn mặt nam/nữ.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/cach-chon-den-key-light-hoan-hao.jpg",
+      "coverImage": "/images/blog/cach-chon-den-key-light-hoan-hao.webp",
       "body": [
   {
     "t": "p",
@@ -885,7 +885,7 @@ export const articles: Record<string, Article> = {
       "dek": "Select Wattage, CRI > 95, and softbox diffusers tailored to skin tones and studio space.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/cach-chon-den-key-light-hoan-hao.jpg",
+      "coverImage": "/images/blog/cach-chon-den-key-light-hoan-hao.webp",
       "body": [
         {
           "t": "p",
@@ -940,7 +940,7 @@ export const articles: Record<string, Article> = {
       "dek": "Bắt bệnh và khắc phục lỗi tiếng vỡ (clipping), tiếng trễ (delay latency), dính tạp âm và vọng tiếng (echo).",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/loi-am-thanh-thuong-gap-khi-live.jpg",
+      "coverImage": "/images/blog/loi-am-thanh-thuong-gap-khi-live.webp",
       "body": [
         {
           "t": "p",
@@ -1014,7 +1014,7 @@ export const articles: Record<string, Article> = {
       "dek": "Fix audio clipping, latency delays, background noise, and echo rooms effectively.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/loi-am-thanh-thuong-gap-khi-live.jpg",
+      "coverImage": "/images/blog/loi-am-thanh-thuong-gap-khi-live.webp",
       "body": [
         {
           "t": "p",
@@ -1073,7 +1073,7 @@ export const articles: Record<string, Article> = {
       "dek": "Lộ trình 30 ngày định hình phong cách cá nhân, xây dựng tệp fan trung thành và kiếm tiền bền vững trên TikTok.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/xay-dung-thuong-hieu-ca-nhan-tu-con-so-0.jpg",
+      "coverImage": "/images/blog/xay-dung-thuong-hieu-ca-nhan-tu-con-so-0.webp",
       "body": [
   {
     "t": "p",
@@ -1137,7 +1137,7 @@ export const articles: Record<string, Article> = {
       "dek": "A 30-day roadmap to define your unique persona, grow loyal fans, and monetize sustainably.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/xay-dung-thuong-hieu-ca-nhan-tu-con-so-0.jpg",
+      "coverImage": "/images/blog/xay-dung-thuong-hieu-ca-nhan-tu-con-so-0.webp",
       "body": [
         {
           "t": "p",
@@ -1192,7 +1192,7 @@ export const articles: Record<string, Article> = {
       "dek": "Chiến thuật mở màn phòng live ấn tượng, loại bỏ thói quen lướt qua của khán giả chỉ trong 5 giây đầu.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/bi-quyet-giu-chan-nguoi-xem-5-phut-dau.jpg",
+      "coverImage": "/images/blog/bi-quyet-giu-chan-nguoi-xem-5-phut-dau.webp",
       "body": [
   {
     "t": "p",
@@ -1261,7 +1261,7 @@ export const articles: Record<string, Article> = {
       "dek": "Hook strategies to stop viewers from swiping away in the first critical 5 seconds.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/bi-quyet-giu-chan-nguoi-xem-5-phut-dau.jpg",
+      "coverImage": "/images/blog/bi-quyet-giu-chan-nguoi-xem-5-phut-dau.webp",
       "body": [
         {
           "t": "p",
@@ -1316,7 +1316,7 @@ export const articles: Record<string, Article> = {
       "dek": "Từng bước tải, cài đặt thông số Bitrate, Resolution, Audio sample rate chuẩn đét cho OBS Studio.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/huong-dan-dung-obs-studio-cho-nguoi-moi.jpg",
+      "coverImage": "/images/blog/huong-dan-dung-obs-studio-cho-nguoi-moi.webp",
       "body": [
         {
           "t": "p",
@@ -1402,7 +1402,7 @@ export const articles: Record<string, Article> = {
       "dek": "Step-by-step setup guide for Bitrate, Resolution, and Hardware Encoders in OBS Studio.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/huong-dan-dung-obs-studio-cho-nguoi-moi.jpg",
+      "coverImage": "/images/blog/huong-dan-dung-obs-studio-cho-nguoi-moi.webp",
       "body": [
         {
           "t": "p",
@@ -1457,7 +1457,7 @@ export const articles: Record<string, Article> = {
       "dek": "Nghệ thuật bài trí phông nền studio có chiều sâu, kết hợp đèn LED RGB thanh lịch với chi phí tối ưu.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/cach-trang-tri-background-livestream-hut-mat.jpg",
+      "coverImage": "/images/blog/cach-trang-tri-background-livestream-hut-mat.webp",
       "body": [
   {
     "t": "p",
@@ -1509,7 +1509,7 @@ export const articles: Record<string, Article> = {
       "dek": "Design a deep, cinematic background with RGB accent lights on a reasonable budget.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/cach-trang-tri-background-livestream-hut-mat.jpg",
+      "coverImage": "/images/blog/cach-trang-tri-background-livestream-hut-mat.webp",
       "body": [
         {
           "t": "p",
@@ -1564,7 +1564,7 @@ export const articles: Record<string, Article> = {
       "dek": "Tuyệt chiêu lật ngược tình thế khi gặp Antifan ném đá, sự cố rớt mạng hoặc nói vấp trên sóng trực tiếp.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/ky-nang-xu-ly-tinh-huong-khi-dang-live.jpg",
+      "coverImage": "/images/blog/ky-nang-xu-ly-tinh-huong-khi-dang-live.webp",
       "body": [
   {
     "t": "p",
@@ -1627,7 +1627,7 @@ export const articles: Record<string, Article> = {
       "dek": "Master the art of flipping haters, recovering from tech failures, and maintaining absolute composure.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/ky-nang-xu-ly-tinh-huong-khi-dang-live.jpg",
+      "coverImage": "/images/blog/ky-nang-xu-ly-tinh-huong-khi-dang-live.webp",
       "body": [
         {
           "t": "p",
@@ -1678,7 +1678,7 @@ export const articles: Record<string, Article> = {
       "dek": "So sánh thực tế các dòng Soundcard phổ biến và đáng tin cậy: Focusrite Scarlett, Yamaha AG03, Icon Upod Pro, Maonocaster.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/review-cac-loai-soundcard-livestream-tot-nhat.jpg",
+      "coverImage": "/images/blog/review-cac-loai-soundcard-livestream-tot-nhat.webp",
       "body": [
   {
     "t": "p",
@@ -1745,7 +1745,7 @@ export const articles: Record<string, Article> = {
       "dek": "Comparing Focusrite Scarlett, Yamaha AG03 Mk2, Icon Upod Pro, and Maonocaster for live audio.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/review-cac-loai-soundcard-livestream-tot-nhat.jpg",
+      "coverImage": "/images/blog/review-cac-loai-soundcard-livestream-tot-nhat.webp",
       "body": [
         {
           "t": "p",
@@ -1800,7 +1800,7 @@ export const articles: Record<string, Article> = {
       "dek": "Kỹ thuật biến tính năng sản phẩm khô khan thành những câu chuyện đầy cảm xúc chạm đến trái tim người nghe.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/nghe-thuat-ke-chuyen-storytelling-trong-ban-hang.jpg",
+      "coverImage": "/images/blog/nghe-thuat-ke-chuyen-storytelling-trong-ban-hang.webp",
       "body": [
   {
     "t": "p",
@@ -1852,7 +1852,7 @@ export const articles: Record<string, Article> = {
       "dek": "Turn dry product specifications into emotional stories that resonate deeply with buyers.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/nghe-thuat-ke-chuyen-storytelling-trong-ban-hang.jpg",
+      "coverImage": "/images/blog/nghe-thuat-ke-chuyen-storytelling-trong-ban-hang.webp",
       "body": [
         {
           "t": "p",
@@ -1907,7 +1907,7 @@ export const articles: Record<string, Article> = {
       "dek": "Các thiết lập mạng LAN khép kín, lựa chọn nhà mạng và thông số Upload Speed để luồng live 4K ổn định.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/cach-toi-uu-bang-thong-mang-khi-livestream.jpg",
+      "coverImage": "/images/blog/cach-toi-uu-bang-thong-mang-khi-livestream.webp",
       "body": [
   {
     "t": "p",
@@ -1962,7 +1962,7 @@ export const articles: Record<string, Article> = {
       "dek": "Configure dedicated LAN lines, upload bandwidth speeds, and fallback routing for 4K streaming.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/cach-toi-uu-bang-thong-mang-khi-livestream.jpg",
+      "coverImage": "/images/blog/cach-toi-uu-bang-thong-mang-khi-livestream.webp",
       "body": [
         {
           "t": "p",
@@ -2017,7 +2017,7 @@ export const articles: Record<string, Article> = {
       "dek": "Cách thiết lập chiến dịch TikTok Live Ads đẩy mắt xem đúng đối tượng khách hàng có khả năng chốt đơn cao.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/bi-quyet-chay-quang-cao-livestream-hieu-qua.jpg",
+      "coverImage": "/images/blog/bi-quyet-chay-quang-cao-livestream-hieu-qua.webp",
       "body": [
   {
     "t": "p",
@@ -2073,7 +2073,7 @@ export const articles: Record<string, Article> = {
       "dek": "Master Live Shopping Ads targeting strategies to pump high-intent buyers into your stream.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/bi-quyet-chay-quang-cao-livestream-hieu-qua.jpg",
+      "coverImage": "/images/blog/bi-quyet-chay-quang-cao-livestream-hieu-qua.webp",
       "body": [
         {
           "t": "p",
@@ -2128,7 +2128,7 @@ export const articles: Record<string, Article> = {
       "dek": "Tổng hợp các từ khóa cấm, hành vi vi phạm chính sách dẫn đến bị tắt tiếng, bóp tương tác hoặc cấm kênh.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/nhung-dieu-cam-ky-khi-livestream-tren-tiktok.jpg",
+      "coverImage": "/images/blog/nhung-dieu-cam-ky-khi-livestream-tren-tiktok.webp",
       "body": [
   {
     "t": "p",
@@ -2193,7 +2193,7 @@ export const articles: Record<string, Article> = {
       "dek": "Avoid banned keywords, brand copyright flags, and underage appearances to protect your account.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/nhung-dieu-cam-ky-khi-livestream-tren-tiktok.jpg",
+      "coverImage": "/images/blog/nhung-dieu-cam-ky-khi-livestream-tren-tiktok.webp",
       "body": [
         {
           "t": "p",
@@ -2248,7 +2248,7 @@ export const articles: Record<string, Article> = {
       "dek": "Chuyển đổi tư duy từ bán hàng truyền thống sang sáng tạo nội dung số - Chìa khóa sinh tồn năm 2026.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/tu-duy-kinh-doanh-thuc-chien-tren-nen-tang-so.jpg",
+      "coverImage": "/images/blog/tu-duy-kinh-doanh-thuc-chien-tren-nen-tang-so.webp",
       "body": [
   {
     "t": "p",
@@ -2315,7 +2315,7 @@ export const articles: Record<string, Article> = {
       "dek": "Transition from traditional offline retail to content-driven digital commerce seamlessly.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/tu-duy-kinh-doanh-thuc-chien-tren-nen-tang-so.jpg",
+      "coverImage": "/images/blog/tu-duy-kinh-doanh-thuc-chien-tren-nen-tang-so.webp",
       "body": [
         {
           "t": "p",
@@ -2370,7 +2370,7 @@ export const articles: Record<string, Article> = {
       "dek": "So sánh Webcam, Điện thoại, và Máy ảnh Mirrorless. Bao nhiêu tiền thì đủ để có chất lượng hình ảnh sắc nét?",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/chon-mua-camera-livestream-tu-a-toi-z.jpg",
+      "coverImage": "/images/blog/chon-mua-camera-livestream-tu-a-toi-z.webp",
       "body": [
   {
     "t": "p",
@@ -2430,7 +2430,7 @@ export const articles: Record<string, Article> = {
       "dek": "Comparing Smartphones, 4K Webcams, and Mirrorless Cameras. How much should you really spend?",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/chon-mua-camera-livestream-tu-a-toi-z.jpg",
+      "coverImage": "/images/blog/chon-mua-camera-livestream-tu-a-toi-z.webp",
       "body": [
         {
           "t": "p",
@@ -2485,7 +2485,7 @@ export const articles: Record<string, Article> = {
       "dek": "Studio Livestream không phải là chi phí, nó là tài sản đầu tư sinh lời nhanh nhất trong thập kỷ này.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/tai-sao-can-setup-studio-bai-ban.jpg",
+      "coverImage": "/images/blog/tai-sao-can-setup-studio-bai-ban.webp",
       "body": [
   {
     "t": "p",
@@ -2545,7 +2545,7 @@ export const articles: Record<string, Article> = {
       "dek": "A Livestream Studio isn't an expense; it is the highest ROI asset investment of this decade.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/tai-sao-can-setup-studio-bai-ban.jpg",
+      "coverImage": "/images/blog/tai-sao-can-setup-studio-bai-ban.webp",
       "body": [
         {
           "t": "p",
@@ -2600,7 +2600,7 @@ export const articles: Record<string, Article> = {
       "dek": "Chi tiết lộ trình 90 phút cho ngày live đầu tiên: Test máy, làm quen ống kính, và mồi khách hàng đầu tiên.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/kich-ban-khai-truong-phien-live-dau-tien.jpg",
+      "coverImage": "/images/blog/kich-ban-khai-truong-phien-live-dau-tien.webp",
       "body": [
   {
     "t": "p",
@@ -2652,7 +2652,7 @@ export const articles: Record<string, Article> = {
       "dek": "A precise 90-minute roadmap to survive your first broadcast, overcome stage fright, and break the ice.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/kich-ban-khai-truong-phien-live-dau-tien.jpg",
+      "coverImage": "/images/blog/kich-ban-khai-truong-phien-live-dau-tien.webp",
       "body": [
         {
           "t": "p",
@@ -2707,7 +2707,7 @@ export const articles: Record<string, Article> = {
       "dek": "Sử dụng bánh xe màu sắc (Color Wheel) để phối ánh sáng Đỏ - Lục - Lam tạo ra chiều sâu điện ảnh.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/cac-nguyen-tac-phoi-mau-anh-sang.jpg",
+      "coverImage": "/images/blog/cac-nguyen-tac-phoi-mau-anh-sang.webp",
       "body": [
   {
     "t": "p",
@@ -2767,7 +2767,7 @@ export const articles: Record<string, Article> = {
       "dek": "Use the Color Wheel and RGB lighting to inject Hollywood-level depth and mood into your streams.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/cac-nguyen-tac-phoi-mau-anh-sang.jpg",
+      "coverImage": "/images/blog/cac-nguyen-tac-phoi-mau-anh-sang.webp",
       "body": [
         {
           "t": "p",
@@ -2822,7 +2822,7 @@ export const articles: Record<string, Article> = {
       "dek": "Bài tập luyện hơi thở bụng, phát âm tròn vành rõ chữ và điều khiển tông giọng trầm ấm cuốn hút.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/giong-noi-quyen-luc-trong-livestream.jpg",
+      "coverImage": "/images/blog/giong-noi-quyen-luc-trong-livestream.webp",
       "body": [
   {
     "t": "p",
@@ -2885,7 +2885,7 @@ export const articles: Record<string, Article> = {
       "dek": "Master diaphragmatic breathing, clear articulation, and powerful vocal projection.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/giong-noi-quyen-luc-trong-livestream.jpg",
+      "coverImage": "/images/blog/giong-noi-quyen-luc-trong-livestream.webp",
       "body": [
         {
           "t": "p",
@@ -2940,7 +2940,7 @@ export const articles: Record<string, Article> = {
       "dek": "Khám phá lý do vì sao livestream theo cảm tính dễ thất bại. Hướng dẫn cách học livestream bài bản giúp bạn tự tin trước ống kính và chốt đơn hiệu quả.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/tam-quan-trong-cua-viec-hoc-livestream.jpg",
+      "coverImage": "/images/blog/tam-quan-trong-cua-viec-hoc-livestream.webp",
       "body": [
   {
     "t": "p",
@@ -2994,37 +2994,37 @@ export const articles: Record<string, Article> = {
       "dek": "Discover why emotional, unstructured livestreaming fails and how proper training builds confidence and sales.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/tam-quan-trong-cua-viec-hoc-livestream.jpg",
+      "coverImage": "/images/blog/tam-quan-trong-cua-viec-hoc-livestream.webp",
       "body": [
         {
           "t": "p",
-          "c": "Tens of thousands of amateurs turn on their cameras daily, delusionally thinking that 'just talking loud' equals sales. The reality? 99% end the stream in humiliating defeat with zero orders. Livestreaming in 2026 is no longer a playground for luck or instinct. It is a ruthless battlefield, and if you deploy without rigorous training, you are merely cannon fodder for your competitors."
+          "c": "Many beginners turn on their cameras hoping that speaking loudly and listing discounts will automatically bring orders. In practice, unstructured livestreams often struggle to hold viewers' attention. Livestreaming today combines communication, presentation, and technical clarity—and preparing systematically helps you build trust with your audience right from the first session."
         },
         {
           "t": "h",
           "sn": "01",
-          "c": "The Curse of Instinctive Failure"
+          "c": "Why Unstructured Livestreaming Feels Exhausting"
         },
         {
           "t": "p",
-          "c": "When you face the lens with an empty head and zero scripting, you default to incoherent rambling. Modern consumers are merciless; they will swipe away in under 3 seconds if they aren't caught by a bloodthirsty Hook. The camera multiplies your flaws by ten—your shifting eyes, timid body language, and pathetic energy levels will instantly repulse the audience."
+          "c": "When you face the lens without a clear outline, it is easy to ramble or lose focus. Viewers typically decide within the first few seconds whether to stay. Thoughtful pacing, warm eye contact, and clear lighting make your message far easier to follow and trust."
         },
         {
           "t": "h",
           "sn": "02",
-          "c": "The Dominance of Formal Training"
+          "c": "The Value of Structured 1-on-1 Coaching"
         },
         {
           "t": "p",
-          "c": "Professional Livestream training is not about learning cheap sales tricks. It is about becoming a 'Psychological Director'. Rigorous coaching forcefully installs core operational modules into your brain: Engineering a hypnotic, non-stop broadcast flow, mastering pacing to aggressively escalate the audience's emotional state, and executing live crisis management on the fly."
+          "c": "Professional livestream training is not about pushy sales scripts. It is about guiding the conversation clearly and genuinely: organizing a steady broadcast flow, mastering voice pacing, presenting product value honestly, and handling unexpected questions calmly."
         },
         {
           "t": "p",
-          "c": "Only when equipped with a structured Framework can you dissect consumer insights in real-time, launching lethal offers at the exact moment their rational defenses drop, transforming a small stream of 50 viewers into a ruthless, inventory-clearing machine."
+          "c": "With a practical framework tailored to your strengths, even a modest live room of 30 to 50 engaged viewers can build meaningful customer relationships and sustainable sales."
         },
         {
           "t": "quote",
-          "c": "Streaming on instinct is suicide. Streaming with strategy is a massacre of the competition!"
+          "c": "Preparation replaces anxiety with composure—allowing your genuine expertise to shine on camera."
         }
       ]
     }
@@ -3045,7 +3045,7 @@ export const articles: Record<string, Article> = {
       "dek": "Khám phá vì sao một giọng nói được rèn luyện bài bản lại giúp bạn tự tin giao tiếp, xây dựng thiện cảm và tạo dựng niềm tin bền vững.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "Đọc 3 phút",
-      "coverImage": "/images/blog/voice_training_cover.jpg",
+      "coverImage": "/images/blog/voice_training_cover.webp",
       "body": [
   {
     "t": "p",
@@ -3109,7 +3109,7 @@ export const articles: Record<string, Article> = {
       "dek": "Discover why a professionally trained voice holds vastly more power in sales and building rapport compared to your everyday speaking voice.",
       "role": "Specialist Trainer & Livestream Producer",
       "readTime": "3 min read",
-      "coverImage": "/images/blog/voice_training_cover.jpg",
+      "coverImage": "/images/blog/voice_training_cover.webp",
       "body": [
         {
           "t": "p",

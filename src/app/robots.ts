@@ -1,13 +1,31 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { siteOrigin } from '../lib/siteContent';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/'], // Chặn Bot crawl API nội bộ để tiết kiệm băng thông
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/api/'],
+      },
+      {
+        userAgent: [
+          'Googlebot',
+          'Bingbot',
+          'OAI-SearchBot',
+          'GPTBot',
+          'ChatGPT-User',
+          'PerplexityBot',
+          'Google-Extended',
+          'ClaudeBot',
+          'Applebot-Extended',
+        ],
+        allow: ['/', '/llms.txt', '/llms-full.txt', '/rss.xml'],
+        disallow: ['/api/'],
+      },
+    ],
+    host: siteOrigin,
     sitemap: `${siteOrigin}/sitemap.xml`,
   };
 }

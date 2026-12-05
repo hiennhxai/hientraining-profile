@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect, useCallback } from 'react';
 import { TestimonialItem, Language } from '../types';
 import { translations } from '../data/translations';

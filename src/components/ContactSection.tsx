@@ -14,14 +14,17 @@ import { trackConsultationLead } from './MarketingTags';
 interface ContactSectionProps {
   lang: Language;
   initialService?: string;
+  initialGeneral?: any;
+  isSubpage?: boolean;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
 }
 
-export function ContactSection({ lang, initialService = '', isEditActive = false, onEditField }: ContactSectionProps) {
+export function ContactSection({ lang, initialService = '', initialGeneral, isSubpage = false, isEditActive = false, onEditField }: ContactSectionProps) {
   const fieldId = useId();
   const t = translations[lang];
   const isVi = lang === 'vi';
+  const HeadingTag = isSubpage ? 'h1' : 'h2';
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showBookingForm, setShowBookingForm] = useState(false);
@@ -31,7 +34,10 @@ export function ContactSection({ lang, initialService = '', isEditActive = false
     name: '', phone: '', email: '', service: initialService, note: '',
     bookingDate: '', bookingTime: '', meetingType: 'Online', meetingLocation: ''
   });
-  const [adminData, setAdminData] = useState(getAdminData());
+  const [adminData, setAdminData] = useState(() => {
+    const base = getAdminData();
+    return initialGeneral ? { ...base, general: { ...base.general, ...initialGeneral } } : base;
+  });
   const gen = adminData.general;
   const hasInitialOption = [...(adminData.courses || []), ...(adminData.services || [])].some(item => item.title === initialService);
 
@@ -152,9 +158,9 @@ export function ContactSection({ lang, initialService = '', isEditActive = false
                 label="Sửa Tiêu Đề Khối Đồng Hành"
                 onEdit={() => triggerEdit('heroCtaText', 'Tiêu Đề Khối Đồng Hành', gen.heroCtaText || t.ct_title)}
               >
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                   {gen.heroCtaText || t.ct_title}
-                </h2>
+                </HeadingTag>
               </EditableWrapper>
 
               <EditableWrapper

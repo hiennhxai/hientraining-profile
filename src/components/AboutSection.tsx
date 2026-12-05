@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Language } from '../types';
@@ -9,6 +11,8 @@ import { Heart, Users, Mic, Sparkles, Award, History, Tv, Video, ChevronLeft, Ch
 
 interface AboutSectionProps {
   lang: Language;
+  initialGeneral?: any;
+  isSubpage?: boolean;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
 }
@@ -33,10 +37,11 @@ function getEmbedUrl(url: string) {
   }
   return url;
 }
-export function AboutSection({ lang, isEditActive = false, onEditField }: AboutSectionProps) {
+export function AboutSection({ lang, initialGeneral, isSubpage = false, isEditActive = false, onEditField }: AboutSectionProps) {
   const t = translations[lang];
   const isVi = lang === 'vi';
-  const [gen, setGen] = useState(getAdminData().general);
+  const [gen, setGen] = useState(() => initialGeneral || getAdminData().general);
+  const HeadingTag = isSubpage ? 'h1' : 'h2';
 
   useEffect(() => {
     const handleUpdate = () => setGen(getAdminData().general);
@@ -110,7 +115,7 @@ export function AboutSection({ lang, isEditActive = false, onEditField }: AboutS
             label="Sửa Tiêu Đề Về Tôi"
             onEdit={() => triggerEdit('storyTitle', 'Tiêu Đề Về Tôi', gen.storyTitle || t.a_title)}
           >
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{gen.storyTitle || t.a_title}</h2>
+            <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{gen.storyTitle || t.a_title}</HeadingTag>
           </EditableWrapper>
 
           <EditableWrapper

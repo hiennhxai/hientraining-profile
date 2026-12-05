@@ -29,8 +29,13 @@ export const getSiteContent = cache(async () => {
   return {
     general: { ...defaultAdminData.general, ...config.general },
     courses,
-    services: Array.isArray(config.services) ? config.services : defaultAdminData.services,
+    services: Array.isArray(config.services) && config.services.length > 0 ? config.services : defaultAdminData.services,
     articleEntries: articleEntries.filter(([, article]) => Boolean(article?.vi || article?.en)),
+    resources: Array.isArray(config.resources) && config.resources.length > 0 ? config.resources : (defaultAdminData.resources || []),
+    projects: config.projects || defaultAdminData.projects,
+    testimonials: Array.isArray(config.testimonials) && config.testimonials.length > 0 ? config.testimonials : (defaultAdminData.testimonials || []),
+    socialLinks: Array.isArray(config.socialLinks) && config.socialLinks.length > 0 ? config.socialLinks : defaultAdminData.socialLinks,
+    brandLogos: Array.isArray(config.brandLogos) && config.brandLogos.length > 0 ? config.brandLogos : defaultAdminData.brandLogos,
   };
 });
 

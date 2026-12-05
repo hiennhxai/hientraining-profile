@@ -7,6 +7,7 @@ import { getAdminData } from '../data/adminStore';
 import { blogCards, type BlogCard } from '../data/blogTopics';
 import { translations } from '../data/translations';
 import { EditableWrapper } from './EditableWrapper';
+import { OptimizedFillImage } from './OptimizedImage';
 import { ArrowUpRight, Filter, ArrowUpDown, Clock, Sparkles, X } from 'lucide-react';
 
 interface BlogSectionProps {
@@ -48,6 +49,7 @@ export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage
   
   const t = translations[lang];
   const isVi = lang === 'vi';
+  const HeadingTag = isSubpage ? 'h1' : 'h2';
 
   useEffect(() => {
     const handleUpdate = () => {
@@ -118,9 +120,9 @@ export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage
               label="Sửa Tiêu Đề Bài Viết"
               onEdit={() => triggerEdit('blogTitle', 'Tiêu Đề Bài Viết Kiến Thức', t.bl_title)}
             >
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                 {t.bl_title}
-              </h2>
+              </HeadingTag>
             </EditableWrapper>
 
             <EditableWrapper
@@ -234,14 +236,16 @@ export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage
                   {/* Slim Horizontal Banner Thumbnail Image (1/2 Height of 16:9 = aspect-[32/9]) */}
                   <div className="relative aspect-[32/9] sm:aspect-[3.2/1] w-full overflow-hidden bg-slate-950">
                     {coverImg ? (
-                      <img loading="lazy" decoding="async" src={coverImg}
+                      <OptimizedFillImage
+                        src={coverImg}
                         alt={articleData.title}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-tr from-slate-900 to-slate-800 flex items-center justify-center p-3">
                         <span className="text-[10px] font-extrabold text-orange-400 tracking-wider uppercase font-mono">
-                          XUÂN HIẾN MEDIA
+                          HIẾN TRAINING
                         </span>
                       </div>
                     )}

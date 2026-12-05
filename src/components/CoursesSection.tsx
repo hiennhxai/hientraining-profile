@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { useState, useEffect, useCallback } from 'react';
 import { CourseItem, Language } from '../types';
@@ -5,6 +7,7 @@ import { getAdminData } from '../data/adminStore';
 import { translations } from '../data/translations';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { EditableWrapper } from './EditableWrapper';
+import { OptimizedFillImage } from './OptimizedImage';
 import { sanitizeHtml } from '../lib/sanitize';
 import { BookOpen, CheckCircle, ChevronRight, Phone, Sparkles, ChevronLeft } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -12,14 +15,16 @@ import AutoScroll from 'embla-carousel-auto-scroll';
 
 interface CoursesSectionProps {
   lang: Language;
+  initialCourses?: CourseItem[];
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   layout?: 'carousel' | 'grid';
   isSubpage?: boolean;
 }
 
-export function CoursesSection({ lang, isEditActive = false, onEditField, layout = 'carousel', isSubpage = false }: CoursesSectionProps) {
-  const [courses, setCourses] = useState<CourseItem[]>(getAdminData().courses);
+export function CoursesSection({ lang, initialCourses, isEditActive = false, onEditField, layout = 'carousel', isSubpage = false }: CoursesSectionProps) {
+  const [courses, setCourses] = useState<CourseItem[]>(() => initialCourses && initialCourses.length > 0 ? initialCourses : getAdminData().courses);
+  const HeadingTag = isSubpage ? 'h1' : 'h2';
   const t = translations[lang];
   const isVi = lang === 'vi';
 
@@ -67,7 +72,7 @@ export function CoursesSection({ lang, isEditActive = false, onEditField, layout
               label="Sửa Tiêu Đề Khóa Học"
               onEdit={() => triggerEdit('coursesTitle', 'Tiêu Đề Các Khóa Học', t.cs_title)}
             >
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{t.cs_title}</h2>
+              <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{t.cs_title}</HeadingTag>
             </EditableWrapper>
 
             <EditableWrapper
@@ -104,8 +109,11 @@ export function CoursesSection({ lang, isEditActive = false, onEditField, layout
                   
                   {/* 16:9 Aspect Ratio Thumbnail Banner */}
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
-                    <img loading="lazy" decoding="async" src={thumbUrl} 
+                    <OptimizedFillImage
+                      src={thumbUrl}
                       alt={course.title}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
+                      priority={idx < 2}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
@@ -205,8 +213,11 @@ export function CoursesSection({ lang, isEditActive = false, onEditField, layout
                           
                           {/* 16:9 Aspect Ratio Thumbnail Banner */}
                           <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
-                            <img loading="lazy" decoding="async" src={thumbUrl} 
+                            <OptimizedFillImage
+                              src={thumbUrl}
                               alt={course.title}
+                              sizes="(max-width: 768px) 85vw, 380px"
+                              priority={idx < 2}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />

@@ -22,7 +22,6 @@ export function SubPageHeader({ lang, title }: SubPageHeaderProps) {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{isVi ? 'Quay lại Trang Chủ' : 'Back to Home'}</span>
         </Link>
-        {title && <h1 className="sr-only">{title}</h1>}
       </div>
     </div>
   );

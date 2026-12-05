@@ -107,6 +107,9 @@ export function FloatingActionButtons({ lang, onToggleLang, isEditActive, onEdit
     };
 
     setTranslationCookie(targetLang);
+    if (targetLang === 'en') {
+      (window as Window & { __loadGoogleTranslate?: () => void }).__loadGoogleTranslate?.();
+    }
     
     // First attempt: trigger DOM event via legacy HTMLEvents (which Google Translate often expects)
     const selectField = document.querySelector('.goog-te-combo') as HTMLSelectElement;

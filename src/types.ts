@@ -25,6 +25,17 @@ export type BodyBlock =
   | { t: 'list'; items: string[] }
   | { t: 'img'; url: string; caption?: string };
 
+export interface ArticleFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ArticleComparisonTable {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface ArticleTranslation {
   title: string;
   dek: string;
@@ -32,6 +43,9 @@ export interface ArticleTranslation {
   readTime: string;
   context?: string;
   coverImage?: string;
+  quickAnswer?: string;
+  comparisonTable?: ArticleComparisonTable;
+  faqs?: ArticleFaqItem[];
   blocks?: any[];
   body?: BodyBlock[];
 }

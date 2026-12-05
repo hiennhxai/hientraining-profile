@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect, useMemo } from 'react';
 import { Language, ResourceItem } from '../types';
 import { defaultResources, getAdminData } from '../data/adminStore';
@@ -11,6 +13,7 @@ import { LeadCaptureModal } from './LeadCaptureModal';
 
 interface ResourceLibrarySectionProps {
   lang: Language;
+  initialResources?: ResourceItem[];
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   isSubpage?: boolean;
@@ -32,8 +35,9 @@ const getFileTypeBadge = (fileTypeStr: string) => {
   return { label: fileTypeStr || 'FILE DOWNLOAD', bg: 'bg-slate-100 text-slate-800 border-slate-300', icon: ExternalLink };
 };
 
-export function ResourceLibrarySection({ lang, isEditActive = false, onEditField, isSubpage = false }: ResourceLibrarySectionProps) {
-  const [savedResources, setResources] = useState<ResourceItem[]>(getAdminData().resources || []);
+export function ResourceLibrarySection({ lang, initialResources, isEditActive = false, onEditField, isSubpage = false }: ResourceLibrarySectionProps) {
+  const [savedResources, setResources] = useState<ResourceItem[]>(() => initialResources && initialResources.length > 0 ? initialResources : (getAdminData().resources || []));
+  const HeadingTag = isSubpage ? 'h1' : 'h2';
   const resources = useMemo(() => {
     const published = savedResources.filter(resource => !(
       resource.title === 'Tuyệt Mật Nhân Tính' && resource.description?.startsWith('Mô tả chi tiết nội dung tài liệu, hướng dẫn sử dụng hoặc mật khẩu truy cập')
@@ -149,9 +153,9 @@ export function ResourceLibrarySection({ lang, isEditActive = false, onEditField
               label="Sửa Tiêu Đề Kho Tài Liệu"
               onEdit={() => triggerEdit('resourceTitle', 'Tiêu Đề Kho Tài Liệu', 'Tài Liệu & Biểu Mẫu Thực Chiến')}
             >
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                 {isVi ? 'Tài Liệu & Biểu Mẫu Thực Chiến' : 'Practical Resources & Templates'}
-              </h2>
+              </HeadingTag>
             </EditableWrapper>
 
             <p className="text-slate-600 text-sm mt-1">

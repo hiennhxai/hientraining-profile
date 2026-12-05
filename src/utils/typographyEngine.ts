@@ -58,6 +58,11 @@ export function getFontOption(input?: string): FontOption | undefined {
  */
 export function loadGoogleFont(fontInput: string) {
   if (!fontInput) return;
+  const normalized = fontInput.toLowerCase().trim();
+  // Self-hosted via next/font/google in RootLayout — skip external Google Fonts request
+  if (normalized === 'montserrat' || normalized === 'lora' || normalized === 'fira code' || normalized === 'fira-code') {
+    return;
+  }
 
   const fontOpt = getFontOption(fontInput);
   const googleFamily = fontOpt ? fontOpt.googleFontFamily : fontInput.trim().split(' ')[0].replace(/\+/g, '');
@@ -89,10 +94,14 @@ export function applyTypography(headingFont: string = 'Montserrat', bodyFont: st
   loadGoogleFont(bodyFont || 'Lora');
   loadGoogleFont(monoFont || 'Fira Code');
 
+  const hCss = hFamily.toLowerCase() === 'montserrat' ? `var(--font-next-heading), 'Montserrat', sans-serif` : `'${hFamily}', sans-serif`;
+  const bCss = bFamily.toLowerCase() === 'lora' ? `var(--font-next-body), 'Lora', Georgia, serif` : `'${bFamily}', Georgia, serif`;
+  const mCss = mFamily.toLowerCase() === 'fira code' ? `var(--font-next-mono), 'Fira Code', monospace` : `'${mFamily}', monospace`;
+
   // Set CSS root variables
-  document.documentElement.style.setProperty('--disp', `'${hFamily}', sans-serif`);
-  document.documentElement.style.setProperty('--body', `'${bFamily}', Georgia, serif`);
-  document.documentElement.style.setProperty('--mono', `'${mFamily}', monospace`);
+  document.documentElement.style.setProperty('--disp', hCss);
+  document.documentElement.style.setProperty('--body', bCss);
+  document.documentElement.style.setProperty('--mono', mCss);
   
   if (sizeScale && sizeScale !== 100) {
     document.documentElement.style.fontSize = `${(sizeScale / 100) * 100}%`;
@@ -110,18 +119,18 @@ export function applyTypography(headingFont: string = 'Montserrat', bodyFont: st
 
   dynamicStyleEl.innerHTML = `
     :root {
-      --disp: '${hFamily}', sans-serif !important;
-      --body: '${bFamily}', sans-serif !important;
-      --mono: '${mFamily}', monospace !important;
+      --disp: ${hCss} !important;
+      --body: ${bCss} !important;
+      --mono: ${mCss} !important;
     }
     body, button, input, textarea, select {
-      font-family: '${bFamily}', sans-serif !important;
+      font-family: ${bCss} !important;
     }
     h1, h2, h3, h4, h5, h6, .font-extrabold, .font-black, .font-bold, .font-display, [class*="font-extrabold"], [class*="font-bold"] {
-      font-family: '${hFamily}', sans-serif !important;
+      font-family: ${hCss} !important;
     }
     .font-mono, [class*="font-mono"] {
-      font-family: '${mFamily}', monospace !important;
+      font-family: ${mCss} !important;
     }
   `;
 }

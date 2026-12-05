@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { ServiceItem, Language } from '../types';
@@ -5,10 +7,12 @@ import { getAdminData } from '../data/adminStore';
 import { translations } from '../data/translations';
 import { ServiceGalleryModal } from './ServiceGalleryModal';
 import { EditableWrapper } from './EditableWrapper';
+import { OptimizedFillImage } from './OptimizedImage';
 import { Headphones, Video, Tv, Mic, Award, ArrowRight, ImageIcon, Sparkles } from 'lucide-react';
 
 interface ServicesSectionProps {
   lang: Language;
+  initialServices?: ServiceItem[];
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   isSubpage?: boolean;
@@ -22,8 +26,9 @@ const iconMap: Record<string, any> = {
   Award,
 };
 
-export function ServicesSection({ lang, isEditActive = false, onEditField, isSubpage = false }: ServicesSectionProps) {
-  const [services, setServices] = useState<ServiceItem[]>(getAdminData().services);
+export function ServicesSection({ lang, initialServices, isEditActive = false, onEditField, isSubpage = false }: ServicesSectionProps) {
+  const [services, setServices] = useState<ServiceItem[]>(() => initialServices && initialServices.length > 0 ? initialServices : getAdminData().services);
+  const HeadingTag = isSubpage ? 'h1' : 'h2';
   const t = translations[lang];
   const isVi = lang === 'vi';
 
@@ -50,7 +55,7 @@ export function ServicesSection({ lang, isEditActive = false, onEditField, isSub
               label="Sửa Tiêu Đề Dịch Vụ"
               onEdit={() => triggerEdit('servicesTitle', 'Tiêu Đề Dịch Vụ', t.sv_title)}
             >
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{t.sv_title}</h2>
+              <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{t.sv_title}</HeadingTag>
             </EditableWrapper>
 
             <EditableWrapper
@@ -92,8 +97,11 @@ export function ServicesSection({ lang, isEditActive = false, onEditField, isSub
                   onEdit={() => triggerEdit(`service_${s.id}_thumbnailUrl`, `URL Ảnh Thumbnail Dịch Vụ ${s.title}`, thumbUrl)}
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
-                    <img loading="lazy" decoding="async" src={thumbUrl} 
+                    <OptimizedFillImage
+                      src={thumbUrl}
                       alt={s.title}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                      priority={idx < 2}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />

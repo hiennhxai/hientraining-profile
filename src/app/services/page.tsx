@@ -1,32 +1,38 @@
-"use client";
-import { useState } from "react";
-import { SubPageHeader } from "../../components/SubPageHeader";
-import { ServicesSection } from "../../components/ServicesSection";
-import { SubPageBottomCta } from "../../components/SubPageBottomCta";
-import { Language } from "../../types";
+import { SubPageHeader } from '../../components/SubPageHeader';
+import { ServicesSection } from '../../components/ServicesSection';
+import { SubPageBottomCta } from '../../components/SubPageBottomCta';
+import { JsonLd } from '../../components/JsonLd';
+import { seoText } from '../../lib/seo';
+import { getSiteContent, siteOrigin } from '../../lib/siteContent';
 
-export default function ServicesPage() {
-  const [lang] = useState<Language>("vi");
-  const isAdminMode = false;
-  const isEditActive = false;
+export default async function ServicesPage() {
+  const { services } = await getSiteContent();
 
   return (
     <>
-      <SubPageHeader 
+      <JsonLd nodes={[
+        {
+          '@type': 'ItemList',
+          '@id': `${siteOrigin}/services#list`,
+          name: 'Dịch Vụ Tư Vấn Setup Studio & Sản Xuất Livestream',
+          itemListElement: services.map((service, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: seoText(service.title),
+            url: `${siteOrigin}/service/${encodeURIComponent(service.id)}`,
+          })),
+        },
+      ]} />
+      <SubPageHeader
         title="Dịch Vụ Studio & Truyền Thông"
-        lang={lang}
+        lang="vi"
       />
-      <ServicesSection 
-        lang={lang}
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
+      <ServicesSection
+        lang="vi"
+        initialServices={services}
         isSubpage={true}
       />
-      <SubPageBottomCta 
-        lang={lang} 
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
-      />
+      <SubPageBottomCta lang="vi" />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { SocialLinkItem } from '../types';
 import { siteOrigin } from './siteContent';
 
 export const siteName = 'Hiến Training';
@@ -7,42 +8,70 @@ export const personId = `${siteOrigin}/#xuan-hien`;
 
 export const publicPages = {
   '/': {
-    title: 'Đào tạo kỹ năng 1 kèm 1 & Studio Livestream',
-    description: 'Học dẫn chương trình, luyện giọng và livestream 1 kèm 1 cùng MC Xuân Hiến. Hiến Training tư vấn setup và sản xuất livestream tại TP.HCM và online.',
+    title: 'Đào Tạo MC, Luyện Giọng & Livestream 1 Kèm 1 — MC Xuân Hiến',
+    description: 'Đồng hành 1 kèm 1 thực hành MC dẫn chương trình, luyện giọng nói, quản trị sự tự tin và livestream bán hàng cùng MC Xuân Hiến. Tư vấn setup studio tại TP.HCM & Online.',
   },
   '/about': {
-    title: 'Giới thiệu MC Nguyễn Hồng Xuân Hiến',
-    description: 'Tìm hiểu kinh nghiệm dẫn chương trình truyền hình, đào tạo kỹ năng và sản xuất livestream của MC Nguyễn Hồng Xuân Hiến.',
+    title: 'Giới Thiệu MC Nguyễn Hồng Xuân Hiến — Hành Trình & Triết Lý Đào Tạo',
+    description: 'Tìm hiểu hành trình hơn 10 năm dẫn chương trình truyền hình (Á quân TV Face 2017), đào tạo kỹ năng 1 kèm 1 và 8+ năm tư vấn setup studio livestream của MC Xuân Hiến.',
   },
   '/courses': {
-    title: 'Khóa học kỹ năng 1 kèm 1 tại TP.HCM và online',
-    description: 'Xem các khóa học MC, luyện giọng, bán hàng livestream, setup studio và kỹ năng ứng dụng AI. Tìm lộ trình học 1 kèm 1 phù hợp cùng Hiến Training.',
+    title: 'Khóa Học MC, Luyện Giọng & Livestream 1 Kèm 1 tại TP.HCM & Online',
+    description: 'Lộ trình học kèm 1-1 cá nhân hóa: Luyện giọng nói truyền cảm, kỹ năng MC sự kiện, bán hàng livestream đa nền tảng và kỹ thuật setup studio thực tế cùng MC Xuân Hiến.',
   },
   '/resources': {
-    title: 'Tài liệu học viên và mẫu kịch bản livestream',
-    description: 'Khám phá kho tài liệu thực hành của Hiến Training, gồm ebook, biểu mẫu và tài liệu liên quan đến kỹ năng và livestream.',
+    title: 'Kho Tài Liệu Luyện Giọng, Mẫu Kịch Bản & Checklist Livestream Miễn Phí',
+    description: 'Tải miễn phí biểu mẫu kịch bản livestream bán hàng, bài tập luyện hơi thở giọng nói và checklist thiết bị phòng studio thực hành do Hiến Training biên soạn.',
   },
   '/services': {
-    title: 'Dịch vụ setup studio và sản xuất livestream tại TP.HCM',
-    description: 'Xem các dịch vụ tư vấn setup studio, triển khai livestream và sản xuất nội dung truyền thông của Hiến Training. Liên hệ để trao đổi về dự án.',
+    title: 'Dịch Vụ Tư Vấn Setup Phòng Studio & Sản Xuất Livestream tại TP.HCM',
+    description: 'Khảo sát, thiết kế ánh sáng, âm thanh, camera, cấu hình OBS Multi-cam cho phòng studio tại nhà hoặc doanh nghiệp ở TP.HCM và vận hành phiên livestream chỉn chu.',
   },
   '/projects': {
-    title: 'Dự án MC, truyền thông và livestream',
-    description: 'Xem các dự án và hình ảnh hoạt động dẫn chương trình, sản xuất nội dung và livestream của MC Xuân Hiến và Hiến Training.',
+    title: 'Dự Án Dẫn Chương Trình, Đào Tạo & Setup Studio Thực Tế',
+    description: 'Tổng hợp các dự án truyền hình, sự kiện doanh nghiệp, khóa huấn luyện kỹ năng và không gian phòng studio livestream do MC Xuân Hiến trực tiếp thực hiện.',
   },
   '/blog': {
-    title: 'Kiến thức MC, luyện giọng và livestream',
-    description: 'Đọc bài hướng dẫn và kinh nghiệm thực hành về dẫn chương trình, giọng nói, bán hàng livestream và xây dựng nội dung.',
+    title: 'Cẩm Nang Luyện Giọng, Kỹ Năng MC & Kỹ Thuật Setup Livestream',
+    description: 'Chia sẻ kinh nghiệm thực tế về luyện giọng nói, giữ sự tự tin trước ống kính, xây dựng kịch bản TikTok Shop, chỉnh đèn ánh sáng, micro và OBS Studio.',
   },
   '/contact': {
-    title: 'Liên hệ tư vấn khóa học và dịch vụ studio',
-    description: 'Liên hệ Hiến Training để được tư vấn lộ trình đào tạo 1 kèm 1 hoặc trao đổi về dự án studio và livestream tại TP.HCM và online.',
+    title: 'Đăng Ký Tư Vấn Lộ Trình Học 1 Kèm 1 & Khảo Sát Studio',
+    description: 'Kết nối trực tiếp cùng MC Xuân Hiến để được tư vấn lộ trình học MC, luyện giọng 1 kèm 1 hoặc khảo sát giải pháp lắp đặt phòng studio livestream tại TP.HCM và Online.',
   },
   '/quyen-rieng-tu': {
-    title: 'Quyền riêng tư',
-    description: 'Cách Hiến Training sử dụng thông tin tư vấn, đặt lịch và đăng ký tải tài liệu, cùng cách liên hệ về dữ liệu của bạn.',
+    title: 'Chính Sách Quyền Riêng Tư & Bảo Mật Thông Tin',
+    description: 'Cam kết bảo mật thông tin cá nhân khi đăng ký tư vấn khóa học, đặt lịch khảo sát studio và tải tài liệu học tập tại Hiến Training.',
   },
 } as const;
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const coreFaqs: FaqItem[] = [
+  {
+    question: 'Người hướng nội, hay run và chưa từng đứng trước ống kính có học 1 kèm 1 được không?',
+    answer: 'Hoàn toàn phù hợp. Hơn 70% học viên tại Hiến Training là chủ doanh nghiệp, chuyên gia và người có xu hướng hướng nội. Hình thức kèm 1-1 kín đáo giúp bạn thoải mái thực hành, sửa từng nhịp thở, ánh mắt và cách diễn đạt tự nhiên, điềm đạm mà không bị áp lực đám đông hay lối nói hô hào gượng gạo.',
+  },
+  {
+    question: 'Khóa học luyện giọng nói và kỹ năng livestream 1 kèm 1 kéo dài bao lâu và học ở đâu?',
+    answer: 'Mỗi lộ trình thường gồm 5 đến 8 buổi thực hành chuyên sâu (tùy mục tiêu cụ thể của học viên). Bạn có thể chọn học trực tiếp (Offline 1-1) tại phòng Studio ở TP. Hồ Chí Minh để làm quen thiết bị thật, hoặc học trực tuyến (Online 1-1) qua Zoom/Google Meet với bài tập thu âm, quay video chỉnh sửa chi tiết sau từng buổi.',
+  },
+  {
+    question: 'Phòng nhỏ tại nhà (dưới 10–15m²) có thể setup góc quay video và livestream đẹp, âm thanh sạch không?',
+    answer: 'Hoàn toàn làm được với chi phí hợp lý nếu chọn đúng thiết bị. Khi tư vấn setup studio, Xuân Hiến khảo sát diện tích thực tế, độ vang âm và hướng sáng để bố trí đèn Key Light gọn gàng, micro định hướng lọc tạp âm và nền bối cảnh có chiều sâu, tránh mua thừa thiết bị đắt tiền không cần thiết.',
+  },
+  {
+    question: 'Sự khác biệt khi đồng hành cùng MC Xuân Hiến tại Hiến Training là gì?',
+    answer: 'Bạn được đồng hành trực tiếp bởi người làm nghề thực tế ở cả hai mảng: hơn 10 năm kinh nghiệm MC truyền hình (Á quân TV Face 2017, cộng tác cùng 14+ đài truyền hình) và hơn 8 năm trực tiếp thiết kế kỹ thuật phòng studio (ánh sáng, âm thanh, camera, OBS). Nhờ đó, bạn giải quyết đồng bộ cả giọng nói, phong thái lẫn chất lượng hình ảnh và âm thanh lên sóng.',
+  },
+  {
+    question: 'Làm thế nào để biết mình nên bắt đầu từ luyện giọng, học kịch bản livestream hay setup phòng quay trước?',
+    answer: 'Bạn chỉ cần liên hệ qua Zalo/Hotline 0813 13 13 85 hoặc điền biểu mẫu tư vấn trên website. Xuân Hiến sẽ trao đổi ngắn để lắng nghe hiện trạng giọng nói, mục tiêu công việc và không gian sẵn có của bạn, từ đó gợi ý lộ trình thiết thực và tiết kiệm nhất.',
+  },
+];
 
 export function seoText(value?: string) {
   return value?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() || '';
@@ -61,29 +90,74 @@ export function seoImage(value?: string) {
   return new URL('/og-image.jpg', siteOrigin).href;
 }
 
-export function pageMetadata({ path, title, description, image, article }: {
+export function extractSameAsUrls(socialLinks?: SocialLinkItem[], extras?: (string | undefined)[]) {
+  const candidates = [
+    ...(socialLinks || []).map(item => item?.url),
+    ...(extras || []),
+  ];
+  const valid = new Set<string>();
+  for (const raw of candidates) {
+    if (!raw || typeof raw !== 'string') continue;
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    try {
+      const parsed = new URL(trimmed);
+      if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname !== 'www.hientraining.com' && parsed.hostname !== 'hientraining.com') {
+        valid.add(parsed.href);
+      }
+    } catch {
+      // Ignore invalid URLs
+    }
+  }
+  return [...valid];
+}
+
+export function faqSchema(items: FaqItem[], idUrl?: string) {
+  return {
+    '@type': 'FAQPage',
+    ...(idUrl ? { '@id': `${idUrl}#faq` } : {}),
+    mainEntity: items.map(item => ({
+      '@type': 'Question',
+      name: seoText(item.question),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: seoText(item.answer),
+      },
+    })),
+  };
+}
+
+export function pageMetadata({ path, title, description, image, article, keywords }: {
   path: string;
   title: string;
   description: string;
   image?: string;
-  article?: { publishedTime?: string; authors?: string[] };
+  article?: { publishedTime?: string; modifiedTime?: string; authors?: string[]; tags?: string[] };
+  keywords?: string[];
 }): Metadata {
-  const pageTitle = `${seoText(title)} | ${siteName}`;
-  const summary = seoText(description) || seoText(title);
+  const cleanTitle = seoText(title);
+  const pageTitle = cleanTitle.includes(siteName) ? cleanTitle : `${cleanTitle} | ${siteName}`;
+  const summary = seoText(description) || cleanTitle;
   const url = new URL(path, siteOrigin).href;
   const imageUrl = seoImage(image);
 
   return {
     title: pageTitle,
     description: summary,
-    alternates: { canonical: url },
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
+    alternates: {
+      canonical: url,
+      types: {
+        'application/rss+xml': `${siteOrigin}/rss.xml`,
+      },
+    },
     openGraph: {
       title: pageTitle,
       description: summary,
       url,
       siteName,
       locale: 'vi_VN',
-      images: [{ url: imageUrl, alt: seoText(title) }],
+      images: [{ url: imageUrl, alt: cleanTitle }],
       ...(article ? { type: 'article' as const, ...article } : { type: 'website' as const }),
     },
     twitter: {
@@ -96,11 +170,16 @@ export function pageMetadata({ path, title, description, image, article }: {
 }
 
 export function breadcrumb(parent: '/blog' | '/courses' | '/services', label: string, path: string) {
+  const parentNames: Record<'/blog' | '/courses' | '/services', string> = {
+    '/blog': 'Góc kiến thức',
+    '/courses': 'Khóa học 1 kèm 1',
+    '/services': 'Dịch vụ Studio & Livestream',
+  };
   return {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { name: 'Trang chủ', path: '/' },
-      { name: publicPages[parent].title, path: parent },
+      { name: parentNames[parent], path: parent },
       { name: seoText(label), path },
     ].map((item, index) => ({
       '@type': 'ListItem',

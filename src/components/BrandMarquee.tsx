@@ -1,13 +1,24 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { Language, BrandLogoItem } from '../types';
 import { getAdminData } from '../data/adminStore';
 
 interface BrandMarqueeProps {
   lang: Language;
+  initialLogos?: BrandLogoItem[];
+  initialDuration?: number;
 }
 
-export function BrandMarquee({ lang }: BrandMarqueeProps) {
-  const [adminData, setAdminData] = useState(getAdminData());
+export function BrandMarquee({ lang, initialLogos, initialDuration }: BrandMarqueeProps) {
+  const [adminData, setAdminData] = useState(() => {
+    const base = getAdminData();
+    return {
+      ...base,
+      ...(initialLogos ? { brandLogos: initialLogos } : {}),
+      general: { ...base.general, ...(initialDuration ? { marqueeDuration: initialDuration } : {}) },
+    };
+  });
   const isVi = lang === 'vi';
 
   useEffect(() => {

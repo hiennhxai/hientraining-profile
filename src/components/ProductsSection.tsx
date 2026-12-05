@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
@@ -8,17 +10,20 @@ import { ExternalLink, Sparkles, TrendingUp, ImageIcon, X, ChevronLeft, ChevronR
 
 interface ProductsSectionProps {
   lang: Language;
+  initialProjects?: ProjectCategory[];
   onOpenProduct?: (p: any) => void;
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   isSubpage?: boolean;
 }
 
-export function ProductsSection({ lang, onOpenProduct, isEditActive = false, onEditField, isSubpage = false }: ProductsSectionProps) {
+export function ProductsSection({ lang, initialProjects, onOpenProduct, isEditActive = false, onEditField, isSubpage = false }: ProductsSectionProps) {
   const t = translations[lang];
   const isVi = lang === 'vi';
+  const HeadingTag = isSubpage ? 'h1' : 'h2';
   
   const [categories, setCategories] = useState<ProjectCategory[]>(() => {
+    if (initialProjects && initialProjects.length > 0) return initialProjects;
     const adminData = getAdminData();
     return adminData.projects && adminData.projects.length > 0 ? adminData.projects : projectCategoriesData;
   });
@@ -72,7 +77,7 @@ export function ProductsSection({ lang, onOpenProduct, isEditActive = false, onE
             label="Sửa Tiêu Đề Dự Án"
             onEdit={() => triggerEdit('projectsTitle', 'Tiêu Đề Các Dự Án', t.pd_title)}
           >
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{t.pd_title}</h2>
+            <HeadingTag className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{t.pd_title}</HeadingTag>
           </EditableWrapper>
 
           <EditableWrapper

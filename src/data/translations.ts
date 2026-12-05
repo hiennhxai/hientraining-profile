@@ -12,8 +12,8 @@ export const translations: Record<Language, Record<string, string>> = {
     nav_cta: "Tư vấn 0813.13.13.85",
     
     hero_sys: "SYS.ONLINE — ĐÀO TẠO KỸ NĂNG CÁ NHÂN & LIVESTREAM STUDIO",
-    hero_h1a: "ĐÀO TẠO KỸ NĂNG CÁ NHÂN",
-    hero_h1b: "THIẾT THỰC DÀNH CHO BẠN",
+    hero_h1a: "ĐÀO TẠO MC, LUYỆN GIỌNG & LIVESTREAM",
+    hero_h1b: "ĐỒNG HÀNH 1 KÈM 1 THIẾT THỰC CÙNG BẠN",
     hero_sub: "Tôi là <strong>Nguyễn Hồng Xuân Hiến</strong> — Chuyên gia Đào Tạo Kỹ Năng Cá Nhân, Mentor đồng hành & Producer Livestream chuyên nghiệp với <strong>10+ năm kinh nghiệm MC truyền hình</strong> và <strong>8+ năm tư vấn setup studio livestream</strong>.",
     hero_btn1: "Xem các khóa học",
     hero_btn2: "Xem chi tiết dịch vụ",

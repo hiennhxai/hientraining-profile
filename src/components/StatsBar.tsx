@@ -1,4 +1,6 @@
-import { Language } from '../types';
+'use client';
+
+import { CourseItem, Language } from '../types';
 import { translations } from '../data/translations';
 import { defaultAdminData } from '../data/adminStore';
 import { useAdminData } from '../hooks/useAdminData';
@@ -6,13 +8,17 @@ import { EditableWrapper } from './EditableWrapper';
 
 interface StatsBarProps {
   lang: Language;
+  initialGeneral?: any;
+  initialCourses?: CourseItem[];
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
 }
 
-export function StatsBar({ lang, isEditActive = false, onEditField }: StatsBarProps) {
+export function StatsBar({ lang, initialGeneral, initialCourses, isEditActive = false, onEditField }: StatsBarProps) {
   const t = translations[lang];
-  const { general: gen, courses } = useAdminData();
+  const storeData = useAdminData();
+  const gen = storeData.general === defaultAdminData.general && initialGeneral ? initialGeneral : storeData.general;
+  const courses = storeData.courses === defaultAdminData.courses && initialCourses ? initialCourses : storeData.courses;
   const isCourseCount = !gen.stat4Label || gen.stat4Label === defaultAdminData.general.stat4Label || gen.stat4Label === t.s4;
   const courseCount = courses.filter(course => /\b1\s*[-:–]\s*1\b/.test(`${course.formatOffline} ${course.formatOnline}`)).length;
   const stat4Value = isCourseCount ? String(courseCount).padStart(2, '0') : gen.stat4Value;

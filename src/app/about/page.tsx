@@ -1,34 +1,23 @@
-"use client";
-import { useState } from "react";
-import { SubPageHeader } from "../../components/SubPageHeader";
-import { AboutSection } from "../../components/AboutSection";
-import { SubPageBottomCta } from "../../components/SubPageBottomCta";
-import { Language } from "../../types";
+import { SubPageHeader } from '../../components/SubPageHeader';
+import { AboutSection } from '../../components/AboutSection';
+import { SubPageBottomCta } from '../../components/SubPageBottomCta';
+import { getSiteContent } from '../../lib/siteContent';
 
-export default function AboutPage() {
-  const [lang] = useState<Language>("vi");
-  const isAdminMode = false;
-  const isEditActive = false;
+export default async function AboutPage() {
+  const { general } = await getSiteContent();
 
   return (
     <>
-      <SubPageHeader 
+      <SubPageHeader
         title="Câu Chuyện Của Xuân Hiến"
-        lang={lang}
+        lang="vi"
       />
-      <AboutSection 
-        lang={lang}
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
-        
-        
-        
+      <AboutSection
+        lang="vi"
+        initialGeneral={general}
+        isSubpage={true}
       />
-      <SubPageBottomCta 
-        lang={lang} 
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
-      />
+      <SubPageBottomCta lang="vi" />
     </>
   );
 }

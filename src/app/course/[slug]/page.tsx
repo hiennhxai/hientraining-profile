@@ -1,6 +1,6 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import { JsonLd } from '../../../components/JsonLd';
-import { breadcrumb, organizationId, pageMetadata, seoImage, seoText } from '../../../lib/seo';
+import { breadcrumb, organizationId, pageMetadata, personId, seoImage, seoText } from '../../../lib/seo';
 import { findCourse, siteOrigin } from '../../../lib/siteContent';
 import CoursePageClient from './CoursePageClient';
 
@@ -14,16 +14,23 @@ async function getCoursePage({ params }: CoursePageProps) {
   const title = seoText(item.title);
   const description = seoText(item.subtitle) || title;
   const image = seoImage(item.bannerImage || item.thumbnailUrl);
-  return { item, slug, path, title, description, image };
+  const syllabusTopics = (item.lessons || []).map(l => seoText(l.lessonTitle)).filter(Boolean);
+  return { item, slug, path, title, description, image, syllabusTopics };
 }
 
 export async function generateMetadata(props: CoursePageProps) {
-  const { path, title, description, image } = await getCoursePage(props);
-  return pageMetadata({ path, title, description, image });
+  const { path, title, description, image, item } = await getCoursePage(props);
+  return pageMetadata({
+    path,
+    title: `${title} (Học 1 Kèm 1)`,
+    description: `${description}. Thời lượng: ${seoText(item.duration)}. Đào tạo 1 kèm 1 tại TP.HCM & Online cùng MC Xuân Hiến.`,
+    image,
+    keywords: [title, seoText(item.badge), 'học 1 kèm 1', 'MC Xuân Hiến', 'Hiến Training'],
+  });
 }
 
 export default async function CoursePage(props: CoursePageProps) {
-  const { item, slug, path, title, description, image } = await getCoursePage(props);
+  const { item, slug, path, title, description, image, syllabusTopics } = await getCoursePage(props);
   if (item.id !== slug) permanentRedirect(path);
   const url = new URL(path, siteOrigin).href;
 
@@ -34,12 +41,43 @@ export default async function CoursePage(props: CoursePageProps) {
           '@type': 'Course',
           '@id': `${url}#course`,
           url,
+          courseCode: seoText(item.code),
           name: title,
           description,
-          image,
+          image: [image],
+          inLanguage: 'vi-VN',
           provider: { '@id': organizationId },
+          instructor: { '@id': personId },
+          ...(syllabusTopics.length > 0 ? { teaches: syllabusTopics } : {}),
+          hasCourseInstance: [
+            {
+              '@type': 'CourseInstance',
+              courseMode: 'onsite',
+              location: {
+                '@type': 'Place',
+                name: 'Studio Hiến Training — TP. Hồ Chí Minh',
+                address: {
+                  '@type': 'PostalAddress',
+                  addressLocality: 'Thành phố Hồ Chí Minh',
+                  addressCountry: 'VN',
+                },
+              },
+              instructor: { '@id': personId },
+            },
+            {
+              '@type': 'CourseInstance',
+              courseMode: 'online',
+              instructor: { '@id': personId },
+            },
+          ],
           ...(typeof item.price === 'number' && item.price > 0 && {
-            offers: { '@type': 'Offer', url, priceCurrency: 'VND', price: item.price },
+            offers: {
+              '@type': 'Offer',
+              url,
+              priceCurrency: 'VND',
+              price: item.price,
+              availability: 'https://schema.org/InStock',
+            },
           }),
         },
         breadcrumb('/courses', title, path),

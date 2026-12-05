@@ -1,35 +1,23 @@
-"use client";
-import { useState } from "react";
-import { SubPageHeader } from "../../components/SubPageHeader";
-import { ProductsSection } from "../../components/ProductsSection";
-import { SubPageBottomCta } from "../../components/SubPageBottomCta";
-import { Language } from "../../types";
-import { useRouter } from "next/navigation";
+import { SubPageHeader } from '../../components/SubPageHeader';
+import { ProductsSection } from '../../components/ProductsSection';
+import { SubPageBottomCta } from '../../components/SubPageBottomCta';
+import { getSiteContent } from '../../lib/siteContent';
 
-export default function ProjectsPage() {
-  const [lang] = useState<Language>("vi");
-  const router = useRouter();
-  const isAdminMode = false;
-  const isEditActive = false;
+export default async function ProjectsPage() {
+  const { projects } = await getSiteContent();
 
   return (
     <>
-      <SubPageHeader 
+      <SubPageHeader
         title="Dự Án & Showcase Thực Tế"
-        lang={lang}
+        lang="vi"
       />
-      <ProductsSection 
-        lang={lang}
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
-        onOpenProduct={(p) => router.push(p.link || '/')}
+      <ProductsSection
+        lang="vi"
+        initialProjects={projects}
         isSubpage={true}
       />
-      <SubPageBottomCta 
-        lang={lang} 
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={() => {}}
-      />
+      <SubPageBottomCta lang="vi" />
     </>
   );
 }
