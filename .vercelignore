@@ -1,0 +1,10 @@
+node_modules
+.next
+.backups
+.git
+scratch
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
