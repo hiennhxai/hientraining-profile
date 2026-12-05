@@ -102,7 +102,10 @@ export function extractSameAsUrls(socialLinks?: SocialLinkItem[], extras?: (stri
     if (!trimmed) continue;
     try {
       const parsed = new URL(trimmed);
-      if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname !== 'www.hientraining.com' && parsed.hostname !== 'hientraining.com') {
+      const isHttp = parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      const isOwnDomain = parsed.hostname === 'www.hientraining.com' || parsed.hostname === 'hientraining.com';
+      const hasProfilePath = parsed.pathname.replace(/\//g, '').length > 0;
+      if (isHttp && !isOwnDomain && hasProfilePath) {
         valid.add(parsed.href);
       }
     } catch {

@@ -8,6 +8,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint src",
+    "indexnow": "node scripts/ping-indexnow.mjs",
     "watch-deploy": "node auto_deploy.js"
   },
   "dependencies": {
