@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
 import { createClient } from '@supabase/supabase-js';
+import type { CourseItem, ServiceItem } from '../../../types';
 
 // Khởi tạo Supabase Client phía Server an toàn
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -96,8 +97,16 @@ export async function POST(req: NextRequest) {
     const siteData = dbData?.data || {};
 
     // Chuẩn bị Dữ liệu Ngữ Cảnh (Context)
-    const courseInfo = siteData.courses ? siteData.courses.map((c:any) => `- Khóa học: ${c.title} (Giá: ${c.price === 0 ? 'Miễn phí' : c.price.toLocaleString('vi-VN') + ' VND'}). Phù hợp cho: ${c.subtitle}`).join('\n') : '';
-    const serviceInfo = siteData.services ? siteData.services.map((s:any) => `- Dịch vụ: ${s.title}`).join('\n') : '';
+    const courses: CourseItem[] = Array.isArray(siteData.courses) ? siteData.courses : [];
+    const services: ServiceItem[] = Array.isArray(siteData.services) ? siteData.services : [];
+    const courseInfo = courses.map(course => {
+      const { price, feeNotice } = course;
+      const fee = typeof price === 'number' && Number.isFinite(price) && price >= 0
+        ? (price === 0 ? 'Miễn phí' : `${price.toLocaleString('vi-VN')} VND`)
+        : (typeof feeNotice === 'string' && feeNotice.trim()) || 'Liên hệ để được báo phí';
+      return `- Khóa học: ${course.title} (Học phí: ${fee}). Phù hợp cho: ${course.subtitle}`;
+    }).join('\n');
+    const serviceInfo = services.map(service => `- Dịch vụ: ${service.title}`).join('\n');
 
     const systemInstruction = `
 Bạn là "Trợ lý Ảo Xuân Hiến", người đại diện chính thức và độc quyền trên website của MC Nguyễn Hồng Xuân Hiến (Media & Training Studio).
