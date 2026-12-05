@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react';
 import { pageMetadata, publicPages } from '../../lib/seo';
 
-export const metadata = pageMetadata({ path: '/blog', ...publicPages['/blog'] });
+const blogMetadata = pageMetadata({ path: '/blog', ...publicPages['/blog'] });
+
+export const metadata = {
+  ...blogMetadata,
+  alternates: { ...blogMetadata.alternates, types: { 'application/rss+xml': '/rss.xml' } },
+};
 
 export default function Layout({ children }: { children: ReactNode }) {
   return children;

@@ -1,7 +1,8 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import { JsonLd } from '../../../components/JsonLd';
+import { articleDate, relatedArticles } from '../../../data/blogTopics';
 import { breadcrumb, organizationId, pageMetadata, personId, seoImage, seoText } from '../../../lib/seo';
-import { findArticle, siteOrigin } from '../../../lib/siteContent';
+import { findArticle, getSiteContent, siteOrigin } from '../../../lib/siteContent';
 import ArticlePageClient from './ArticlePageClient';
 
 type ArticlePageProps = { params: Promise<{ slug: string }> };
@@ -15,8 +16,7 @@ async function getArticlePage({ params }: ArticlePageProps) {
   const title = seoText(translation.title);
   const description = seoText(translation.dek || article.excerpt) || title;
   const image = seoImage(translation.coverImage || article.coverImage);
-  const rawDate = article.date?.replace(/\./g, '-');
-  const date = rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && Number.isFinite(Date.parse(rawDate)) ? rawDate : undefined;
+  const date = articleDate(article.date);
 
   return { article, slug, path, title, description, image, date };
 }
@@ -29,6 +29,7 @@ export async function generateMetadata(props: ArticlePageProps) {
 export default async function ArticlePage(props: ArticlePageProps) {
   const { article, slug, path, title, description, image, date } = await getArticlePage(props);
   if (article.slug && article.slug !== slug) permanentRedirect(path);
+  const { articleEntries } = await getSiteContent();
   const url = new URL(path, siteOrigin).href;
   const author = seoText(article.author);
 
@@ -50,7 +51,7 @@ export default async function ArticlePage(props: ArticlePageProps) {
         },
         breadcrumb('/blog', title, path),
       ]} />
-      <ArticlePageClient article={article} />
+      <ArticlePageClient article={article} canonicalSlug={article.slug || slug} readingList={relatedArticles(articleEntries, article, article.slug || slug)} />
     </div>
   );
 }

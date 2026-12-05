@@ -1,7 +1,10 @@
+'use client';
+
 import Link from 'next/link';
 import { useState, useEffect, useMemo } from 'react';
-import { Language, ArticleCategory, Article } from '../types';
+import { Language, ArticleCategory } from '../types';
 import { getAdminData } from '../data/adminStore';
+import { blogCards, type BlogCard } from '../data/blogTopics';
 import { translations } from '../data/translations';
 import { EditableWrapper } from './EditableWrapper';
 import { ArrowUpRight, Filter, ArrowUpDown, Clock, Sparkles, X } from 'lucide-react';
@@ -11,6 +14,7 @@ interface BlogSectionProps {
   isEditActive?: boolean;
   onEditField?: (fieldKey: string, fieldLabel: string, currentValue: string) => void;
   isSubpage?: boolean;
+  initialArticles?: BlogCard[];
 }
 
 const CATEGORY_LIST: { id: 'all' | ArticleCategory; labelVi: string; labelEn: string }[] = [
@@ -37,8 +41,8 @@ const getCategoryBadgeClass = (cat: ArticleCategory) => {
   return map[cat] || 'bg-slate-100 text-slate-700 border-slate-200';
 };
 
-export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage = false }: BlogSectionProps) {
-  const [articlesRecord, setArticlesRecord] = useState<Record<string, Article>>(getAdminData().articles);
+export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage = false, initialArticles }: BlogSectionProps) {
+  const [rawArticles, setRawArticles] = useState(() => initialArticles ?? blogCards(Object.entries(getAdminData().articles)));
   const [selectedCategory, setSelectedCategory] = useState<'all' | ArticleCategory>('all');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   
@@ -47,7 +51,7 @@ export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage
 
   useEffect(() => {
     const handleUpdate = () => {
-      setArticlesRecord(getAdminData().articles);
+      setRawArticles(blogCards(Object.entries(getAdminData().articles)));
     };
     window.addEventListener('admin_data_updated', handleUpdate);
     return () => window.removeEventListener('admin_data_updated', handleUpdate);
@@ -56,8 +60,6 @@ export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage
   const triggerEdit = (key: string, label: string, currentVal: string) => {
     if (onEditField) onEditField(key, label, currentVal);
   };
-
-  const rawArticles = useMemo(() => Object.values(articlesRecord) as Article[], [articlesRecord]);
 
   // Calculate Category Counts
   const categoryCounts = useMemo(() => {
@@ -217,6 +219,7 @@ export function BlogSection({ lang, isEditActive = false, onEditField, isSubpage
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
             {filteredArticles.map((a) => {
               const articleData = a[lang] || a.vi || a.en;
+              if (!articleData) return null;
               const catBadgeClass = getCategoryBadgeClass(a.cat);
               const coverImg = articleData.coverImage || a.coverImage;
 

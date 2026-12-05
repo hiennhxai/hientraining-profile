@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HeroSection } from "../components/HeroSection";
 import { BrandMarquee } from "../components/BrandMarquee";
+import { BlogTopicLinks } from "../components/BlogTopicLinks";
 import { StatsBar } from "../components/StatsBar";
 import { CoursesSection } from "../components/CoursesSection";
 import { TestimonialCarousel } from "../components/TestimonialCarousel";
@@ -37,6 +38,7 @@ export default function HomePage() {
       <CoursesSection 
         lang={lang}
       />
+      <BlogTopicLinks />
       <TestimonialCarousel 
         lang={lang}
         testimonials={testimonials}
