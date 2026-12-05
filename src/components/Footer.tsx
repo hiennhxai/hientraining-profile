@@ -148,17 +148,17 @@ export function Footer({ lang, onNavigatePage, onOpenAdminLogin, isEditActive = 
           {/* COLUMN 1: Brand Logo & Tagline (Left Column) */}
           <div className="space-y-2">
             <Logo className="h-8" showText={true} textColor="text-slate-900" />
-            <p className="text-slate-500 font-mono text-[11px]">
+            <p className="text-slate-600 font-mono text-[11px]">
               {isVi ? 'Hệ thống Đào tạo & Sản xuất Livestream Studio Chuyên nghiệp' : 'Professional Livestream Studio Training & Production'}
             </p>
           </div>
 
           {/* COLUMN 2: Colorful 3-Column Social Media Grid (Center Column) */}
           <div className="space-y-2.5">
-            <h4 className="font-mono font-bold text-slate-900 uppercase tracking-wider text-xs flex items-center justify-between">
+            <h2 className="font-mono font-bold text-slate-900 uppercase tracking-wider text-xs flex items-center justify-between">
               <span>{isVi ? 'Kênh Mạng Xã Hội & Truyền Thông' : 'Social Media Platforms'}</span>
-              <span className="text-[10px] text-slate-400 font-normal">({socialLinks.length})</span>
-            </h4>
+              <span className="text-[10px] text-slate-600 font-normal">({socialLinks.length})</span>
+            </h2>
 
             {/* Compact 3-Column Brand-Colored Grid */}
             <div className="grid grid-cols-3 gap-1.5 text-[11px]">
@@ -190,9 +190,9 @@ export function Footer({ lang, onNavigatePage, onOpenAdminLogin, isEditActive = 
 
           {/* COLUMN 3: Balanced 2-Subcolumn Site Navigation (Right Column) */}
           <div className="space-y-2.5 md:pl-4">
-            <h4 className="font-mono font-bold text-slate-900 uppercase tracking-wider text-xs">
+            <h2 className="font-mono font-bold text-slate-900 uppercase tracking-wider text-xs">
               {isVi ? 'Danh Mục Trang Web' : 'Site Navigation'}
-            </h4>
+            </h2>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-xs font-semibold text-slate-700">
               <div className="space-y-1.5">
                 <Link href="/" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
@@ -229,13 +229,13 @@ export function Footer({ lang, onNavigatePage, onOpenAdminLogin, isEditActive = 
         </div>
 
         {/* Bottom Rights & Dimmed Subtle Admin Entry */}
-        <div className="pt-3.5 border-t border-slate-200/80 text-[11px] font-mono text-slate-500 flex items-center justify-between gap-3 flex-wrap">
+        <div className="pt-3.5 border-t border-slate-200/80 text-[11px] font-mono text-slate-600 flex items-center justify-between gap-3 flex-wrap">
           <div>
             {gen.footerCopyright || `© 2026 ${gen.brandName || 'Xuân Hiến'} ${gen.subBrandName || 'Media & Training'}. All rights reserved.`}
           </div>
           {onOpenAdminLogin && (
             <button onClick={onOpenAdminLogin}
-              className="text-slate-400 hover:text-slate-600 opacity-50 hover:opacity-100 transition-all flex items-center gap-1 cursor-pointer font-medium text-[10px]"
+              className="text-slate-600 hover:text-slate-900 opacity-85 hover:opacity-100 transition-all flex items-center gap-1 cursor-pointer font-medium text-[10px]"
               title="Truy cập giao diện Quản trị"
             >
               <Settings className="w-3 h-3" />

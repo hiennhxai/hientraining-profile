@@ -6,18 +6,27 @@ import Image from 'next/image';
 
 interface HeroPortraitShowcaseProps {
   lang: Language;
+  initialGeneral?: any;
 }
 
-export function HeroPortraitShowcase({ lang }: HeroPortraitShowcaseProps) {
-  const [config, setConfig] = useState(getAdminData().general);
+export function HeroPortraitShowcase({ lang, initialGeneral }: HeroPortraitShowcaseProps) {
+  const [config, setConfig] = useState(() => initialGeneral || getAdminData().general);
   const isVi = lang === 'vi';
+
+  useEffect(() => {
+    if (initialGeneral) setConfig(initialGeneral);
+  }, [initialGeneral]);
 
   useEffect(() => {
     const handleUpdate = () => {
       setConfig(getAdminData().general);
     };
     window.addEventListener('admin_data_updated', handleUpdate);
-    return () => window.removeEventListener('admin_data_updated', handleUpdate);
+    window.addEventListener('supabase_realtime_update', handleUpdate);
+    return () => {
+      window.removeEventListener('admin_data_updated', handleUpdate);
+      window.removeEventListener('supabase_realtime_update', handleUpdate);
+    };
   }, []);
 
   const portraitUrl = config.heroPortraitUrl || "";
@@ -43,7 +52,8 @@ export function HeroPortraitShowcase({ lang }: HeroPortraitShowcaseProps) {
             alt="MC Nguyễn Hồng Xuân Hiến — Personal Brand Portrait"
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 500px"
+            fetchPriority="high"
+            sizes="(max-width: 640px) 288px, (max-width: 1024px) 320px, 400px"
             style={{
               transform: `scaleX(${scaleXVal}) scaleY(${zoom}) translate(${offsetX}px, ${offsetY}px)`,
               maskImage: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.85) 70%, rgba(0,0,0,0) 96%)',
@@ -55,14 +65,14 @@ export function HeroPortraitShowcase({ lang }: HeroPortraitShowcaseProps) {
 
         {/* Floating Badge 1: Top-Right (MC TRUYỀN HÌNH) - Shifted high and right to avoid covering face */}
         <div className="absolute -top-4 -right-4 sm:-top-2 sm:-right-8 z-30 bg-white/95 backdrop-blur-md border border-orange-200/90 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl shadow-lg transition-all duration-300 group-hover:shadow-xl flex items-center gap-2 sm:gap-2.5 animate-float-slow">
-          <div className="p-1 sm:p-1.5 rounded-xl bg-orange-100 text-orange-600 font-bold">
+          <div className="p-1 sm:p-1.5 rounded-xl bg-orange-100 text-orange-700 font-bold">
             <Mic className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
           <div>
-            <div className="text-[10px] sm:text-[11px] font-mono font-extrabold text-orange-600 leading-none">
+            <div className="text-[10px] sm:text-[11px] font-mono font-extrabold text-orange-700 leading-none">
               {isVi ? 'MC TRUYỀN HÌNH' : 'TV PRESENTATION'}
             </div>
-            <div className="text-[9px] sm:text-[10px] font-mono text-slate-500 font-semibold mt-0.5 whitespace-nowrap">
+            <div className="text-[9px] sm:text-[10px] font-mono text-slate-600 font-semibold mt-0.5 whitespace-nowrap">
               {isVi ? '10+ NĂM KINH NGHIỆM' : '10+ YEARS EXPERIENCE'}
             </div>
           </div>
@@ -70,14 +80,14 @@ export function HeroPortraitShowcase({ lang }: HeroPortraitShowcaseProps) {
 
         {/* Floating Badge 2: Lower-Left (Á QUÂN TV FACE) - Shifted down and left to avoid covering body */}
         <div className="absolute bottom-16 -left-4 sm:bottom-28 sm:-left-8 z-30 bg-white/95 backdrop-blur-md border border-amber-200/90 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl shadow-lg transition-all duration-300 group-hover:shadow-xl flex items-center gap-2 sm:gap-2.5 animate-float-delayed">
-          <div className="p-1 sm:p-1.5 rounded-xl bg-amber-100 text-amber-600 font-bold">
+          <div className="p-1 sm:p-1.5 rounded-xl bg-amber-100 text-amber-800 font-bold">
             <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
           <div>
-            <div className="text-[10px] sm:text-[11px] font-mono font-extrabold text-amber-600 leading-none">
+            <div className="text-[10px] sm:text-[11px] font-mono font-extrabold text-amber-800 leading-none">
               {isVi ? 'Á QUÂN TV FACE' : 'RUNNER-UP TV FACE'}
             </div>
-            <div className="text-[9px] sm:text-[10px] font-mono text-slate-500 font-semibold mt-0.5 whitespace-nowrap">
+            <div className="text-[9px] sm:text-[10px] font-mono text-slate-600 font-semibold mt-0.5 whitespace-nowrap">
               {isVi ? 'GƯƠNG MẶT TRUYỀN HÌNH' : 'NATIONAL TV HOST'}
             </div>
           </div>
@@ -85,7 +95,7 @@ export function HeroPortraitShowcase({ lang }: HeroPortraitShowcaseProps) {
 
         {/* Floating Badge 3: Bottom Center (NGUYỄN HỒNG XUÂN HIẾN) */}
         <div className="absolute -bottom-3 sm:-bottom-2 z-30 bg-slate-950/90 backdrop-blur-md border border-slate-800 px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl shadow-xl transition-all duration-300 group-hover:translate-y-1 flex items-center gap-2 sm:gap-3">
-          <div className="p-1 sm:p-1.5 rounded-xl bg-orange-600 text-white font-bold">
+          <div className="p-1 sm:p-1.5 rounded-xl bg-orange-700 text-white font-bold">
             <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-pulse" />
           </div>
           <div className="text-left">

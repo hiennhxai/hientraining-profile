@@ -241,7 +241,8 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
                     </div>
                   </div>
                   <div className="w-full h-[200px] sm:h-[250px] rounded-xl overflow-hidden border border-slate-200">
-                    <iframe 
+                    <iframe
+                      title={isVi ? "Bản đồ vị trí BILY STUDIO — Hiến Training TP.HCM" : "BILY STUDIO Map Location — Hien Training HCMC"}
                       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.7260914371486!2d106.74949361074479!3d10.678356089420632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175259195733cad%3A0x1c88eb1ddfb11ac2!2sBILY%20STUDIO!5e0!3m2!1svi!2s!4v1789749959365!5m2!1svi!2s" 
                       width="100%" 
                       height="100%" 

@@ -153,7 +153,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-baoviet',
     name: 'Logo Đối Tác — Tập Đoàn Bảo Việt',
-    url: '/logos/baoviet.png',
+    url: '/logos/baoviet.webp',
     originalSize: 36969,
     compressedSize: 24646,
     width: 200,
@@ -164,7 +164,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-coca-cola',
     name: 'Logo Đối Tác — Coca-Cola Vietnam',
-    url: '/logos/coca-cola.png',
+    url: '/logos/coca-cola.webp',
     originalSize: 8001,
     compressedSize: 5334,
     width: 120,
@@ -175,7 +175,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-dam-ca-mau',
     name: 'Logo Đối Tác — Đạm Cà Mau',
-    url: '/logos/dam-ca-mau.png',
+    url: '/logos/dam-ca-mau.webp',
     originalSize: 17445,
     compressedSize: 11630,
     width: 180,
@@ -186,7 +186,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-prudential',
     name: 'Logo Đối Tác — Prudential Vietnam',
-    url: '/logos/prudential.png',
+    url: '/logos/prudential.webp',
     originalSize: 17240,
     compressedSize: 11493,
     width: 140,
@@ -197,7 +197,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-hd-saison',
     name: 'Logo Đối Tác — HD SAISON',
-    url: '/logos/hd-saison.png',
+    url: '/logos/hd-saison.webp',
     originalSize: 9923,
     compressedSize: 6615,
     width: 190,
@@ -208,7 +208,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-dell',
     name: 'Logo Đối Tác — Dell Technology',
-    url: '/logos/dell.png',
+    url: '/logos/dell.webp',
     originalSize: 4895,
     compressedSize: 3263,
     width: 100,
@@ -219,7 +219,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-samsung',
     name: 'Logo Đối Tác — Samsung Group',
-    url: '/logos/samsung.png',
+    url: '/logos/samsung.webp',
     originalSize: 32139,
     compressedSize: 21426,
     width: 200,
@@ -230,7 +230,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-th-true-milk',
     name: 'Logo Đối Tác — TH True Milk',
-    url: '/logos/th-true-milk.png',
+    url: '/logos/th-true-milk.webp',
     originalSize: 29630,
     compressedSize: 19753,
     width: 140,
@@ -241,7 +241,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-scg-trading',
     name: 'Logo Đối Tác — SCG Trading',
-    url: '/logos/scg-trading.png',
+    url: '/logos/scg-trading.webp',
     originalSize: 5330,
     compressedSize: 3553,
     width: 155,
@@ -252,7 +252,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-bitis',
     name: 'Logo Đối Tác — Biti\'s Vietnam',
-    url: '/logos/bitis.png',
+    url: '/logos/bitis.webp',
     originalSize: 26175,
     compressedSize: 17450,
     width: 150,
@@ -263,7 +263,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-unilever',
     name: 'Logo Đối Tác — Unilever Vietnam',
-    url: '/logos/unilever.png',
+    url: '/logos/unilever.webp',
     originalSize: 36221,
     compressedSize: 24147,
     width: 145,
@@ -274,7 +274,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-phong-phu',
     name: 'Logo Đối Tác — Phong Phú Corp',
-    url: '/logos/phong-phu.png',
+    url: '/logos/phong-phu.webp',
     originalSize: 22307,
     compressedSize: 14871,
     width: 140,
@@ -285,7 +285,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-omo',
     name: 'Logo Đối Tác — OMO Vietnam',
-    url: '/logos/omo.png',
+    url: '/logos/omo.webp',
     originalSize: 30582,
     compressedSize: 20388,
     width: 135,
@@ -296,7 +296,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-generali',
     name: 'Logo Đối Tác — Generali Vietnam',
-    url: '/logos/generali.png',
+    url: '/logos/generali.webp',
     originalSize: 24195,
     compressedSize: 16130,
     width: 180,
@@ -307,7 +307,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-chupa-chups',
     name: 'Logo Đối Tác — Chupa Chups',
-    url: '/logos/chupa-chups.png',
+    url: '/logos/chupa-chups.webp',
     originalSize: 10956,
     compressedSize: 7304,
     width: 105,
@@ -318,7 +318,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-scg-chemicals',
     name: 'Logo Đối Tác — SCG Chemicals',
-    url: '/logos/scg-chemicals.png',
+    url: '/logos/scg-chemicals.webp',
     originalSize: 28590,
     compressedSize: 19060,
     width: 155,
@@ -329,7 +329,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-acca',
     name: 'Logo Đối Tác — ACCA Think Ahead',
-    url: '/logos/acca.png',
+    url: '/logos/acca.webp',
     originalSize: 6101,
     compressedSize: 4067,
     width: 130,
@@ -340,7 +340,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-henkel',
     name: 'Logo Đối Tác — Henkel Global',
-    url: '/logos/henkel.png',
+    url: '/logos/henkel.webp',
     originalSize: 10340,
     compressedSize: 6893,
     width: 140,
@@ -351,7 +351,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-arena-multimedia',
     name: 'Logo Đối Tác — Arena Multimedia',
-    url: '/logos/arena-multimedia.png',
+    url: '/logos/arena-multimedia.webp',
     originalSize: 7553,
     compressedSize: 5035,
     width: 130,
@@ -362,7 +362,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-sanofi',
     name: 'Logo Đối Tác — Sanofi Pharmaceuticals',
-    url: '/logos/sanofi.png',
+    url: '/logos/sanofi.webp',
     originalSize: 5253,
     compressedSize: 3502,
     width: 150,
@@ -373,7 +373,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-vacs',
     name: 'Logo Đối Tác — VACS Vietnam Airlines',
-    url: '/logos/vacs.png',
+    url: '/logos/vacs.webp',
     originalSize: 43938,
     compressedSize: 29292,
     width: 260,
@@ -384,7 +384,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-fpt',
     name: 'Logo Đối Tác — FPT Corporation',
-    url: '/logos/fpt.png',
+    url: '/logos/fpt.webp',
     originalSize: 14217,
     compressedSize: 9478,
     width: 120,
@@ -395,7 +395,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-htv7',
     name: 'Logo Đối Tác — HTV7 Truyền Hình TP.HCM',
-    url: '/logos/htv7.png',
+    url: '/logos/htv7.webp',
     originalSize: 11960,
     compressedSize: 7973,
     width: 200,
@@ -406,7 +406,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-vtv3',
     name: 'Logo Đối Tác — VTV3 Đài Truyền Hình Việt Nam',
-    url: '/logos/vtv3.png',
+    url: '/logos/vtv3.webp',
     originalSize: 10565,
     compressedSize: 7043,
     width: 165,
@@ -417,7 +417,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-vtv9',
     name: 'Logo Đối Tác — VTV9 Truyền Hình Quốc Gia',
-    url: '/logos/vtv9.png',
+    url: '/logos/vtv9.webp',
     originalSize: 10418,
     compressedSize: 6945,
     width: 175,
@@ -428,7 +428,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-vtv8',
     name: 'Logo Đối Tác — VTV8 Truyền Hình Quốc Gia',
-    url: '/logos/vtv8.png',
+    url: '/logos/vtv8.webp',
     originalSize: 10677,
     compressedSize: 7118,
     width: 160,
@@ -439,7 +439,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-htv9',
     name: 'Logo Đối Tác — HTV9 Truyền Hình TP.HCM',
-    url: '/logos/htv9.png',
+    url: '/logos/htv9.webp',
     originalSize: 11066,
     compressedSize: 7377,
     width: 200,
@@ -450,7 +450,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-vtvcab-styletv',
     name: 'Logo Đối Tác — VTVCab Style TV',
-    url: '/logos/vtvcab-styletv.png',
+    url: '/logos/vtvcab-styletv.webp',
     originalSize: 20879,
     compressedSize: 13919,
     width: 115,
@@ -461,7 +461,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-toan-canh-24h',
     name: 'Logo Đối Tác — Toàn Cảnh 24h VTV9',
-    url: '/logos/toan-canh-24h.png',
+    url: '/logos/toan-canh-24h.webp',
     originalSize: 49250,
     compressedSize: 32833,
     width: 190,
@@ -472,7 +472,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-thoi-su-drt1',
     name: 'Logo Đối Tác — Thời Sự DRT1 Đà Nẵng',
-    url: '/logos/thoi-su-drt1.png',
+    url: '/logos/thoi-su-drt1.webp',
     originalSize: 108180,
     compressedSize: 72120,
     width: 235,
@@ -483,7 +483,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-tuoi-tre-online',
     name: 'Logo Đối Tác — Báo Tuổi Trẻ Online',
-    url: '/logos/tuoi-tre-online.png',
+    url: '/logos/tuoi-tre-online.webp',
     originalSize: 21570,
     compressedSize: 14380,
     width: 315,
@@ -494,7 +494,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-tieng-cuoi-sinh-vien',
     name: 'Logo Đối Tác — Tiếng Cười Sinh Viên HTV7',
-    url: '/logos/tieng-cuoi-sinh-vien.png',
+    url: '/logos/tieng-cuoi-sinh-vien.webp',
     originalSize: 76583,
     compressedSize: 51055,
     width: 190,
@@ -505,7 +505,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-tin-nhanh-18h',
     name: 'Logo Đối Tác — Tin Nhanh 18h Kiên Giang',
-    url: '/logos/tin-nhanh-18h.png',
+    url: '/logos/tin-nhanh-18h.webp',
     originalSize: 119291,
     compressedSize: 79527,
     width: 240,
@@ -516,7 +516,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-thtpct',
     name: 'Logo Đối Tác — TH Cần Thơ THTPCT',
-    url: '/logos/thtpct.png',
+    url: '/logos/thtpct.webp',
     originalSize: 10449,
     compressedSize: 6966,
     width: 130,
@@ -527,7 +527,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-thtg',
     name: 'Logo Đối Tác — TH Tiền Giang THTG',
-    url: '/logos/thtg.png',
+    url: '/logos/thtg.webp',
     originalSize: 14765,
     compressedSize: 9843,
     width: 135,
@@ -538,7 +538,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-thdt',
     name: 'Logo Đối Tác — TH Đồng Tháp THĐT',
-    url: '/logos/thdt.png',
+    url: '/logos/thdt.webp',
     originalSize: 16023,
     compressedSize: 10682,
     width: 130,
@@ -549,7 +549,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-chuyen-trua-12g',
     name: 'Logo Đối Tác — Chuyện Trưa 12h HTV7/HTV9',
-    url: '/logos/chuyen-trua-12g.png',
+    url: '/logos/chuyen-trua-12g.webp',
     originalSize: 75831,
     compressedSize: 50554,
     width: 195,
@@ -560,7 +560,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-todaytv',
     name: 'Logo Đối Tác — TodayTV Thế Giới Của Bạn',
-    url: '/logos/todaytv.png',
+    url: '/logos/todaytv.webp',
     originalSize: 39261,
     compressedSize: 26174,
     width: 210,
@@ -571,7 +571,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-sctv12',
     name: 'Logo Đối Tác — SCTV12 Cáp SCTV',
-    url: '/logos/sctv12.png',
+    url: '/logos/sctv12.webp',
     originalSize: 41015,
     compressedSize: 27343,
     width: 210,
@@ -582,7 +582,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-htv-coop',
     name: 'Logo Đối Tác — HTV Co.op Shopping',
-    url: '/logos/htv-coop.png',
+    url: '/logos/htv-coop.webp',
     originalSize: 10356,
     compressedSize: 6904,
     width: 200,
@@ -593,7 +593,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-vgs-shop',
     name: 'Logo Đối Tác — VGS Shop My Real Shop',
-    url: '/logos/vgs-shop.png',
+    url: '/logos/vgs-shop.webp',
     originalSize: 24522,
     compressedSize: 16348,
     width: 170,
@@ -604,7 +604,7 @@ export const defaultPhotoAlbum: PhotoAlbumItem[] = [
   {
     id: 'album-vtv-hyundai',
     name: 'Logo Đối Tác — VTV Hyundai Home Shopping',
-    url: '/logos/vtv-hyundai.png',
+    url: '/logos/vtv-hyundai.webp',
     originalSize: 27552,
     compressedSize: 18368,
     width: 175,
@@ -648,7 +648,7 @@ export const defaultTestimonials: TestimonialItem[] = [
     role: 'Chủ chuỗi F&B / Học viên Khóa Setup Studio & Branding',
     content: 'Anh Hiến tư vấn cực kỳ tận tâm. Từ việc đo đạc góc phòng, chọn đèn Softbox đến tối ưu menu và bộ nhận diện, giúp quán của mình vận hành trơn tru cả điểm bán offline lẫn kênh livestream bán hàng.',
     rating: 5,
-    avatarUrl: '/images/avatars/avatar_1.jpg'
+    avatarUrl: '/images/avatars/avatar_1.webp'
   },
   {
     id: 't-2',
@@ -656,7 +656,7 @@ export const defaultTestimonials: TestimonialItem[] = [
     role: 'Host Livestream & Nhà Sáng Tạo Nội Dung',
     content: 'Khóa học livestream thực chiến của anh Hiến giúp mình hoàn toàn rũ bỏ nỗi sợ trước ống kính. Kỹ thuật demo sản phẩm và xử lý âm thanh khiến phiên live của mình tăng gấp 3 lần lượng giữ chân người xem.',
     rating: 5,
-    avatarUrl: '/images/avatars/avatar_2.jpg'
+    avatarUrl: '/images/avatars/avatar_2.webp'
   },
   {
     id: 't-3',
@@ -664,7 +664,7 @@ export const defaultTestimonials: TestimonialItem[] = [
     role: 'Trưởng Media Team / Học viên Khóa Sản Xuất Video',
     content: 'Quy trình sản xuất và bản đồ vị trí nhân sự được anh Hiến đúc kết quá rõ ràng. Team mình áp dụng phương pháp batch shooting chỉ trong 1 ngày đã quay xong toàn bộ video kế hoạch cho cả tháng.',
     rating: 5,
-    avatarUrl: '/images/avatars/avatar_3.jpg'
+    avatarUrl: '/images/avatars/avatar_3.webp'
   },
   {
     id: 't-4',
@@ -672,53 +672,53 @@ export const defaultTestimonials: TestimonialItem[] = [
     role: 'Giám Đốc Truyền Thông / Đối Tác Sản Xuất Live',
     content: 'Hợp tác sản xuất cùng MC Xuân Hiến mang lại sự an tâm và tin cậy. Khả năng làm chủ sân khấu, điều phối kịch bản và xử lý sự cố trực tiếp của anh luôn đảm bảo sự chỉn chu và đạt chuẩn mực.',
     rating: 5,
-    avatarUrl: '/images/avatars/avatar_4.jpg'
+    avatarUrl: '/images/avatars/avatar_4.webp'
   }
 ];
 
 export const defaultBrandLogos: BrandLogoItem[] = [
-  { id: 'baoviet', name: 'Bảo Việt Group', category: 'Tài Chính & Bảo Hiểm', logoUrl: '/logos/baoviet.png' },
-  { id: 'coca-cola', name: 'Coca-Cola', category: 'FMCG & Đồ Uống', logoUrl: '/logos/coca-cola.png' },
-  { id: 'dam-ca-mau', name: 'Đạm Cà Mau', category: 'Nông Nghiệp & Phân Bón', logoUrl: '/logos/dam-ca-mau.png' },
-  { id: 'prudential', name: 'Prudential', category: 'Bảo Hiểm Nhân Thọ', logoUrl: '/logos/prudential.png' },
-  { id: 'hd-saison', name: 'HD SAISON', category: 'Tài Chính Tiêu Dùng', logoUrl: '/logos/hd-saison.png' },
-  { id: 'dell', name: 'Dell Technology', category: 'Công Nghệ & Thiết Bị', logoUrl: '/logos/dell.png' },
-  { id: 'samsung', name: 'Samsung', category: 'Tập Đoàn Điện Tử 4K', logoUrl: '/logos/samsung.png' },
-  { id: 'th-true-milk', name: 'TH True Milk', category: 'Thực Phẩm Sữa TH', logoUrl: '/logos/th-true-milk.png' },
-  { id: 'scg-trading', name: 'SCG Trading', category: 'Tập Đoàn Đa Quốc Gia', logoUrl: '/logos/scg-trading.png' },
-  { id: 'bitis', name: 'Biti\'s', category: 'Thương Hiệu Giày Việt', logoUrl: '/logos/bitis.png' },
-  { id: 'unilever', name: 'Unilever', category: 'Hóa Mỹ Phẩm Đa Quốc Gia', logoUrl: '/logos/unilever.png' },
-  { id: 'phong-phu', name: 'Phong Phú Corp', category: 'Dệt May & Sản Xuất', logoUrl: '/logos/phong-phu.png' },
-  { id: 'omo', name: 'OMO', category: 'Thương Hiệu Hàng Đầu', logoUrl: '/logos/omo.png' },
-  { id: 'generali', name: 'Generali', category: 'Tập Đoàn Bảo Hiểm', logoUrl: '/logos/generali.png' },
-  { id: 'chupa-chups', name: 'Chupa Chups', category: 'Bánh Kẹo Quốc Tế', logoUrl: '/logos/chupa-chups.png' },
-  { id: 'scg-chemicals', name: 'SCG Chemicals', category: 'Hóa Chất & Công Nghiệp', logoUrl: '/logos/scg-chemicals.png' },
-  { id: 'acca', name: 'ACCA Think Ahead', category: 'Tài Chính & Kế Toán', logoUrl: '/logos/acca.png' },
-  { id: 'henkel', name: 'Henkel', category: 'Tập Đoàn Đức', logoUrl: '/logos/henkel.png' },
-  { id: 'arena-multimedia', name: 'Arena Multimedia', category: 'Mỹ Thuật Đa Phương Tiện', logoUrl: '/logos/arena-multimedia.png' },
-  { id: 'sanofi', name: 'Sanofi', category: 'Dược Phẩm Đa Quốc Gia', logoUrl: '/logos/sanofi.png' },
-  { id: 'vacs', name: 'VACS Vietnam Airlines', category: 'Hàng Không & Suất Ăn', logoUrl: '/logos/vacs.png' },
-  { id: 'fpt', name: 'FPT Corporation', category: 'Tập Đoàn Công Nghệ Việt', logoUrl: '/logos/fpt.png' },
-  { id: 'htv7', name: 'HTV7', category: 'Kênh TV Trực Tiếp', logoUrl: '/logos/htv7.png' },
-  { id: 'vtv3', name: 'VTV3', category: 'Kênh Quốc Gia VTV', logoUrl: '/logos/vtv3.png' },
-  { id: 'vtv9', name: 'VTV9', category: 'Kênh TV Miền Nam', logoUrl: '/logos/vtv9.png' },
-  { id: 'vtv8', name: 'VTV8', category: 'Kênh TV Miền Trung', logoUrl: '/logos/vtv8.png' },
-  { id: 'htv9', name: 'HTV9', category: 'Kênh Thời Sự & Tin Tức', logoUrl: '/logos/htv9.png' },
-  { id: 'vtvcab-styletv', name: 'VTVCab Style TV', category: 'Kênh Phong Cách Sống', logoUrl: '/logos/vtvcab-styletv.png' },
-  { id: 'toan-canh-24h', name: 'Toàn Cảnh 24h VTV9', category: 'Chương Trình TV Show', logoUrl: '/logos/toan-canh-24h.png' },
-  { id: 'thoi-su-drt1', name: 'Thời Sự DRT1 Đà Nẵng', category: 'Truyền Hình Đà Nẵng', logoUrl: '/logos/thoi-su-drt1.png' },
-  { id: 'tuoi-tre-online', name: 'Báo Tuổi Trẻ Online', category: 'Cơ Quan Ngôn Luận', logoUrl: '/logos/tuoi-tre-online.png' },
-  { id: 'tieng-cuoi-sinh-vien', name: 'Tiếng Cười Sinh Viên HTV7', category: 'Show Truyền Hình HTV7', logoUrl: '/logos/tieng-cuoi-sinh-vien.png' },
-  { id: 'tin-nhanh-18h', name: 'Tin Nhanh 18h Kiên Giang', category: 'Truyền Hình Kiên Giang', logoUrl: '/logos/tin-nhanh-18h.png' },
-  { id: 'thtpct', name: 'THTPCT Cần Thơ', category: 'Đài Truyền Hình Cần Thơ', logoUrl: '/logos/thtpct.png' },
-  { id: 'thtg', name: 'THTG Tiền Giang', category: 'Đài Truyền Hình Tiền Giang', logoUrl: '/logos/thtg.png' },
-  { id: 'thdt', name: 'THĐT Đồng Tháp', category: 'Đài Truyền Hình Đồng Tháp', logoUrl: '/logos/thdt.png' },
-  { id: 'chuyen-trua-12g', name: 'Chuyện Trưa 12h HTV7/HTV9', category: 'Show MC Xuân Hiến Dẫn', logoUrl: '/logos/chuyen-trua-12g.png' },
-  { id: 'todaytv', name: 'TodayTV', category: 'Kênh Truyền Hình TodayTV', logoUrl: '/logos/todaytv.png' },
-  { id: 'sctv12', name: 'SCTV12', category: 'Kênh Truyền Hình Cáp', logoUrl: '/logos/sctv12.png' },
-  { id: 'htv-coop', name: 'HTV Co.op', category: 'Kênh Mua Sắm HTV', logoUrl: '/logos/htv-coop.png' },
-  { id: 'vgs-shop', name: 'VGS Shop', category: 'Kênh Shopping Livestream', logoUrl: '/logos/vgs-shop.png' },
-  { id: 'vtv-hyundai', name: 'VTV Hyundai', category: 'Kênh Truyền Hình Mua Sắm', logoUrl: '/logos/vtv-hyundai.png' },
+  { id: 'baoviet', name: 'Bảo Việt Group', category: 'Tài Chính & Bảo Hiểm', logoUrl: '/logos/baoviet.webp' },
+  { id: 'coca-cola', name: 'Coca-Cola', category: 'FMCG & Đồ Uống', logoUrl: '/logos/coca-cola.webp' },
+  { id: 'dam-ca-mau', name: 'Đạm Cà Mau', category: 'Nông Nghiệp & Phân Bón', logoUrl: '/logos/dam-ca-mau.webp' },
+  { id: 'prudential', name: 'Prudential', category: 'Bảo Hiểm Nhân Thọ', logoUrl: '/logos/prudential.webp' },
+  { id: 'hd-saison', name: 'HD SAISON', category: 'Tài Chính Tiêu Dùng', logoUrl: '/logos/hd-saison.webp' },
+  { id: 'dell', name: 'Dell Technology', category: 'Công Nghệ & Thiết Bị', logoUrl: '/logos/dell.webp' },
+  { id: 'samsung', name: 'Samsung', category: 'Tập Đoàn Điện Tử 4K', logoUrl: '/logos/samsung.webp' },
+  { id: 'th-true-milk', name: 'TH True Milk', category: 'Thực Phẩm Sữa TH', logoUrl: '/logos/th-true-milk.webp' },
+  { id: 'scg-trading', name: 'SCG Trading', category: 'Tập Đoàn Đa Quốc Gia', logoUrl: '/logos/scg-trading.webp' },
+  { id: 'bitis', name: 'Biti\'s', category: 'Thương Hiệu Giày Việt', logoUrl: '/logos/bitis.webp' },
+  { id: 'unilever', name: 'Unilever', category: 'Hóa Mỹ Phẩm Đa Quốc Gia', logoUrl: '/logos/unilever.webp' },
+  { id: 'phong-phu', name: 'Phong Phú Corp', category: 'Dệt May & Sản Xuất', logoUrl: '/logos/phong-phu.webp' },
+  { id: 'omo', name: 'OMO', category: 'Thương Hiệu Hàng Đầu', logoUrl: '/logos/omo.webp' },
+  { id: 'generali', name: 'Generali', category: 'Tập Đoàn Bảo Hiểm', logoUrl: '/logos/generali.webp' },
+  { id: 'chupa-chups', name: 'Chupa Chups', category: 'Bánh Kẹo Quốc Tế', logoUrl: '/logos/chupa-chups.webp' },
+  { id: 'scg-chemicals', name: 'SCG Chemicals', category: 'Hóa Chất & Công Nghiệp', logoUrl: '/logos/scg-chemicals.webp' },
+  { id: 'acca', name: 'ACCA Think Ahead', category: 'Tài Chính & Kế Toán', logoUrl: '/logos/acca.webp' },
+  { id: 'henkel', name: 'Henkel', category: 'Tập Đoàn Đức', logoUrl: '/logos/henkel.webp' },
+  { id: 'arena-multimedia', name: 'Arena Multimedia', category: 'Mỹ Thuật Đa Phương Tiện', logoUrl: '/logos/arena-multimedia.webp' },
+  { id: 'sanofi', name: 'Sanofi', category: 'Dược Phẩm Đa Quốc Gia', logoUrl: '/logos/sanofi.webp' },
+  { id: 'vacs', name: 'VACS Vietnam Airlines', category: 'Hàng Không & Suất Ăn', logoUrl: '/logos/vacs.webp' },
+  { id: 'fpt', name: 'FPT Corporation', category: 'Tập Đoàn Công Nghệ Việt', logoUrl: '/logos/fpt.webp' },
+  { id: 'htv7', name: 'HTV7', category: 'Kênh TV Trực Tiếp', logoUrl: '/logos/htv7.webp' },
+  { id: 'vtv3', name: 'VTV3', category: 'Kênh Quốc Gia VTV', logoUrl: '/logos/vtv3.webp' },
+  { id: 'vtv9', name: 'VTV9', category: 'Kênh TV Miền Nam', logoUrl: '/logos/vtv9.webp' },
+  { id: 'vtv8', name: 'VTV8', category: 'Kênh TV Miền Trung', logoUrl: '/logos/vtv8.webp' },
+  { id: 'htv9', name: 'HTV9', category: 'Kênh Thời Sự & Tin Tức', logoUrl: '/logos/htv9.webp' },
+  { id: 'vtvcab-styletv', name: 'VTVCab Style TV', category: 'Kênh Phong Cách Sống', logoUrl: '/logos/vtvcab-styletv.webp' },
+  { id: 'toan-canh-24h', name: 'Toàn Cảnh 24h VTV9', category: 'Chương Trình TV Show', logoUrl: '/logos/toan-canh-24h.webp' },
+  { id: 'thoi-su-drt1', name: 'Thời Sự DRT1 Đà Nẵng', category: 'Truyền Hình Đà Nẵng', logoUrl: '/logos/thoi-su-drt1.webp' },
+  { id: 'tuoi-tre-online', name: 'Báo Tuổi Trẻ Online', category: 'Cơ Quan Ngôn Luận', logoUrl: '/logos/tuoi-tre-online.webp' },
+  { id: 'tieng-cuoi-sinh-vien', name: 'Tiếng Cười Sinh Viên HTV7', category: 'Show Truyền Hình HTV7', logoUrl: '/logos/tieng-cuoi-sinh-vien.webp' },
+  { id: 'tin-nhanh-18h', name: 'Tin Nhanh 18h Kiên Giang', category: 'Truyền Hình Kiên Giang', logoUrl: '/logos/tin-nhanh-18h.webp' },
+  { id: 'thtpct', name: 'THTPCT Cần Thơ', category: 'Đài Truyền Hình Cần Thơ', logoUrl: '/logos/thtpct.webp' },
+  { id: 'thtg', name: 'THTG Tiền Giang', category: 'Đài Truyền Hình Tiền Giang', logoUrl: '/logos/thtg.webp' },
+  { id: 'thdt', name: 'THĐT Đồng Tháp', category: 'Đài Truyền Hình Đồng Tháp', logoUrl: '/logos/thdt.webp' },
+  { id: 'chuyen-trua-12g', name: 'Chuyện Trưa 12h HTV7/HTV9', category: 'Show MC Xuân Hiến Dẫn', logoUrl: '/logos/chuyen-trua-12g.webp' },
+  { id: 'todaytv', name: 'TodayTV', category: 'Kênh Truyền Hình TodayTV', logoUrl: '/logos/todaytv.webp' },
+  { id: 'sctv12', name: 'SCTV12', category: 'Kênh Truyền Hình Cáp', logoUrl: '/logos/sctv12.webp' },
+  { id: 'htv-coop', name: 'HTV Co.op', category: 'Kênh Mua Sắm HTV', logoUrl: '/logos/htv-coop.webp' },
+  { id: 'vgs-shop', name: 'VGS Shop', category: 'Kênh Shopping Livestream', logoUrl: '/logos/vgs-shop.webp' },
+  { id: 'vtv-hyundai', name: 'VTV Hyundai', category: 'Kênh Truyền Hình Mua Sắm', logoUrl: '/logos/vtv-hyundai.webp' },
 ];
 
 export const defaultResources: ResourceItem[] = [{

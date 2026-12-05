@@ -86,7 +86,7 @@ export function CoursesSection({ lang, initialCourses, isEditActive = false, onE
           <div className="shrink-0">
             <a 
               href="tel:0813131385" 
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-700 text-white text-xs font-bold hover:bg-orange-800 transition-colors shadow-sm"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>{isVi ? 'Báo Phí & Đăng Ký: 0813.13.13.85' : 'Tuition & Enrollment: 0813.13.13.85'}</span>
@@ -113,13 +113,13 @@ export function CoursesSection({ lang, initialCourses, isEditActive = false, onE
                       src={thumbUrl}
                       alt={course.title}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                      priority={idx < 2}
+                      priority={false}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                     
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="px-2.5 py-1 text-xs font-mono font-bold bg-orange-600 text-white shadow-md rounded-lg">
+                      <span className="px-2.5 py-1 text-xs font-mono font-bold bg-orange-700 text-white shadow-md rounded-lg">
                         {course.code}
                       </span>
                       <span className="text-[11px] font-mono text-white bg-slate-900/80 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20 font-semibold truncate max-w-[170px]">
@@ -183,7 +183,7 @@ export function CoursesSection({ lang, initialCourses, isEditActive = false, onE
 
                     <Link href={`/course/${encodeURIComponent(course.id)}`} prefetch={false}
                       aria-label={`${isVi ? 'Xem chi tiết khóa học' : 'View syllabus'}: ${course.title}`}
-                      className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3 after:absolute after:inset-0 after:rounded-2xl"
+                      className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 hover:bg-orange-700 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3 after:absolute after:inset-0 after:rounded-2xl"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>{isVi ? 'Xem chi tiết khóa học' : 'View Syllabus Details'}</span>
@@ -217,13 +217,13 @@ export function CoursesSection({ lang, initialCourses, isEditActive = false, onE
                               src={thumbUrl}
                               alt={course.title}
                               sizes="(max-width: 768px) 85vw, 380px"
-                              priority={idx < 2}
+                              priority={false}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                             
                             <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                              <span className="px-2.5 py-1 text-xs font-mono font-bold bg-orange-600 text-white shadow-md rounded-lg">
+                              <span className="px-2.5 py-1 text-xs font-mono font-bold bg-orange-700 text-white shadow-md rounded-lg">
                                 {course.code}
                               </span>
                               <span className="text-[11px] font-mono text-white bg-slate-900/80 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20 font-semibold truncate max-w-[170px]">
@@ -287,7 +287,7 @@ export function CoursesSection({ lang, initialCourses, isEditActive = false, onE
 
                             <Link href={`/course/${encodeURIComponent(course.id)}`} prefetch={false}
                       aria-label={`${isVi ? 'Xem chi tiết khóa học' : 'View syllabus'}: ${course.title}`}
-                              className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3 after:absolute after:inset-0 after:rounded-2xl"
+                              className="w-full py-2.5 px-4 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 hover:bg-orange-700 hover:text-white font-bold text-xs tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-3 after:absolute after:inset-0 after:rounded-2xl"
                             >
                               <BookOpen className="w-3.5 h-3.5" />
                               <span>{isVi ? 'Xem chi tiết khóa học' : 'View Syllabus Details'}</span>

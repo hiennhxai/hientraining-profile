@@ -89,6 +89,8 @@ export function TestimonialCarousel({ lang, testimonials }: TestimonialCarouselP
                       {item.avatarUrl ? (
                         <img loading="lazy" decoding="async" src={item.avatarUrl} 
                           alt={item.name} 
+                          width={48}
+                          height={48}
                           className="w-12 h-12 rounded-full object-cover border-2 border-slate-700"
                         />
                       ) : (

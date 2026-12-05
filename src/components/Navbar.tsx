@@ -126,8 +126,10 @@ export function Navbar({ lang, onToggleLang, isDetecting, activePage, onSelectPa
             {/* Admin Login Button */}
             {onOpenAdmin && (
               <button
+                type="button"
+                aria-label="Quản Trị Hệ Thống"
                 onClick={onOpenAdmin}
-                className="hidden sm:inline-flex items-center justify-center w-9 h-9 text-slate-500 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-colors border border-transparent hover:border-orange-200"
+                className="hidden sm:inline-flex items-center justify-center w-9 h-9 text-slate-600 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-colors border border-transparent hover:border-orange-200"
                 title="Quản Trị Hệ Thống"
               >
                 <Settings className="w-5 h-5" />
@@ -136,7 +138,7 @@ export function Navbar({ lang, onToggleLang, isDetecting, activePage, onSelectPa
 
             <a
               href="tel:0813131385"
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-all shadow-sm hover:shadow-md"
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg bg-orange-700 text-white hover:bg-orange-800 transition-all shadow-sm hover:shadow-md"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>Tư Vấn Ngay</span>
@@ -204,7 +206,7 @@ export function Navbar({ lang, onToggleLang, isDetecting, activePage, onSelectPa
               )}
               <a
                 href="tel:0813131385"
-                className="w-full flex items-center justify-center gap-2 py-3.5 text-sm font-bold rounded-xl bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-md"
+                className="w-full flex items-center justify-center gap-2 py-3.5 text-sm font-bold rounded-xl bg-orange-700 text-white hover:bg-orange-800 transition-colors shadow-md"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>Hotline/Zalo: 0813.13.13.85</span>

@@ -63,16 +63,16 @@ export function HeroSection({ lang, initialGeneral, onSelectCourse, isEditActive
       <div className="hero-in relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
-          {/* Mobile-only Portrait (shown above text on small screens) */}
-          <div className="lg:hidden flex justify-center mb-2">
-            <div className="w-72 max-w-full px-4 sm:w-80 transition-transform hover:-translate-y-2 hover:scale-[1.02] duration-300">
-              <HeroPortraitShowcase lang={lang} />
+          {/* Single Responsive Portrait Showcase (Top on Mobile, Right Column on Desktop) */}
+          <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center lg:block mb-2 lg:mb-0">
+            <div className="w-72 max-w-full px-4 sm:w-80 lg:w-full lg:px-0 transition-transform hover:-translate-y-2 hover:scale-[1.02] duration-300 lg:transition-none lg:hover:translate-y-0 lg:hover:scale-100">
+              <HeroPortraitShowcase lang={lang} initialGeneral={gen} />
             </div>
           </div>
           
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 order-2 lg:order-1">
             {/* Section Tag Badge */}
-            <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 text-xs font-mono font-bold uppercase tracking-wider shadow-2xs">
+            <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 text-xs font-mono font-bold uppercase tracking-wider shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>{isVi ? 'ĐÀO TẠO MC, LUYỆN GIỌNG VÀ LIVESTREAM 1 KÈM 1' : '1-ON-1 MC, VOICE AND LIVESTREAM COACHING'}</span>
             </div>
@@ -133,7 +133,7 @@ export function HeroSection({ lang, initialGeneral, onSelectCourse, isEditActive
 
               <div className="flex flex-wrap items-center gap-4 mb-8">
                 <Link href="/courses"
-                  className="relative overflow-hidden px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 transition-all duration-300 shadow-lg hover:shadow-orange-500/30 flex items-center gap-2 group cursor-pointer hover:-translate-y-1"
+                  className="relative overflow-hidden px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-orange-700 to-amber-700 hover:from-orange-600 hover:to-amber-600 transition-all duration-300 shadow-lg hover:shadow-orange-500/30 flex items-center gap-2 group cursor-pointer hover:-translate-y-1"
                 >
                   <div className="absolute inset-0 bg-white/20 -skew-x-12 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
                   <span className="relative z-10">{t.hero_btn1}</span>
@@ -155,9 +155,9 @@ export function HeroSection({ lang, initialGeneral, onSelectCourse, isEditActive
                   onEdit={() => triggerEdit('phoneHotline', 'Số Điện Thoại Hotline', gen.phoneHotline || '0813 13 13 85')}
                 >
                   <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-orange-600" />
-                    <span className="text-slate-500">{isVi ? 'Tư vấn trực tiếp:' : 'Direct Hotline:'}</span>
-                    <a href={`tel:${(gen.phoneHotline || '0813131385').replace(/\s/g, '')}`} className="font-bold text-slate-900 hover:text-orange-600 transition-colors">
+                    <Phone className="w-4 h-4 text-orange-700" />
+                    <span className="text-slate-600">{isVi ? 'Tư vấn trực tiếp:' : 'Direct Hotline:'}</span>
+                    <a href={`tel:${(gen.phoneHotline || '0813131385').replace(/\s/g, '')}`} className="font-bold text-slate-900 hover:text-orange-700 transition-colors">
                       {gen.phoneHotline || '0813 13 13 85'}
                     </a>
                   </div>
@@ -171,20 +171,15 @@ export function HeroSection({ lang, initialGeneral, onSelectCourse, isEditActive
                   onEdit={() => triggerEdit('emailContact', 'Email Liên Hệ', gen.emailContact || 'admin@xuanhien.info')}
                 >
                   <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-amber-600" />
-                    <span className="text-slate-500">{isVi ? 'Email liên hệ:' : 'Email Inquiry:'}</span>
-                    <a href={`mailto:${gen.emailContact || 'admin@xuanhien.info'}`} className="font-bold text-slate-900 hover:text-orange-600 transition-colors">
+                    <Mail className="w-4 h-4 text-amber-700" />
+                    <span className="text-slate-600">{isVi ? 'Email liên hệ:' : 'Email Inquiry:'}</span>
+                    <a href={`mailto:${gen.emailContact || 'admin@xuanhien.info'}`} className="font-bold text-slate-900 hover:text-orange-700 transition-colors">
                       {gen.emailContact || 'admin@xuanhien.info'}
                     </a>
                   </div>
                 </EditableWrapper>
               </div>
             </div>
-          </div>
-
-          {/* Right Column: Personal Brand Portrait Showcase (Frameless Faded Edge + Floating Hover) */}
-          <div className="lg:col-span-4 hidden lg:block">
-            <HeroPortraitShowcase lang={lang} />
           </div>
 
         </div>

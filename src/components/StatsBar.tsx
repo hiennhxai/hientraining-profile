@@ -38,7 +38,7 @@ export function StatsBar({ lang, initialGeneral, initialCourses, isEditActive = 
             label="Sửa Số Liệu 1"
             onEdit={() => triggerEdit('stat1Value', 'Số Liệu 1', gen.stat1Value || '12+')}
           >
-            <b className="text-3xl sm:text-4xl font-black font-mono text-orange-600">
+            <b className="text-3xl sm:text-4xl font-black font-mono text-orange-700">
               {gen.stat1Value || '12+'}
             </b>
           </EditableWrapper>
@@ -61,7 +61,7 @@ export function StatsBar({ lang, initialGeneral, initialCourses, isEditActive = 
             label="Sửa Số Liệu 2"
             onEdit={() => triggerEdit('stat2Value', 'Số Liệu 2', gen.stat2Value || '08+')}
           >
-            <b className="text-3xl sm:text-4xl font-black font-mono text-amber-600">
+            <b className="text-3xl sm:text-4xl font-black font-mono text-amber-700">
               {gen.stat2Value || '08+'}
             </b>
           </EditableWrapper>
@@ -84,7 +84,7 @@ export function StatsBar({ lang, initialGeneral, initialCourses, isEditActive = 
             label="Sửa Số Liệu 3"
             onEdit={() => triggerEdit('stat3Value', 'Số Liệu 3', gen.stat3Value || '14+')}
           >
-            <b className="text-3xl sm:text-4xl font-black font-mono text-orange-600">
+            <b className="text-3xl sm:text-4xl font-black font-mono text-orange-700">
               {gen.stat3Value || '14+'}
             </b>
           </EditableWrapper>
@@ -130,7 +130,7 @@ export function StatsBar({ lang, initialGeneral, initialCourses, isEditActive = 
             label="Sửa Số Liệu 5"
             onEdit={() => triggerEdit('stat5Value', 'Số Liệu 5', gen.stat5Value || '500+')}
           >
-            <b className="text-3xl sm:text-4xl font-black font-mono text-orange-600">
+            <b className="text-3xl sm:text-4xl font-black font-mono text-orange-700">
               {gen.stat5Value || '500+'}
             </b>
           </EditableWrapper>

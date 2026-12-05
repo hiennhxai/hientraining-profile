@@ -154,6 +154,7 @@ export default async function RootLayout({ children, modal }: { children: React.
               streetAddress: 'BILY STUDIO, Nhà Bè / Quận 7',
               addressLocality: 'Thành phố Hồ Chí Minh',
               addressRegion: 'TP.HCM',
+              postalCode: '700000',
               addressCountry: 'VN',
             },
             geo: {

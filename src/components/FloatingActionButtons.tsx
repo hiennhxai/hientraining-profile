@@ -141,8 +141,10 @@ export function FloatingActionButtons({ lang, onToggleLang, isEditActive, onEdit
       
       {/* Phone Icon */}
       <a 
-        href="tel:0813131385" 
-        className="relative flex items-center justify-center w-12 h-12 bg-emerald-500 text-white rounded-full shadow-lg hover:scale-110 transition-transform duration-300 animate-float group overflow-hidden"
+        href="tel:0813131385"
+        aria-label="Gọi Hotline tư vấn 0813 13 13 85"
+        title="Hotline: 0813 13 13 85"
+        className="relative flex items-center justify-center w-12 h-12 bg-emerald-700 text-white rounded-full shadow-lg hover:scale-110 transition-transform duration-300 animate-float group overflow-hidden"
       >
         <Phone className="w-5 h-5 animate-wiggle" />
         <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-shimmer" />
@@ -162,7 +164,7 @@ export function FloatingActionButtons({ lang, onToggleLang, isEditActive, onEdit
               href={gen.zaloLink || "https://zalo.me/84813131385"}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2.5 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 transition-colors whitespace-nowrap"
+              className="flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white rounded-full shadow-lg hover:bg-blue-800 transition-colors whitespace-nowrap"
               title="Zalo"
             >
               <span className="font-bold text-sm tracking-wide">Zalo</span>
@@ -178,7 +180,7 @@ export function FloatingActionButtons({ lang, onToggleLang, isEditActive, onEdit
               href={gen.messengerLink || "https://m.me/yourpage"}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2.5 bg-[#0084FF] text-white rounded-full shadow-lg hover:bg-blue-600 transition-colors whitespace-nowrap"
+              className="flex items-center gap-2 px-4 py-2.5 bg-[#0066CC] text-white rounded-full shadow-lg hover:bg-blue-800 transition-colors whitespace-nowrap"
               title="Messenger"
             >
               <svg viewBox="0 0 36 36" className="w-5 h-5 fill-current">

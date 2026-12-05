@@ -3,8 +3,6 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { LiveSocialProof } from "../components/LiveSocialProof";
-import { AiAssistantWidget } from "../components/AiAssistantWidget";
 import { FloatingActionButtons } from "../components/FloatingActionButtons";
 import { getAdminData, saveAdminData } from "../data/adminStore";
 import { supabase } from '../lib/supabase';
@@ -13,6 +11,8 @@ import { applyTypography } from "../utils/typographyEngine";
 import { Language } from "../types";
 import { usePathname, useRouter } from "next/navigation";
 import dynamic from 'next/dynamic';
+
+const AiAssistantWidget = dynamic(() => import('../components/AiAssistantWidget').then(mod => mod.AiAssistantWidget), { ssr: false });
 
 const AdminLoginModal = dynamic(() => import('../components/AdminLoginModal').then(mod => mod.AdminLoginModal), { ssr: false });
 const AdminPortalModal = dynamic(() => import('../components/AdminPortalModal').then(mod => mod.AdminPortalModal), { ssr: false });
@@ -125,8 +125,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       />
 
       <main>
-        <AiAssistantWidget />
-      {children}
+        {children}
       </main>
 
       <Footer 
@@ -136,16 +135,19 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         onEditField={handleOpenEditField}
       />
 
-      <FloatingActionButtons 
-        lang={lang} 
-        onToggleLang={handleToggleLang} 
-        isEditActive={isAdminMode && isEditActive}
-        onEditField={handleOpenEditField}
-        onOpenAdmin={() => {
-          if (isAdminMode) setIsAdminOpen(true);
-          else setIsAdminLoginOpen(true);
-        }}
-      />
+      <aside aria-label="Công cụ liên hệ nhanh">
+        <AiAssistantWidget />
+        <FloatingActionButtons 
+          lang={lang} 
+          onToggleLang={handleToggleLang} 
+          isEditActive={isAdminMode && isEditActive}
+          onEditField={handleOpenEditField}
+          onOpenAdmin={() => {
+            if (isAdminMode) setIsAdminOpen(true);
+            else setIsAdminLoginOpen(true);
+          }}
+        />
+      </aside>
 
       {isAdminLoginOpen && (
         <AdminLoginModal
