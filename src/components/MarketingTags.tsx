@@ -1,7 +1,7 @@
 'use client';
 
 import Script from 'next/script';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 const publicSite = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hientraining.com');
 const gaId = (process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? 'G-PWN56EC56G').trim();
@@ -15,22 +15,38 @@ const isPublicSite = () => window.location.origin === publicSite.origin;
 
 export function MarketingTags() {
   const enabled = useSyncExternalStore(subscribe, isPublicSite, serverSnapshot);
-  if (!enabled) return null;
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let activated = false;
+    const activate = () => {
+      if (activated) return;
+      activated = true;
+      setReady(true);
+    };
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    events.forEach(evt => window.addEventListener(evt, activate, { once: true, passive: true }));
+    const timer = window.setTimeout(activate, 4500);
+    return () => {
+      events.forEach(evt => window.removeEventListener(evt, activate));
+      window.clearTimeout(timer);
+    };
+  }, [enabled]);
+
+  if (!enabled || !ready) return null;
 
   return (
     <>
       {/^G-[A-Z0-9]+$/.test(gaId) && (
-        <>
-          <Script id="google-analytics-config" strategy="lazyOnload">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              window.gtag = function(){window.dataLayer.push(arguments);};
-              window.gtag('js', new Date());
-              window.gtag('config', ${JSON.stringify(gaId)});
-            `}
-          </Script>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" />
-        </>
+        <Script id="google-analytics-config" strategy="lazyOnload">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
+            window.gtag('config', ${JSON.stringify(gaId)});
+          `}
+        </Script>
       )}
       {/^GTM-[A-Z0-9]+$/.test(gtmId) && (
         <Script id="google-tag-manager" strategy="lazyOnload">

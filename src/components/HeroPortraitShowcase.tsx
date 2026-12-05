@@ -39,19 +39,22 @@ export function HeroPortraitShowcase({ lang, initialGeneral }: HeroPortraitShowc
 
   return (
     <div className="relative w-full max-w-md mx-auto flex items-center justify-center p-2 group">
-      {/* Background Soft Glow Spotlight Aura */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/25 via-amber-500/15 to-transparent rounded-full blur-3xl scale-110 pointer-events-none group-hover:from-orange-500/35 group-hover:via-amber-500/25 transition-all duration-700" />
-      <div className="absolute -bottom-10 inset-x-10 h-32 bg-orange-400/20 rounded-full blur-2xl pointer-events-none group-hover:bg-orange-500/30 transition-all duration-700" />
+      {/* Lightweight Radial Glow Spotlight (Zero GPU blur stall for crisp LCP) */}
+      <div
+        className="absolute inset-0 rounded-full scale-105 pointer-events-none"
+        style={{ background: 'radial-gradient(circle at 50% 45%, rgba(249,115,22,0.18), rgba(245,158,11,0.08) 45%, transparent 72%)' }}
+      />
 
       {/* Main Frameless Floating Portrait Container */}
       <div className="relative z-10 w-full aspect-[4/5] flex items-center justify-center overflow-visible">
         
-        {/* Soft All-Edges Faded Image (All 4 sides softly fade into background, pops up on hover) */}
-        <div className="relative w-full h-full transition-all duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.04]">
+        {/* Soft All-Edges Faded Image */}
+        <div className="relative w-full h-full">
           <Image src={portraitUrl || "/og-image.jpg"}
             alt="MC Nguyễn Hồng Xuân Hiến — Personal Brand Portrait"
             fill
             priority
+            decoding="sync"
             fetchPriority="high"
             sizes="(max-width: 640px) 288px, (max-width: 1024px) 320px, 400px"
             style={{
@@ -59,7 +62,7 @@ export function HeroPortraitShowcase({ lang, initialGeneral }: HeroPortraitShowc
               maskImage: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.85) 70%, rgba(0,0,0,0) 96%)',
               WebkitMaskImage: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.85) 70%, rgba(0,0,0,0) 96%)',
             }}
-            className="object-cover object-top transition-transform duration-500 filter drop-shadow-[0_15px_25px_rgba(249,115,22,0.15)] group-hover:drop-shadow-[0_25px_35px_rgba(249,115,22,0.3)]"
+            className="object-cover object-top"
           />
         </div>
 

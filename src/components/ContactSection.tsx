@@ -8,8 +8,24 @@ import { Logo } from './Logo';
 import { EditableWrapper } from './EditableWrapper';
 import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { getAdminData } from '../data/adminStore';
-import Script from 'next/script';
 import { trackConsultationLead } from './MarketingTags';
+
+let recaptchaPromise: Promise<void> | null = null;
+function loadRecaptchaScript(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve();
+  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+  if (!siteKey || (window as any).grecaptcha) return Promise.resolve();
+  if (recaptchaPromise) return recaptchaPromise;
+  recaptchaPromise = new Promise<void>((resolve) => {
+    const script = document.createElement('script');
+    script.src = `https://www.google.com/recaptcha/api.js?render=${siteKey}`;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => resolve();
+    document.head.appendChild(script);
+  });
+  return recaptchaPromise;
+}
 
 interface ContactSectionProps {
   lang: Language;
@@ -63,7 +79,10 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
     try {
       let recaptchaToken = '';
       const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-      
+
+      if (siteKey && !(window as any).grecaptcha) {
+        await loadRecaptchaScript();
+      }
       if (siteKey && (window as any).grecaptcha) {
         recaptchaToken = await new Promise<string>((resolve) => {
           (window as any).grecaptcha.ready(async () => {
@@ -145,9 +164,6 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
 
   return (
     <section id="contact" className="scroll-mt-24 py-6 sm:py-8 bg-slate-50 relative border-b border-slate-200">
-      {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && (
-        <Script src={`https://www.google.com/recaptcha/api.js?render=${process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}`} strategy="lazyOnload" />
-      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column Contact Details */}
@@ -383,7 +399,7 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
                       </div>
                     )}
                     {submitError && <p role="alert" className="text-sm font-medium text-red-800">{submitError}</p>}
-                    <button type="submit" disabled={isSubmitting} className="w-full py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all">
+                    <button type="submit" disabled={isSubmitting} className="w-full py-3 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all">
                       {isSubmitting ? (isVi ? 'Đang gửi...' : 'Sending...') : (isVi ? 'XÁC NHẬN LỊCH HẸN' : 'CONFIRM SCHEDULE')}
                     </button>
                   </form>
@@ -396,7 +412,12 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
                 )}
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form
+                onSubmit={handleSubmit}
+                onFocusCapture={() => { void loadRecaptchaScript(); }}
+                onPointerDownCapture={() => { void loadRecaptchaScript(); }}
+                className="space-y-4"
+              >
                 <div>
                   <label htmlFor={fieldId + "-name"} className="block text-xs font-bold text-slate-700 mb-1">
                     {isVi ? 'Họ và tên của bạn' : 'Your Full Name'}
@@ -496,7 +517,7 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
 
                 <button type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
+                  className="w-full py-3.5 px-6 rounded-xl bg-orange-700 hover:bg-orange-800 disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
                 >
                   {isSubmitting ? (
                     isVi ? 'Đang gửi...' : 'Sending...'

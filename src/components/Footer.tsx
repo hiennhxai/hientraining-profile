@@ -193,33 +193,33 @@ export function Footer({ lang, onNavigatePage, onOpenAdminLogin, isEditActive = 
             <h2 className="font-mono font-bold text-slate-900 uppercase tracking-wider text-xs">
               {isVi ? 'Danh Mục Trang Web' : 'Site Navigation'}
             </h2>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-xs font-semibold text-slate-700">
-              <div className="space-y-1.5">
-                <Link href="/" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-xs font-semibold text-slate-700">
+              <div className="space-y-1">
+                <Link href="/" onClick={handleNav} className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors cursor-pointer text-left">
                   › {isVi ? 'Trang chủ' : 'Home'}
                 </Link>
-                <Link href="/about" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
+                <Link href="/about" onClick={handleNav} className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors cursor-pointer text-left">
                   › {t.nav_about}
                 </Link>
-                <Link href="/courses" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
+                <Link href="/courses" onClick={handleNav} className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors cursor-pointer text-left">
                   › {t.nav_courses}
                 </Link>
-                <Link href="/services" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
+                <Link href="/services" onClick={handleNav} className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors cursor-pointer text-left">
                   › {t.nav_services}
                 </Link>
               </div>
 
-              <div className="space-y-1.5">
-                <Link href="/projects" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
+              <div className="space-y-1">
+                <Link href="/projects" onClick={handleNav} className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors cursor-pointer text-left">
                   › {t.nav_projects}
                 </Link>
-                <Link href="/blog" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
+                <Link href="/blog" onClick={handleNav} className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors cursor-pointer text-left">
                   › {t.nav_blog}
                 </Link>
-                <Link href="/contact" onClick={handleNav} className="block hover:text-orange-600 transition-colors cursor-pointer text-left">
+                <Link href="/contact" onClick={handleNav} className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors cursor-pointer text-left">
                   › {t.nav_contact}
                 </Link>
-                <Link href="/quyen-rieng-tu" className="block hover:text-orange-600 transition-colors">
+                <Link href="/quyen-rieng-tu" className="flex items-center min-h-[28px] py-1 hover:text-orange-700 transition-colors">
                   › {isVi ? 'Quyền riêng tư' : 'Privacy notice'}
                 </Link>
               </div>

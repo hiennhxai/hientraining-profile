@@ -44,7 +44,7 @@ export const Logo: React.FC<LogoProps> = ({
             <span className={`font-black tracking-wider text-base sm:text-lg uppercase ${textColor}`}>
               {brandName}
             </span>
-            <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-orange-600 font-bold uppercase mt-0.5">
+            <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-orange-700 font-bold uppercase mt-0.5">
               {subBrandName}
             </span>
           </div>
@@ -109,7 +109,7 @@ export const Logo: React.FC<LogoProps> = ({
           <span className={`font-black tracking-wider text-base sm:text-lg uppercase ${textColor}`}>
             {brandName}
           </span>
-          <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-orange-600 font-bold uppercase mt-0.5">
+          <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-orange-700 font-bold uppercase mt-0.5">
             {subBrandName}
           </span>
         </div>
