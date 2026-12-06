@@ -319,7 +319,7 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
                     </p>
                     <button 
                       onClick={() => setShowBookingForm(true)}
-                      className="px-6 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-sm font-bold transition-all shadow-md"
+                      className="px-6 py-2 bg-orange-700 hover:bg-orange-800 text-white rounded-xl text-sm font-bold transition-all shadow-md"
                     >
                       {isVi ? 'Nhấp vào đây đặt lịch' : 'Click here to book a schedule'}
                     </button>
@@ -352,6 +352,7 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
                         <input id={fieldId + "-bookingDate"}
                           type="date"
                           required
+                          min={new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' })}
                           value={formData.bookingDate}
                           onChange={(e) => setFormData({ ...formData, bookingDate: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:border-orange-500"

@@ -11,30 +11,32 @@ const calendarDate = (date: Date) => date.toISOString().replace(/[-:]/g, '').rep
 
 export async function POST(request: Request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip');
+
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ error: 'Dữ liệu gửi lên không hợp lệ.' }, { status: 400 });
+  }
+  const isBooking = body.isBookingUpdate === true;
   if (ip) {
+    const rateKey = ip + ':' + (isBooking ? 'booking' : 'contact');
     const now = Date.now();
     if (rateLimitMap.size > 500) {
       for (const [key, timestamps] of rateLimitMap) {
         if (now - timestamps[timestamps.length - 1] >= rateLimitWindow) rateLimitMap.delete(key);
       }
     }
-    const recent = (rateLimitMap.get(ip) ?? []).filter(time => now - time < rateLimitWindow);
-    if (recent.length >= 3) {
+    const recent = (rateLimitMap.get(rateKey) ?? []).filter(time => now - time < rateLimitWindow);
+    if (recent.length >= 5) {
       return NextResponse.json({ error: 'Vui lòng đợi 2 phút trước khi gửi lại.' }, { status: 429 });
     }
-    rateLimitMap.set(ip, [...recent, now]);
+    rateLimitMap.set(rateKey, [...recent, now]);
   }
 
-  const body = await request.json().catch(() => null);
-  if (!body || typeof body !== 'object' || Array.isArray(body)) {
-    return NextResponse.json({ error: 'Dữ liệu gửi lên không hợp lệ.' }, { status: 400 });
-  }
   const name = readText(body.name, 100);
   const phone = readText(body.phone, 32);
   const email = readText(body.email, 254);
   const service = readText(body.service, 200);
   const note = readText(body.note, 1200);
-  const isBooking = body.isBookingUpdate === true;
   const date = readText(body.bookingDate, 10);
   const time = readText(body.bookingTime, 5);
   const meetingType = body.meetingType === 'Offline' ? 'Offline' : 'Online';
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
     const requestData = { name, phone, email, service: service || null };
     const { data: booking, error } = isBooking
       ? await db.from('bookings').insert({
-          ...requestData, booking_date: date, booking_time: time,
+          ...requestData, note: note || null, booking_date: date, booking_time: time,
           meeting_type: meetingType, meeting_location: location || null, status: 'pending',
         }).select('id').single()
       : await db.from('contact_submissions').insert({ ...requestData, note: note || null });
@@ -93,6 +95,8 @@ export async function POST(request: Request) {
         const form = new FormData();
         form.append('chat_id', chatId);
         form.append('caption', '🚨 <b>YÊU CẦU ĐẶT LỊCH</b>\n\n' + details +
+          '\n📚 ' + (safeService || '—') +
+          (safeNote ? '\n📝 ' + safeNote : '') +
           '\n📅 ' + date + ' lúc ' + time + '\n📍 ' + meetingType + (safeLocation ? ' — ' + safeLocation : ''));
         form.append('parse_mode', 'HTML');
         form.append('reply_markup', JSON.stringify({ inline_keyboard: [[
@@ -104,7 +108,7 @@ export async function POST(request: Request) {
           'UID:' + id + '@hientraining.com', 'DTSTAMP:' + calendarDate(new Date()),
           'DTSTART:' + calendarDate(start), 'DTEND:' + calendarDate(new Date(start.getTime() + 3_600_000)),
           'SUMMARY:' + calendarText('Hiến Training — Tư vấn ' + name),
-          'DESCRIPTION:' + calendarText('SĐT: ' + phone + '\nEmail: ' + email),
+          'DESCRIPTION:' + calendarText(['SĐT: ' + phone, 'Email: ' + email, service ? 'Dịch vụ: ' + service : '', note ? 'Ghi chú: ' + note : ''].filter(Boolean).join('\n')),
           'LOCATION:' + calendarText(location || 'Online'), 'END:VEVENT', 'END:VCALENDAR', '',
         ].join('\r\n');
         form.append('document', new Blob([calendar], { type: 'text/calendar' }), 'LichHen.ics');

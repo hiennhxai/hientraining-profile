@@ -28,6 +28,8 @@ type Booking = {
   name: string;
   phone: string;
   email: string | null;
+  service?: string | null;
+  note?: string | null;
   booking_date: string;
   booking_time: string;
   meeting_type: string;
@@ -55,24 +57,53 @@ async function createCalendarEvent(booking: Booking) {
   });
   const calendar = google.calendar({ version: 'v3', auth, timeout: 8000 });
   const eventId = createHash('sha256').update('booking:' + booking.id).digest('hex');
-  const requestBody: calendar_v3.Schema$Event = {
+  const fixedMeetLink = process.env.GOOGLE_MEET_LINK?.trim();
+  const descriptionLines = [
+    'SĐT: ' + booking.phone,
+    booking.email ? 'Email: ' + booking.email : '',
+    booking.service ? 'Dịch vụ/Khóa học: ' + booking.service : '',
+    booking.note ? 'Ghi chú: ' + booking.note : '',
+    booking.meeting_type === 'Online' && fixedMeetLink ? 'Link họp: ' + fixedMeetLink : '',
+  ].filter(Boolean);
+
+  const baseEvent: calendar_v3.Schema$Event = {
     id: eventId,
-    summary: 'Tư vấn - ' + booking.name,
-    description: 'SĐT: ' + booking.phone + (booking.email ? '\nEmail: ' + booking.email : ''),
+    summary: 'Tư vấn - ' + booking.name + (booking.service ? ' (' + booking.service.slice(0, 60) + ')' : ''),
+    description: descriptionLines.join('\n'),
     start: { dateTime: start.toISOString() },
     end: { dateTime: new Date(start.getTime() + 3_600_000).toISOString() },
-    location: booking.meeting_location,
-    conferenceData: booking.meeting_type === 'Online' ? {
+    location: booking.meeting_type === 'Online'
+      ? (fixedMeetLink || 'Online (Google Meet / Zoom)')
+      : (booking.meeting_location || undefined),
+  };
+
+  const requestBody: calendar_v3.Schema$Event = {
+    ...baseEvent,
+    conferenceData: booking.meeting_type === 'Online' && !fixedMeetLink ? {
       createRequest: { requestId: eventId, conferenceSolutionKey: { type: 'hangoutsMeet' } },
     } : undefined,
   };
+
   try {
-    const { data } = await calendar.events.insert({ calendarId, requestBody, conferenceDataVersion: 1 });
+    const { data } = await calendar.events.insert({
+      calendarId,
+      requestBody,
+      ...(requestBody.conferenceData ? { conferenceDataVersion: 1 } : {}),
+    });
     return data;
-  } catch (error) {
-    if ((error as { code?: number })?.code !== 409) throw error;
-    const { data } = await calendar.events.get({ calendarId, eventId });
-    return data;
+  } catch (error: any) {
+    const code = error?.code ?? error?.status;
+    if (code === 409) {
+      const { data } = await calendar.events.get({ calendarId, eventId });
+      return data;
+    }
+    // Consumer @gmail.com calendars reject Service Account hangoutsMeet creation (HTTP 400).
+    // Automatically fall back to creating a standard calendar event so approval succeeds cleanly.
+    if (requestBody.conferenceData && (code === 400 || String(error?.message || '').toLowerCase().includes('conference'))) {
+      const { data } = await calendar.events.insert({ calendarId, requestBody: baseEvent });
+      return data;
+    }
+    throw error;
   }
 }
 
@@ -93,19 +124,20 @@ async function decideBooking(approval: boolean, bookingId: string, legacy: boole
   const status = approval ? 'approved' : 'rejected';
   const { data: booking, error } = await db.from('bookings').update({ status })
     .eq('id', id).eq('status', 'pending')
-    .select('id,name,phone,email,booking_date,booking_time,meeting_type,meeting_location')
+    .select('id,name,phone,email,service,note,booking_date,booking_time,meeting_type,meeting_location')
     .maybeSingle<Booking>();
   if (error) throw error;
   if (!booking) return 'Lịch hẹn đã được xử lý hoặc không còn tồn tại.';
 
-  let meetLink: string | undefined;
+  let meetLink: string | undefined = process.env.GOOGLE_MEET_LINK?.trim() || undefined;
   let result = approval ? '✅ Đã phê duyệt lịch hẹn.' : '❌ Đã từ chối lịch hẹn.';
   if (approval) {
     try {
       const event = await createCalendarEvent(booking);
-      meetLink = event?.conferenceData?.entryPoints?.find(entry => entry.entryPointType === 'video')?.uri;
+      meetLink = event?.conferenceData?.entryPoints?.find(entry => entry.entryPointType === 'video')?.uri || meetLink;
       result += event ? ' Đã lưu vào Google Calendar.' : ' Google Calendar chưa được cấu hình.';
       if (meetLink) result += '\n🔗 ' + meetLink;
+      else if (booking.meeting_type === 'Online') result += '\nℹ️ Lịch Online: hãy gửi link Meet/Zoom cho khách trước giờ hẹn.';
     } catch (error) {
       const reverted = await db.from('bookings').update({ status: 'pending' }).eq('id', id).eq('status', 'approved');
       if (reverted.error) console.error('Could not restore pending status', reverted.error);
@@ -121,13 +153,25 @@ async function decideBooking(approval: boolean, bookingId: string, legacy: boole
       });
       const slot = bookingStart(booking.booking_date, booking.booking_time)
         .toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+      const locationNote = booking.meeting_type === 'Online'
+        ? (meetLink ? 'Link phòng họp Online: ' + meetLink : 'Hình thức: Online (Hiến Training sẽ gửi link Google Meet/Zoom qua Zalo hoặc Email trước giờ hẹn).')
+        : ('Địa điểm: ' + (booking.meeting_location || 'BILY STUDIO (TP.HCM)'));
       await smtp.sendMail({
         from: process.env.SMTP_EMAIL,
         to: booking.email,
         subject: approval ? 'Xác nhận lịch hẹn — Hiến Training' : 'Phản hồi đặt lịch — Hiến Training',
         text: approval
-          ? ['Lịch hẹn của bạn đã được xác nhận.', 'Thời gian: ' + slot, meetLink || booking.meeting_location].filter(Boolean).join('\n')
-          : 'Hiến Training chưa thể xác nhận khung giờ bạn chọn. Đội ngũ sẽ liên hệ để trao đổi thêm.',
+          ? [
+              'Chào ' + booking.name + ',',
+              '',
+              'Lịch hẹn tư vấn của bạn với Hiến Training đã được xác nhận.',
+              'Thời gian: ' + slot,
+              booking.service ? 'Nội dung quan tâm: ' + booking.service : '',
+              locationNote,
+              '',
+              'Hotline/Zalo hỗ trợ: 0813 13 13 85',
+            ].filter(Boolean).join('\n')
+          : 'Chào ' + booking.name + ',\n\nHiến Training chưa thể xác nhận khung giờ bạn chọn. Đội ngũ sẽ liên hệ qua số ' + booking.phone + ' để sắp xếp khung giờ phù hợp hơn.',
       });
     } catch (error) {
       console.error('Could not email booking decision', error);
