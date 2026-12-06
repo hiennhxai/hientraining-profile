@@ -126,7 +126,8 @@ ${courseInfo}
 DANH SÁCH DỊCH VỤ:
 ${serviceInfo}
 
-Hãy trả lời ngắn gọn (dưới 100 chữ), đi thẳng vào trọng tâm, có dùng emoji để thân thiện.
+Hãy trả lời ngắn gọn (dưới 100 chữ), đi thẳng vào trọng tâm, có thể dùng 1-2 emoji nhẹ nhàng để thân thiện.
+QUAN TRỌNG VỀ ĐỊNH DẠNG: Chỉ trả lời bằng văn bản thuần (plain text) tự nhiên, TUYỆT ĐỐI KHÔNG dùng bất kỳ ký tự định dạng Markdown nào như **, *, __, #, \` hay dấu ngoặc kép thừa. Khi liệt kê, chỉ cần xuống dòng gọn gàng bằng dấu gạch ngang hoặc chấm tròn.
 `;
 
     // Giữ ngữ cảnh tối đa 8 tin nhắn gần nhất để trợ lý nhớ mạch trò chuyện
@@ -176,7 +177,18 @@ Hãy trả lời ngắn gọn (dưới 100 chữ), đi thẳng vào trọng tâm
     }
     if (!response) throw lastError || new Error('All Gemini models failed');
 
-    const reply = response.text || "Xin lỗi, mình đang gặp chút sự cố kết nối. Bạn vui lòng thử lại sau nhé!";
+    const rawReply = response.text || "Xin lỗi, mình đang gặp chút sự cố kết nối. Bạn vui lòng thử lại sau nhé!";
+    const reply = rawReply
+      .replace(/```[\s\S]*?```/g, (block) => block.replace(/```[a-z]*\n?/gi, '').replace(/```/g, ''))
+      .replace(/\*\*(.*?)\*\*/g, '$1')
+      .replace(/__(.*?)__/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,!?;:]|$)/g, '$1$2')
+      .replace(/^\s*#{1,6}\s+/gm, '')
+      .replace(/^\s*\*\s+/gm, '• ')
+      .replace(/\*{2,}/g, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
 
     return NextResponse.json({ reply });
 
