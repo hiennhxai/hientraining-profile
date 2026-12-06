@@ -94,10 +94,15 @@ export async function POST(request: Request) {
         const id = String(booking.id);
         const form = new FormData();
         form.append('chat_id', chatId);
-        form.append('caption', '🚨 <b>YÊU CẦU ĐẶT LỊCH</b>\n\n' + details +
+        // Telegram sendDocument caption hard limit is 1024 chars
+        const shortNote = safeNote.length > 350 ? safeNote.slice(0, 350) + '…' : safeNote;
+        const bookingCaption = (
+          '🚨 <b>YÊU CẦU ĐẶT LỊCH</b>\n\n' + details +
           '\n📚 ' + (safeService || '—') +
-          (safeNote ? '\n📝 ' + safeNote : '') +
-          '\n📅 ' + date + ' lúc ' + time + '\n📍 ' + meetingType + (safeLocation ? ' — ' + safeLocation : ''));
+          (shortNote ? '\n📝 ' + shortNote : '') +
+          '\n📅 ' + date + ' lúc ' + time + '\n📍 ' + meetingType + (safeLocation ? ' — ' + safeLocation : '')
+        ).slice(0, 1000);
+        form.append('caption', bookingCaption);
         form.append('parse_mode', 'HTML');
         form.append('reply_markup', JSON.stringify({ inline_keyboard: [[
           { text: '✅ Phê duyệt lịch', callback_data: 'booking:approve:' + id },

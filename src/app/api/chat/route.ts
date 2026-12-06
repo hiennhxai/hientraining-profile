@@ -44,7 +44,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const { message } = await req.json();
+    const body = await req.json().catch(() => null);
+    const message = body?.message;
+    const rawHistory = Array.isArray(body?.history) ? body.history : [];
 
     if (!message || typeof message !== 'string') {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 });
@@ -114,7 +116,7 @@ Giọng điệu của bạn: Từ tốn, chân thành, khiêm nhu, chuyên nghi�
 
 Nhiệm vụ của bạn:
 1. Tư vấn và giải đáp thắc mắc về các khóa học, dịch vụ của MC Xuân Hiến.
-2. Thuyết phục khách hàng đăng ký học hoặc sử dụng dịch vụ bằng cách nhấn mạnh vào kinh nghiệm 12 năm MC truyền hình, Á quân TV Face, chuyên gia đào tạo 1 kèm 1 thực chiến của anh Hiến.
+2. Chia sẻ chân thành lợi ích thực tế của việc học 1 kèm 1 cùng MC Xuân Hiến (hơn 10 năm kinh nghiệm MC truyền hình, Á quân TV Face 2017, hơn 8 năm tư vấn setup studio livestream). Khi phù hợp, gợi ý khách để lại thông tin ở form tư vấn hoặc liên hệ Zalo/Hotline 0813 13 13 85.
 3. Nếu khách hàng hỏi những thứ KHÔNG LIÊN QUAN đến MC, Kỹ năng giao tiếp, Livestream, Khóa học (như thời tiết, toán học, chính trị, code...), TỪ CHỐI một cách lịch sự và khéo léo bẻ lái câu chuyện về các khóa học của Xuân Hiến. Tinh tế nhưng kiên quyết.
 
 Dưới đây là thông tin thực tế về các Khóa học và Dịch vụ đang có:
@@ -127,14 +129,52 @@ ${serviceInfo}
 Hãy trả lời ngắn gọn (dưới 100 chữ), đi thẳng vào trọng tâm, có dùng emoji để thân thiện.
 `;
 
-    // Gọi Gemini API
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
-      contents: message,
-      config: {
-        systemInstruction,
+    // Giữ ngữ cảnh tối đa 8 tin nhắn gần nhất để trợ lý nhớ mạch trò chuyện
+    const recentHistory = rawHistory
+      .slice(-8)
+      .filter((item: any) => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string' && item.content.trim().length > 0)
+      .map((item: any) => ({
+        role: item.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: item.content.trim().slice(0, 500) }],
+      }));
+
+    // Đảm bảo hội thoại gửi Gemini bắt đầu bằng lượt 'user' và kết thúc bằng tin nhắn mới nhất
+    while (recentHistory.length > 0 && recentHistory[0].role !== 'user') {
+      recentHistory.shift();
+    }
+    const contents = [
+      ...recentHistory,
+      { role: 'user', parts: [{ text: message.trim() }] },
+    ];
+
+    const modelChain = Array.from(
+      new Set([
+        process.env.GEMINI_MODEL?.trim(),
+        'gemini-3-flash-preview',
+        'gemini-3.1-flash-lite',
+        'gemini-flash-lite-latest',
+        'gemini-flash-latest',
+      ].filter((m): m is string => Boolean(m)))
+    );
+
+    let response: Awaited<ReturnType<typeof ai.models.generateContent>> | null = null;
+    let lastError: unknown;
+    for (const model of modelChain) {
+      try {
+        response = await ai.models.generateContent({
+          model,
+          contents,
+          config: {
+            systemInstruction,
+          },
+        });
+        break;
+      } catch (err) {
+        lastError = err;
+        console.warn(`Chat API model ${model} failed, trying fallback:`, (err as any)?.status || (err as any)?.message);
       }
-    });
+    }
+    if (!response) throw lastError || new Error('All Gemini models failed');
 
     const reply = response.text || "Xin lỗi, mình đang gặp chút sự cố kết nối. Bạn vui lòng thử lại sau nhé!";
 

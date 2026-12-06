@@ -22,20 +22,48 @@ const getAI = () => {
   return aiInstance;
 };
 
-const DEFAULT_MODEL = 'gemini-3.5-flash';
+const GEMINI_MODEL_CHAIN = Array.from(
+  new Set([
+    process.env.GEMINI_MODEL?.trim(),
+    'gemini-3-flash-preview',
+    'gemini-3.1-flash-lite',
+    'gemini-flash-lite-latest',
+    'gemini-flash-latest',
+  ].filter((m): m is string => Boolean(m)))
+);
+
+async function generateWithFallback(
+  contents: string,
+  config?: {
+    systemInstruction?: string;
+    responseMimeType?: string;
+    responseSchema?: Schema;
+  }
+) {
+  let lastError: unknown;
+  for (const model of GEMINI_MODEL_CHAIN) {
+    try {
+      return await getAI().models.generateContent({
+        model,
+        contents,
+        ...(config ? { config } : {}),
+      });
+    } catch (error) {
+      lastError = error;
+      console.warn(`Gemini model ${model} failed, trying fallback:`, (error as any)?.status || (error as any)?.message);
+    }
+  }
+  throw lastError || new Error('All Gemini models failed');
+}
 
 /**
  * Helper to generate content with a specific JSON schema
  */
 async function generateJsonContent<T>(prompt: string, schema: Schema, systemInstruction?: string): Promise<T> {
-  const response = await getAI().models.generateContent({
-    model: DEFAULT_MODEL,
-    contents: prompt,
-    config: {
-      systemInstruction,
-      responseMimeType: 'application/json',
-      responseSchema: schema,
-    }
+  const response = await generateWithFallback(prompt, {
+    systemInstruction,
+    responseMimeType: 'application/json',
+    responseSchema: schema,
   });
 
   const text = response.text;
@@ -237,10 +265,7 @@ Content to rewrite:
 ${content}
   `.trim();
 
-  const response = await getAI().models.generateContent({
-    model: DEFAULT_MODEL,
-    contents: prompt
-  });
+  const response = await generateWithFallback(prompt);
 
   return response.text || content;
 }
@@ -266,10 +291,7 @@ Article Context:
 ${context}
   `.trim();
 
-  const response = await getAI().models.generateContent({
-    model: DEFAULT_MODEL,
-    contents: prompt
-  });
+  const response = await generateWithFallback(prompt);
 
   return response.text?.trim() || 'A cinematic professional photograph, highly detailed, 8k resolution';
 }
