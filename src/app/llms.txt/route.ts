@@ -8,7 +8,7 @@ export async function GET() {
   const { general, courses, services, resources, articleEntries } = await getSiteContent();
   const hotline = general.phoneHotline || '0813 13 13 85';
   const email = general.emailContact || 'admin@xuanhien.info';
-  const location = general.studioLocation || 'TP. Hồ Chí Minh (Đào tạo Offline 1-1 & Online)';
+  const location = general.studioLocation || 'BILY STUDIO — 1886/91/25 Huỳnh Tấn Phát, Nhà Bè, TP. Hồ Chí Minh (Offline 1-1 & Online)';
 
   const lines: string[] = [
     `# ${siteName} — MC Nguyễn Hồng Xuân Hiến`,

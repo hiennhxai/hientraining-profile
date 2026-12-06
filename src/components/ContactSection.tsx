@@ -240,7 +240,7 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
               <EditableWrapper
                 isEditActive={isEditActive}
                 label="Sửa Địa Điểm Đào Tạo & Studio"
-                onEdit={() => triggerEdit('studioLocation', 'Địa Điểm Đào Tạo & Studio', gen.studioLocation || 'TP. Hồ Chí Minh (Đào tạo Offline 1-1 & Online)')}
+                onEdit={() => triggerEdit('studioLocation', 'Địa Điểm Đào Tạo & Studio', gen.studioLocation || 'BILY STUDIO — 1886/91/25 Huỳnh Tấn Phát, Nhà Bè, TP. Hồ Chí Minh (Offline 1-1 & Online)')}
               >
                 <div className="flex flex-col gap-4 p-4.5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
                   <div className="flex items-center gap-4">
@@ -252,7 +252,7 @@ export function ContactSection({ lang, initialService = '', initialGeneral, isSu
                         {isVi ? 'Địa điểm Đào tạo & Studio' : 'Training Location & Studio'}
                       </span>
                       <strong className="text-sm font-sans text-slate-900 font-bold">
-                        {gen.studioLocation || (isVi ? 'BILY STUDIO (TP.HCM)' : 'BILY STUDIO (HCMC)')}
+                        {gen.studioLocation || (isVi ? 'BILY STUDIO — 1886/91/25 Huỳnh Tấn Phát, Nhà Bè, TP. Hồ Chí Minh' : 'BILY STUDIO — 1886/91/25 Huynh Tan Phat, Nha Be, HCMC')}
                       </strong>
                     </div>
                   </div>

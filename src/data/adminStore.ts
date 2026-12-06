@@ -750,7 +750,7 @@ export const defaultAdminData: FullAdminData = {
       "/images/covers/thumb_course_4.webp"
     ],
     aboutTrainingVideos: [],
-    studioLocation: "TP. Hồ Chí Minh (Đào tạo Offline 1-1 & Online)",
+    studioLocation: "BILY STUDIO — 1886/91/25 Huỳnh Tấn Phát, Nhà Bè, TP. Hồ Chí Minh (Offline 1-1 & Online)",
     ctaHeader: "ĐỒNG HÀNH VÀ CHIA SẺ CÙNG XUÂN HIẾN",
     ctaSubheader: "Bạn cần thiết kế lộ trình đào tạo riêng?",
     ctaDescription: "Liên hệ trực tiếp với Xuân Hiến qua Zalo/Hotline hoặc gửi thông tin để nhận buổi tư vấn 1-1 định hướng miễn phí.",

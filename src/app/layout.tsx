@@ -148,7 +148,7 @@ export default async function RootLayout({ children, modal }: { children: React.
             '@type': ['EducationalOrganization', 'ProfessionalService'],
             '@id': organizationId,
             name: siteName,
-            alternateName: 'Đào Tạo Kỹ Năng 1 Kèm 1 & Studio Livestream — MC Xuân Hiến',
+            alternateName: ['BILY STUDIO', 'Đào Tạo Kỹ Năng 1 Kèm 1 & Studio Livestream — MC Xuân Hiến'],
             description: publicPages['/'].description,
             url: siteOrigin + '/',
             logo: seoImage(general.logoImageUrl || '/icon-512.png'),
@@ -159,7 +159,7 @@ export default async function RootLayout({ children, modal }: { children: React.
             founder: { '@id': personId },
             address: {
               '@type': 'PostalAddress',
-              streetAddress: 'BILY STUDIO, Nhà Bè / Quận 7',
+              streetAddress: '1886/91/25 Huỳnh Tấn Phát, Nhà Bè',
               addressLocality: 'Thành phố Hồ Chí Minh',
               addressRegion: 'TP.HCM',
               postalCode: '700000',
@@ -170,7 +170,7 @@ export default async function RootLayout({ children, modal }: { children: React.
               latitude: 10.678356,
               longitude: 106.749494,
             },
-            hasMap: 'https://www.google.com/maps/search/?api=1&query=10.678356,106.749494',
+            hasMap: 'https://www.google.com/maps/place/BILY+STUDIO/@10.678356,106.749494,17z',
             openingHoursSpecification: [
               {
                 '@type': 'OpeningHoursSpecification',

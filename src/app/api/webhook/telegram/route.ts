@@ -155,7 +155,7 @@ async function decideBooking(approval: boolean, bookingId: string, legacy: boole
         .toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
       const locationNote = booking.meeting_type === 'Online'
         ? (meetLink ? 'Link phòng họp Online: ' + meetLink : 'Hình thức: Online (Hiến Training sẽ gửi link Google Meet/Zoom qua Zalo hoặc Email trước giờ hẹn).')
-        : ('Địa điểm: ' + (booking.meeting_location || 'BILY STUDIO (TP.HCM)'));
+        : ('Địa điểm: ' + (booking.meeting_location || 'BILY STUDIO — 1886/91/25 Huỳnh Tấn Phát, Nhà Bè, TP.HCM'));
       await smtp.sendMail({
         from: process.env.SMTP_EMAIL,
         to: booking.email,
