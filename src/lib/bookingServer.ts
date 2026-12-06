@@ -23,9 +23,11 @@ export async function telegram(method: string, payload: object | FormData) {
     ...(payload instanceof FormData
       ? { body: payload }
       : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }),
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(12_000),
   });
-  if (!response.ok || !(await response.json()).ok) {
+  const json = await response.json();
+  if (!response.ok || !json.ok) {
     throw new Error('Telegram rejected ' + method + ' (' + response.status + ')');
   }
+  return json.result;
 }

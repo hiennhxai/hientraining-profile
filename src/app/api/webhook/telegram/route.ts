@@ -3,6 +3,25 @@ import { NextResponse } from 'next/server';
 import { google, type calendar_v3 } from 'googleapis';
 import nodemailer from 'nodemailer';
 import { bookingStart, createBookingClient, telegram } from '../../../../lib/bookingServer';
+import {
+  checkSiteHealth,
+  fetchGa4Report,
+  fetchGscReport,
+  fetchLeadsSummary,
+  fetchPageSpeed,
+  formatHealthMessage,
+  formatIndexNowMessage,
+  formatKeywordsMessage,
+  formatLeadsMessage,
+  formatPageSpeedMessage,
+  formatSeoOverviewMessage,
+  formatTrafficMessage,
+  SEO_DASHBOARD_KEYBOARD,
+  triggerFullSeoSync,
+} from '../../../../lib/seoReport';
+
+export const maxDuration = 60;
+export const dynamic = 'force-dynamic';
 
 type Booking = {
   id: string | number;
@@ -131,12 +150,35 @@ export async function POST(request: Request) {
 
   const chatId = process.env.TELEGRAM_CHAT_ID;
   const callback = body.callback_query as { id: string; data: string; message?: TelegramMessage } | undefined;
-  if (!callback && body.message?.text === '/start' && String(body.message.chat?.id) === chatId) {
-    await telegram('sendMessage', { chat_id: chatId, text: 'Bot Hiến Training đã sẵn sàng nhận yêu cầu.' });
+
+  if (!callback && body.message?.text && chatId && String(body.message.chat?.id) === chatId) {
+    const rawCmd = String(body.message.text).trim().split(/\s+/)[0].toLowerCase().split('@')[0];
+    if (['/start', '/menu', '/help', '/seo', '/traffic', '/tukhoa', '/keywords', '/speed', '/leads', '/index', '/health'].includes(rawCmd)) {
+      await handleSeoCommand(chatId, rawCmd);
+      return NextResponse.json({ success: true });
+    }
     return NextResponse.json({ success: true });
   }
   if (!callback?.message || !chatId || String(callback.message.chat.id) !== chatId || typeof callback.data !== 'string') {
     return NextResponse.json({ success: true });
+  }
+
+  if (callback.data.startsWith('seo:')) {
+    const map: Record<string, string> = {
+      'seo:overview': '/seo',
+      'seo:traffic': '/traffic',
+      'seo:keywords': '/tukhoa',
+      'seo:speed': '/speed',
+      'seo:leads': '/leads',
+      'seo:index': '/index',
+      'seo:health': '/health',
+    };
+    const cmd = map[callback.data];
+    if (cmd) {
+      await acknowledge(callback.id, cmd === '/speed' ? 'Đang đo PageSpeed (khoảng 15-25 giây)...' : 'Đang lấy dữ liệu mới nhất...');
+      await handleSeoCommand(chatId, cmd);
+      return NextResponse.json({ success: true });
+    }
   }
 
   const message = callback.message;
@@ -191,6 +233,111 @@ export async function POST(request: Request) {
     console.error('Could not update Telegram message', error);
   }
   return acknowledge(callback.id, responseText);
+}
+
+async function handleSeoCommand(chatId: string, cmd: string) {
+  const sendHtml = (text: string, withMenu = true) =>
+    telegram('sendMessage', {
+      chat_id: chatId,
+      text: text.slice(0, 4090),
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      ...(withMenu ? { reply_markup: SEO_DASHBOARD_KEYBOARD } : {}),
+    });
+
+  try {
+    if (cmd === '/start' || cmd === '/menu' || cmd === '/help') {
+      const helpText = [
+        `🤖 <b>TRUNG TÂM ĐIỀU KHIỂN SEO &amp; LEADS — HIẾN TRAINING</b>`,
+        ``,
+        `Bấm nút bên dưới hoặc gõ lệnh trực tiếp:`,
+        `• /seo — Báo cáo tổng quan (Search Console + GA4 + Hệ thống + Leads)`,
+        `• /traffic — Chi tiết truy cập Google Analytics 4 (nguồn &amp; top trang)`,
+        `• /tukhoa — Top 10 từ khóa &amp; Top 5 trang đích Google (28 ngày)`,
+        `• /speed — Đo điểm Google PageSpeed Mobile &amp; Desktop trực tiếp`,
+        `• /leads — Xem yêu cầu tư vấn &amp; lịch hẹn chờ duyệt`,
+        `• /index — Làm mới cache &amp; Ping IndexNow toàn bộ Sitemap`,
+        `• /health — Kiểm tra 7 đầu mối SEO &amp; AI Discovery (llms.txt, ARD...)`,
+        ``,
+        `⏰ <i>Báo cáo tự động sẽ được gửi mỗi sáng lúc 08:00 (giờ Việt Nam).</i>`,
+      ].join('\n');
+      await sendHtml(helpText, true);
+      return;
+    }
+
+    if (cmd === '/seo') {
+      const [gsc, ga4, health, leads] = await Promise.all([
+        fetchGscReport(),
+        fetchGa4Report(),
+        checkSiteHealth(),
+        fetchLeadsSummary(),
+      ]);
+      await sendHtml(formatSeoOverviewMessage(gsc, health, leads, undefined, undefined, ga4), true);
+      return;
+    }
+
+    if (cmd === '/traffic') {
+      const ga4 = await fetchGa4Report();
+      await sendHtml(formatTrafficMessage(ga4), true);
+      return;
+    }
+
+    if (cmd === '/tukhoa' || cmd === '/keywords') {
+      const gsc = await fetchGscReport();
+      await sendHtml(formatKeywordsMessage(gsc), true);
+      return;
+    }
+
+    if (cmd === '/speed') {
+      const loading = await telegram('sendMessage', {
+        chat_id: chatId,
+        text: '⏳ Đang đo Google PageSpeed Insights cho cả Mobile và Desktop (mất khoảng 15–25 giây)...',
+      }).catch(() => null);
+
+      const [mobile, desktop] = await Promise.all([
+        fetchPageSpeed('mobile'),
+        fetchPageSpeed('desktop'),
+      ]);
+      const report = formatPageSpeedMessage(mobile, desktop);
+      if (loading?.message_id) {
+        await telegram('editMessageText', {
+          chat_id: chatId,
+          message_id: loading.message_id,
+          text: report.slice(0, 4090),
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
+          reply_markup: SEO_DASHBOARD_KEYBOARD,
+        }).catch(() => sendHtml(report, true));
+      } else {
+        await sendHtml(report, true);
+      }
+      return;
+    }
+
+    if (cmd === '/leads') {
+      const leads = await fetchLeadsSummary();
+      await sendHtml(formatLeadsMessage(leads), true);
+      return;
+    }
+
+    if (cmd === '/health') {
+      const health = await checkSiteHealth();
+      await sendHtml(formatHealthMessage(health), true);
+      return;
+    }
+
+    if (cmd === '/index') {
+      const res = await triggerFullSeoSync();
+      await sendHtml(formatIndexNowMessage(res), true);
+      return;
+    }
+  } catch (error) {
+    console.error('Telegram SEO command error:', cmd, error);
+    await telegram('sendMessage', {
+      chat_id: chatId,
+      text: `⚠️ Không thể xử lý lệnh ${cmd} lúc này. Vui lòng thử lại sau ít giây.`,
+    }).catch(() => {});
+  }
 }
 
 async function acknowledge(id: string, message: string) {
